@@ -1,0 +1,404 @@
+<odoo>
+    <data>
+        <!-- Creating a survey for annexure g4 -->
+        <record id="crowe_annexure_g4_survey" model="survey.survey">
+            <field name="title">ANNUAL DECLARATION OF ETHICS AND INDEPENDENCE BY STAFF</field>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="access_mode">public</field>
+            <field name="users_can_go_back" eval="False"/>
+            <field name="scoring_type">no_scoring</field>
+            <field name="questions_layout">page_per_section</field>
+            <field name="description" type="html">
+                <p>Annual declaration of ethics and independence by staff.</p>
+            </field>
+            <field name="description_done" type="html">
+                <p>Thank you</p>
+            </field>
+        </record>
+        <!-- Employee Details -->
+        <record id="crowe_annexure_g4_survey_section_1" model="survey.question">
+            <field name="title">Employee Details</field>
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">1</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Detail 1 -->
+        <record id="crowe_annexure_g4_survey_detail_1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Name</field>
+            <field name="question_type">char_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Detail 2 -->
+        <record id="crowe_annexure_g4_survey_detail_2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Date of Joining</field>
+            <field name="question_type">date</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Detail 3 -->
+        <record id="crowe_annexure_g4_survey_detail_3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Designation</field>
+            <field name="question_type">char_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Detail 4 -->
+        <record id="crowe_annexure_g4_survey_detail_4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Office Location</field>
+            <field name="question_type">char_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Declaration page -->
+        <record id="crowe_annexure_g4_survey_section_2" model="survey.question">
+            <field name="title">Declarations</field>
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Question 1 -->
+        <record id="crowe_annexure_g4_survey_question_1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1. Integrity</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Applicable ethical principles given in IESBA Code of Ethics.</li>
+                    <li>Applicable requirements of various ISAs and ISQMs.</li>
+                    <li>General principles of conduct applicable to all employees of Crowe Oman as per Employee Handbook.</li>
+                </ul>
+                <p style="color: black;">I am straightforward and honest in my professional and business relationships, I have not associated myself with false information and I pursue inquiries about inconsistent information. I stand my ground and challenge others when integrity is undermined, and I am willing to accept responsibility for my work and actions.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 2 -->
+        <record id="crowe_annexure_g4_survey_question_2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2. Objectivity</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Applicable ethical principles given in IESBA Code of Ethics.</li>
+                    <li>Applicable requirements of various ISAs and ISQMs.</li>
+                    <li>General principles of conduct applicable to all employees of Crowe Oman as per Employee Handbook.</li>
+                </ul>
+                <p style="color: black;">I do not allow bias, conflict of interest, personal relationships, or undue influence of others to override professional or business judgements. In coming to this conclusion, I have assessed all the types of bias that may impair my objectivity.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 3 -->
+        <record id="crowe_annexure_g4_survey_question_3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3. Professional competence and due care</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Applicable ethical principles given in IESBA Code of Ethics.</li>
+                    <li>Applicable requirements of various ISAs and ISQMs.</li>
+                    <li>General principles of conduct applicable to all employees of Crowe Oman as per Employee Handbook.</li>
+                </ul>
+                <p style="color: black;">I am competent to perform the tasks assigned to me and if not, I seek guidance. I maintain professional knowledge and skill at the level required to ensure that the client will receive competent professional services based on current developments in practice, legislation and techniques and I act diligently and in accordance with applicable technical and professional standards.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_3_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_3"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_3_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_3"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 4 -->
+        <record id="crowe_annexure_g4_survey_question_4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4. Confidentiality</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Applicable ethical principles given in IESBA Code of Ethics.</li>
+                    <li>Applicable requirements of various ISAs and ISQMs.</li>
+                    <li>General principles of conduct applicable to all employees of Crowe Oman as per Employee Handbook.</li>
+                </ul>
+                <p style="color: black;">I respect the confidentiality of information acquired in my capacity in serving the client and shall not disclose any such information to third parties without proper and specific authority, unless there is a legal or professional right or duty to disclose, nor use the information for any personal advantage, whether for myself or a third party.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_4_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_4"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_4_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_4"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 5 -->
+        <record id="crowe_annexure_g4_survey_question_5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">5. Professional Behavior</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Applicable ethical principles given in IESBA Code of Ethics.</li>
+                    <li>Applicable requirements of various ISAs and ISQMs.</li>
+                    <li>General principles of conduct applicable to all employees of Crowe Oman as per Employee Handbook.</li>
+                </ul>
+                <p style="color: black;">I comply with relevant laws and regulations and strive to avoid any action that discredits the profession. Should any act come to my attention that would cause the profession to be discredited, I disassociate myself from it and inform the engagement partner.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_5_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_5"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_5_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_5"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 6 -->
+        <record id="crowe_annexure_g4_survey_question_6" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">6. Threats to Ethical Principles</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>IESBA Code of Ethics, Crowe Global Requirements and Firm’s standard practices / initiatives to avoid situations causing threat to ethical principles.</li>
+                </ul>
+                <p style="color: black;margin-bottom: 0px;">I am familiar with the conditions that may cause threat or compromise to ethical principles applicable on me as a staff member of Crowe Oman according to Part 3 of IESBA Code of Ethics. Such conditions may include:</p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                    - Conflicts of interest
+                </p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                    - Professional Appointments
+                </p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Second Opinions
+                </p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Fees and other types of remunerations
+                </p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Inducements including gifts and hospitality
+                </p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Custody of client assets
+                </p>
+                <p style="color: black;margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Responding to non-compliance of laws and regulations.
+                </p>
+                <p style="color: black;margin-bottom: 0px;">I understand that I am duty-bound to report any such conditions to the Firm, whether present at the time of my joining of the Firm or subsequently arising, and I hereby undertake to report these conditions accordingly.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_6_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_6"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_6_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_6"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 7 -->
+        <record id="crowe_annexure_g4_survey_question_7" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">7. Quality Management Practices</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>The ISQMs, the Firm’s ISQM Manuals alongwith forms and annexures, and policies given in Employee Handbook.</li>
+                </ul>
+                <p style="color: black;">I am familiar with the policies and procedures relating to quality management practices of the Firm, as contained in the ISQM Manuals of the Firm.</p>
+                <br/>
+                <p style="color: black;">I understand that I am responsible for maintaining quality culture in all my professional activities relating to the Firm as my contribution towards the collective responsibility of all employees for quality culture.</p>
+                <br/>
+                <p style="color: black;">I have received and read the Employee Handbook of Crowe Oman, and have understood the policies and principles applicable to me as a staff member of this Firm. I undertake to abide by the same.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_7_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_7"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_7_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_7"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 8 -->
+        <record id="crowe_annexure_g4_survey_question_8" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">8. Reportable relationships</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>IESBA Code of Ethics, ISAs, and ISQMs together Firm’s policies.</li>
+                </ul>
+                <p style="color: black;">I am aware that I have a personal responsibility to report any relationships, potential or perceived, which could result in issues like conflict of interest or favoritism, and breach of objectivity, confidentiality, or independence. (Such relationships may also include dealings with related persons in hiring, related persons working in the organization as well as related persons working with competition at a senior position, etc.)</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_8_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_8"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_8_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_8"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 9 -->
+        <record id="crowe_annexure_g4_survey_question_9" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">9. Cyber-security Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>The firm’s cyber security literature and updates issued from time to time</li>
+                </ul>
+                <p style="color: black;">I hereby confirm that I have been provided with the Cyber Security Awareness by Circulars and Classroom Training and I shall abide by all the instructions communicated to me in this behalf. I hereby confirm that this undertaking shall form part of my responsibilities set out in my employment contract concluded with the Firm.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_9_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_9"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_9_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_9"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 10 -->
+        <record id="crowe_annexure_g4_survey_question_10" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">10. Anti-Money Laundering / Combating the Financing of Terrorism (AML/CFT) Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Global Literature including FTF recommendations on AML/CFT, and Firm’s AML/CFT practices</li>
+                </ul>
+                <p style="color: black;">I have read and understood the Firm’s AML/CFT policies and procedures and I confirm that I shall fully comply with these policies and procedures. I understand my obligation to report knowledge or suspicion of money laundering or terrorist financing and will make sure I report as required. I am aware of my obligation to not make any disclosure, which could amount to tipping off or prejudicing an investigation.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_10_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_10"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_10_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_10"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 11 -->
+        <record id="crowe_annexure_g4_survey_question_11" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">11. Non-disclosure agreement</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Firm’s Policies and Procedures relating to non-disclosure</li>
+                </ul>
+                <p style="color: black;">I, as staff member of Crowe Oman, hereby commit myself for the whole period of my service at the Firm and for the time thereafter not to disclose any information, electronic or paper-based, at all regarding any aspect of the business activities of the firm’s clients and not to disclose any confidential information, electronic or paper-based, at all regarding any aspect of the business activities of the firm, unless it is necessary to do so in my capacity as employee of the firm and it is specifically authorised by a partner of the firm; and I also accept that any dissemination or unauthorized disclosure of confidential information, electronic or paper-based, will be considered serious misconduct and could result in suspension or dismissal.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_11_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_11"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_11_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_11"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question 12 -->
+        <record id="crowe_annexure_g4_survey_question_12" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_g4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">12. Independence</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="description" type="html">
+                <ul>
+                    <li>Part 4 of IESBA Code of Ethics, applicable Crowe Global requirements and Firm’s standard practices /initiatives toavoid situations causing threat to independence.</li>
+                </ul>
+                <p style="color: black;">I confirm that I am, and will remain to be, independent to all the clients where I am deputed, with respect to any financial arrangements, family/personal relationships, future employment opportunities, business relationships, investments or any other relationships which could result in compromise of my independence, whether actual or perceived.</p>
+                <br/>
+                <p style="color: black;">I am aware that I am required to comply with Independence requirements at all times for all the assignments I am working.</p>
+                <br/>
+                <p style="color: black;">I acknowledge the responsibility to intimate the Firm on timely basis for any breach or potential breaches of independence.</p>
+                <br/>
+                <p style="color: black;">As a member of engagement team, I have not accepted and will not accept any gifts, other than insignificant amount, which violate the Firm’s policy and impair the Independence.</p>
+            </field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_12_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_12"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_g4_survey_question_12_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_g4_survey_question_12"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+    </data>
+</odoo>

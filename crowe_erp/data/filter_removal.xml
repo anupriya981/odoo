@@ -1,0 +1,8 @@
+<odoo>
+    <record id="hr_holidays.hr_leave_action_action_approve_department" model="ir.actions.act_window">
+        <field name="context"/>
+    </record>
+    <record id="hr_holidays.hr_leave_allocation_action_approve_department" model="ir.actions.act_window">
+        <field name="context"/>
+    </record>
+</odoo>

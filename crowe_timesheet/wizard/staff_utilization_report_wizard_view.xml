@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="staff_utilization_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">staff.utilization.report.wizard.view.form</field>
+        <field name="model">staff.utilization.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Staff Utilization Report">
+                <group>
+                    <field name="manager_id"/>
+                </group>
+                <footer>
+                    <button name="action_print_report" string="Print" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_staff_utilization_report_wizard" model="ir.actions.act_window">
+        <field name="name">Staff Utilization Report</field>
+        <field name="res_model">staff.utilization.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+</odoo>

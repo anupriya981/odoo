@@ -1,0 +1,111 @@
+<odoo>
+    <data>
+        <!-- Creating a survey for annexure a4 -->
+        <record id="crowe_annexure_a4_survey" model="survey.survey">
+            <field name="title">DECLARATION BY STAFF MEMBERS THAT THEY HAVE ACCESS TO THE POLICIES AND PROCEDURES MANUALS RELATING TO FIRM’S SOQM</field>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="access_mode">public</field>
+            <field name="users_can_go_back" eval="False"/>
+            <field name="scoring_type">no_scoring</field>
+            <field name="questions_layout">one_page</field>
+            <field name="description" type="html">
+                <p>Declaration by staff members that they have access to the policies and the procedures manuals relating to firm's SQQM.</p>
+            </field>
+            <field name="description_done" type="html">
+                <p>Thank you for completing the survey</p>
+            </field>
+        </record>
+        <!-- Detail 1 -->
+        <record id="crowe_annexure_a4_survey_s1_d1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Name</field>
+            <field name="question_type">char_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Detail 2 -->
+        <record id="crowe_annexure_a4_survey_s1_d2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Date</field>
+            <field name="question_type">date</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Declaration -->
+        <record id="crowe_annexure_a4_survey_s1_1_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Being the staff member of Crowe Oman, I hereby confirm that:</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1. I know that the firm possesses a System of Quality Management (SOQM), where I, being the
+staff member, hold a responsibility to contribute to quality by adhering to quality principles in the
+professional activities and maintaining quality attitude towards professional work.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2. I know that the Firm has developed ISQM-1 and ISQM-2 Manuals (along with Forms and
+Annexures) for communicating the principles and policies relating to its SOQM. I have
+downloaded these documents by accessing Internal Server of Firm’s intranet, and have read and
+understood the same.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3. I understand the Firm’s SOQM ensures a quality culture and quality practices by operating both
+at engagement specific and firmwide levels.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4. I am aware that Firm organizes regular training sessions on quality management practices, which
+have benefited me in obtaining a better understanding of quality management culture.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q6" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">5. I agree and undertake to fulfil my personal responsibility for contributing to the quality culture and
+I understand that I am expected to comply with the quality management policies and procedures
+of the Firm, including but not limited to those mentioned in ISQM-1 and ISQM-2 manuals.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q7" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">6. I undertake to utilise the Firm’s standard documentation as set out in its SOQM Manuals
+(including the Annexures thereto) as well as the standardized working papers/audit file templates.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q8" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">7. I undertake to actively promote and implement quality and be ethical in the execution of my daily
+duties.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q9" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">8. I understand that contravention of these Quality Management System and Ethics Policies and
+Procedures may lead to disciplinary action in terms of our firm’s Code of Conduct.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <record id="crowe_annexure_a4_survey_s1_1_q10" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_a4_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">9. I understand that Firm has designated Mr. Tom Mathew as Ethics Partner and Mr. Salman Yaqub
+as point of contact in relation with its SOQM, and I undertake that I will communicate any queries
+or complaints in this regard to these individuals, should I need to do so according to the
+circumstances.</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+    </data>
+</odoo>

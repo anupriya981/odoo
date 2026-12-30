@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_landscape_profitability" model="report.paperformat">
+        <field name="name">Landscape Profitability</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">10</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_weekly_timesheet" model="ir.actions.report">
+        <field name="name">Weekly Timesheet Report</field>
+        <field name="model">weekly.timesheet.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">crowe_timesheet.report_weekly_timesheet_template</field>
+        <field name="report_file">crowe_timesheet.report_weekly_timesheet_template</field>
+        <field name="print_report_name">'Weekly Timesheet - %s' % object.employee_id.name</field>
+        <field name="binding_model_id" ref="model_weekly_timesheet_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_admin_exception" model="ir.actions.report">
+        <field name="name">Admin Exception Report</field>
+        <field name="model">admin.exception.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">crowe_timesheet.report_admin_exception_template</field>
+        <field name="report_file">crowe_timesheet.report_admin_exception_template</field>
+        <field name="print_report_name">'Admin Exception - %s' % object.manager_id.name</field>
+        <field name="binding_model_id" ref="model_admin_exception_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_project_profitability" model="ir.actions.report">
+        <field name="name">Project Profitability Report</field>
+        <field name="model">project.profitability.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">crowe_timesheet.report_project_profitability_template</field>
+        <field name="report_file">crowe_timesheet.report_project_profitability_template</field>
+        <field name="print_report_name">'Profitability - %s' % object.project_id.name</field>
+        <field name="binding_model_id" ref="model_project_profitability_report_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_landscape_profitability"/>
+    </record>
+    <record id="action_report_staff_utilization" model="ir.actions.report">
+        <field name="name">Staff Utilization Report</field>
+        <field name="model">staff.utilization.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">crowe_timesheet.report_staff_utilization_template</field>
+        <field name="report_file">crowe_timesheet.report_staff_utilization_template</field>
+        <field name="print_report_name">'Staff Utilization Report - %s' % (object.end_date)</field>
+        <field name="binding_model_id" eval="False"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_landscape_profitability"/>
+    </record>
+</odoo>

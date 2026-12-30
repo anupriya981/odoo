@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_weekly_timesheet_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        .ts-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                            font-size: 11px;
+                        }
+                        .ts-table th, .ts-table td {
+                            border: 1px solid black;
+                            padding: 4px;
+                            text-align: center;
+                        }
+                        .ts-table th {
+                            background-color: #f2f2f2;
+                        }
+                        .header-info-table {
+                            width: 100%;
+                            margin-bottom: 20px;
+                        }
+                        .header-info-table td {
+                            padding: 2px;
+                        }
+                        .label {
+                            font-weight: bold;
+                            width: 80px;
+                        }
+                        .summary-box {
+                            float: right;
+                            width: 200px;
+                            margin-top: 20px;
+                            border: 1px solid black;
+                            padding: 5px;
+                        }
+                    </style>
+                    <h2>Employee Timesheet Report</h2>
+                    <div class="row">
+                        <div class="col-6">
+                            <table class="header-info-table">
+                                <tr>
+                                    <td class="label">Team</td>
+                                    <td style="border: 1px solid black; width: 150px;"><t t-esc="employee.parent_id.name or 'N/A'"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Employee</td>
+                                    <td style="border: 1px solid black;"><t t-esc="employee.name"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-6">
+                            <table class="header-info-table">
+                                <tr>
+                                    <td class="label">Week</td>
+                                    <td style="border: 1px solid black;"><t t-esc="week_nr"/></td>
+                                </tr>
+                                <tr>
+                                    <td class="label">Start</td>
+                                    <td style="border: 1px solid black;"><t t-esc="start_date" t-options='{"widget": "date"}'/></td>
+                                    <td class="label">End</td>
+                                    <td style="border: 1px solid black;"><t t-esc="end_date" t-options='{"widget": "date"}'/></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <table class="ts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">Project</th>
+                                <th style="width: 10%;">Task</th>
+                                <th>Sunday</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="chargeable_rows" t-as="row_key">
+                                <tr>
+                                    <td><t t-esc="row_key[0].name"/></td>
+                                    <td><t t-esc="row_key[2].name or ''"/></td>
+                                    <t t-foreach="chargeable_rows[row_key]" t-as="amount">
+                                        <td><t t-esc="'%.1f' % amount if amount > 0 else ''"/></td>
+                                    </t>
+                                </tr>
+                            </t>
+                            <tr><td colspan="9" style="height: 10px; border:none;"></td></tr>
+                            <t t-foreach="leave_rows" t-as="row_key">
+                                <tr>
+                                    <td><t t-esc="row_key[0].name"/></td>
+                                    <td><t t-esc="row_key[2].name or ''"/></td>
+                                    <t t-foreach="leave_rows[row_key]" t-as="amount">
+                                        <td><t t-esc="'%.1f' % amount if amount > 0 else ''"/></td>
+                                    </t>
+                                </tr>
+                            </t>
+                             <tr><td colspan="9" style="height: 10px; border:none;"></td></tr>
+                            <tr style="background-color: #f9f9f9; font-weight: bold;">
+                                <td colspan="9" style="text-align: left;">Administrative / Internal Work</td>
+                            </tr>
+                            <t t-foreach="other_rows" t-as="row_key">
+                                <tr>
+                                    <td><t t-esc="row_key[0].name"/></td>
+                                    <td><t t-esc="row_key[2].name or ''"/></td>
+                                    <t t-foreach="other_rows[row_key]" t-as="amount">
+                                        <td><t t-esc="'%.1f' % amount if amount > 0 else ''"/></td>
+                                    </t>
+                                </tr>
+                            </t>
+                            <tr style="font-weight: bold;">
+                                <td colspan="2" style="text-align: left;">Total Hours</td>
+                                <t t-foreach="daily_totals" t-as="day_total">
+                                    <td><t t-esc="'%.1f' % day_total if day_total > 0 else '0'"/></td>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="summary-box">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td>Basic hours</td>
+                                <td style="text-align: right;"><t t-esc="'%.1f' % basic_hours"/></td>
+                            </tr>
+                             <tr>
+                                <td>Regular Overtime</td>
+                                <td style="text-align: right;"><t t-esc="'%.1f' % total_regular_ot"/></td>
+                            </tr>
+                            <tr>
+                                <td>Special Overtime</td>
+                                <td style="text-align: right;"><t t-esc="'%.1f' % total_special_ot"/></td>
+                            </tr>
+                            <tr>
+                                <td>Unchargeable Hours</td>
+                                <td style="text-align: right;"><t t-esc="'%.1f' % total_unchargeable_hours"/></td>
+                            </tr>
+
+                            <tr style="border-top: 1px solid black; font-weight: bold;">
+                                <td>Total hours</td>
+                                <td style="text-align: right;"><t t-esc="'%.1f' % total_week_hours"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_report_wizard_inherit_pdf" model="ir.ui.view">
+        <field name="name">project_report_wizard_inherit_pdf</field>
+        <field name="model">project.crowe.report</field>
+        <field name="inherit_id" ref="crowe_erp.project_report_wizard_crowe"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_print_report']" position="after">
+                <button name="action_print_pdf" string="PDF"
+                        class="btn btn-secondary"
+                        type="object"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

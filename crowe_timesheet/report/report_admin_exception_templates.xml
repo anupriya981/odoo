@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_admin_exception_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        .page {
+                            font-family: Arial, Helvetica, sans-serif;
+                        }
+                        .exception-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                            font-size: 11px;
+                        }
+                        .exception-table th, .exception-table td {
+                            border: 1px solid black;
+                            padding: 8px 6px;
+                            text-align: left;
+                        }
+                        .exception-table th {
+                            background-color: #e6f0fa;
+                            text-align: center;
+                            font-weight: bold;
+                        }
+                        .exception-table th.spacer-col, .exception-table td.spacer-col {
+                            width: 2%;
+                            border: none !important;
+                            background-color: transparent !important;
+                            padding: 0;
+                        }
+                        .label {
+                            font-weight: bold;
+                            color: #000080;
+                            font-size: 14px;
+                            margin-right: 10px;
+                        }
+                        .value-box {
+                            border: 1px solid black;
+                            display: inline-block;
+                            color: #0000FF;
+                            padding: 4px 15px;
+                            text-align: center;
+                        }
+                    </style>
+                    <h2>Admin Exception Report</h2>
+
+                    <div style="width: 100%; margin-bottom: 20px; display: table;">
+                        <div style="display: table-cell; width: 50%; vertical-align: middle;">
+                            <span class="label">Team:</span>
+                            <span class="value-box" style="min-width: 200px;">
+                                <t t-esc="manager.name"/>
+                            </span>
+                        </div>
+                        <div style="display: table-cell; width: 50%; text-align: right;">
+                            <span class="label">Range:</span>
+                            <span class="value-box"  style="min-width: 200px;">
+                                <t t-esc="date_from"/> - <t t-esc="date_to"/>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div style="clear: both; width: 100%;">
+                        <table class="exception-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 28%;">Staff</th>
+                                    <th style="width: 10%;">Total</th>
+                                    <th style="width: 10%;">Submitted</th>
+                                    <th class="spacer-col"></th>
+                                    <th style="width: 50%;">Missing</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="report_data" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line['staff_name']"/></td>
+                                        <td style="text-align: center;"><t t-esc="line['total_weeks']"/></td>
+                                        <td style="text-align: center;"><t t-esc="line['submitted']"/></td>
+                                        <td class="spacer-col"></td>
+                                        <td style="color: red; font-size: 11px; font-weight: normal; vertical-align: top;">
+                                            <t t-if="line['missing_str']">
+                                                <t t-esc="line['missing_str']"/>
+                                            </t>
+                                            <t t-else="">
+                                                &amp;nbsp;
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
+

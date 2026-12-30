@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_project_profitability_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <style>
+                    .table-main {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-size: 11px;
+                        margin-bottom: 20px;
+                        margin-top: 10px;
+                    }
+                    .table-main th, .table-main td {
+                        border: 1px solid #000;
+                        padding: 5px;
+                        text-align: right;
+                    }
+                    .table-main th {
+                        background-color: #ffffff;
+                        text-align: center;
+                        font-weight: bold;
+                        border-bottom: 2px solid #000;
+                    }
+                    .text-left { text-align: left !important; }
+                    .text-center { text-align: center !important; }
+                    .header-label { font-weight: bold; text-align: left; }
+                    .header-val { color: #0000FF; text-align: left; }
+
+                    .profit-pos { color: green; font-weight: bold; }
+                    .profit-neg { color: red; font-weight: bold; }
+
+                    /* Spacer styling */
+                    .spacer-col { border: none !important; width: 3%; background-color: transparent !important; padding: 0 !important; }
+                    .spacer-row td { border: none !important; height: 16px; background-color: transparent; padding: 0 !important; }
+
+                    /* Breakdown header row removing top/bottom borders */
+                    .border-bold { font-weight: bold; border-left: 1px solid #000; border-right: 1px solid #000; }
+                    .no-border-vert { border-top: none !important; border-bottom: none !important; }
+                    .no-border-tb { border-top: none !important; border-bottom: none !important; }
+                    .border-bottom { border-bottom: 1px solid #000 !important; }
+
+                    /* Wrapper styling */
+                    .meta-header-box { width: 100%; display: table; margin-bottom: 15px; }
+                    .meta-col { display: table-cell; vertical-align: middle; font-size: 14px; }
+                    .meta-label { font-weight: bold; margin-right: 15px; }
+                    .meta-val { border: 2px solid #000; padding: 2px 40px; color: #0070c0; font-weight: bold; display: inline-block; min-width: 150px; text-align: center; }
+                </style>
+                <div class="page">
+                    <h2 style="font-weight: bold; font-family: Arial, sans-serif; margin-bottom: 25px;">Project Profitability Report</h2>
+                    <div class="meta-header-box">
+                        <div class="meta-col" style="width: 40%;">
+                            <span class="meta-label">Team</span>
+                            <span class="meta-val"><t t-esc="project.user_id.name"/></span>
+                        </div>
+                        <div class="meta-col" style="width: 60%;">
+                            <span class="meta-label">Period</span>
+                            <span class="meta-val">2025</span>
+                        </div>
+                    </div>
+                    <table class="table-main" style="table-layout: fixed;">
+                        <thead>
+                            <tr>
+                                <th class="text-left" style="width: 14%;">Project</th>
+                                <th class="text-left" style="width: 17%;">Client</th>
+                                <th class="text-center" style="width: 6%;">Task</th>
+
+                                <th class="spacer-col"></th>
+
+                                <th class="text-center" style="width: 8%;">Staff Cost</th>
+                                <th class="text-center" style="width: 8%;">Indirect</th>
+                                <th class="text-center" style="width: 8%;">Outsourced</th>
+                                <th class="text-center" style="width: 8%;">Direct</th>
+                                <th class="text-center" style="width: 8%;">Total Cost</th>
+                                <th class="text-center" style="width: 8%;">Invoiced</th>
+                                <th class="text-center" style="width: 7%;">Profit</th>
+                                <th class="text-center" style="width: 6%;">Profit %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-left"><span t-field="project.name"/></td>
+                                <td class="text-left"><span t-field="project.partner_id.name"/></td>
+                                <td class="text-center"><t t-esc="task_code"/></td>
+                                <td class="spacer-col"></td>
+                                <td class="text-center" t-esc="total_staff_cost" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" t-esc="indirect_cost" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" t-esc="total_outsourced" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" t-esc="total_direct" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" style="font-weight: bold;" t-esc="total_cost" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" t-esc="total_invoiced" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" t-attf-class="{{ 'profit-pos' if profit &gt;= 0 else 'profit-neg' }}" t-esc="profit" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/>
+                                <td class="text-center" t-attf-class="{{ 'profit-pos' if profit &gt;= 0 else 'profit-neg' }}"><t t-esc="'%.0f' % profit_percent"/>%</td>
+                            </tr>
+                            <tr>
+                                <td class="text-left border-bold border-bottom no-border-vert">Staff</td>
+                                <td class="border-bottom no-border-vert"></td>
+                                <td class="text-center border-bold border-bottom no-border-vert">Hours</td>
+                                <td class="spacer-col"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                                <td class="no-border-tb" style="border-top: 1px solid #000 !important;"></td>
+                            </tr>
+                            <t t-foreach="staff_list" t-as="s">
+                                <tr>
+                                    <td class="text-left no-border-vert"><t t-esc="s['name']"/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="text-center no-border-vert"><t t-esc="'%.2f' % s['hours']"/></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="text-center no-border-vert"><span t-esc="s['cost']" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td class="text-left border-bold no-border-vert">Indirect</td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="spacer-col"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left no-border-vert">% of Staff Cost</td>
+                                <td class="no-border-vert"></td>
+                                <td class="text-center no-border-vert">25%</td>
+                                <td class="spacer-col"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="text-center no-border-vert"><span t-esc="indirect_cost" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-left border-bold no-border-vert">Outsourced</td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="spacer-col"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                            </tr>
+                            <t t-foreach="outsourced_items" t-as="o">
+                                <tr>
+                                    <td class="text-left no-border-vert"><t t-esc="o['vendor']"/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="text-center no-border-vert"><span t-esc="o['cost']" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                </tr>
+                            </t>
+                            <t t-if="not outsourced_items">
+                                <tr>
+                                    <td class="text-left no-border-vert">Total Outsourced</td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="text-center no-border-vert"><span t-esc="total_outsourced" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td class="text-left border-bold no-border-vert">Direct</td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="spacer-col"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                                <td class="no-border-vert"></td>
+                            </tr>
+                            <t t-foreach="direct_items" t-as="d">
+                                <tr>
+                                    <td class="text-left no-border-vert"><t t-esc="d['vendor']"/></td>
+                                    <td class="text-left no-border-vert"><t t-esc="d['name']"/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="text-center no-border-vert"><span t-esc="d['cost']" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                </tr>
+                            </t>
+                            <t t-if="not direct_items">
+                                <tr>
+                                    <td class="text-left no-border-vert">Total Direct</td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="text-center no-border-vert"><span t-esc="total_direct" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                    <td class="no-border-vert"></td>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td class="text-left border-bold no-border-vert border-bottom">Invoiced</td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="spacer-col"></td>
+                                <!-- Closing top border for right block -->
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                                <td class="no-border-vert border-bottom"></td>
+                            </tr>
+                            <t t-foreach="invoiced_items" t-as="i">
+                                <tr>
+                                    <td class="text-left no-border-vert border-bottom"><t t-esc="i['ref']"/></td>
+                                    <td class="text-left no-border-vert border-bottom"><t t-esc="i['desc']"/></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="text-center no-border-vert border-bottom"><span t-esc="i['amount']" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                </tr>
+                            </t>
+                            <t t-if="not invoiced_items">
+                                <tr>
+                                    <td class="text-left no-border-vert border-bottom">Total Invoiced</td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="spacer-col"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="text-center no-border-vert border-bottom"><span t-esc="total_invoiced" t-options='{"widget": "monetary", "display_currency": project.currency_id}'/></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                    <td class="no-border-vert border-bottom"></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

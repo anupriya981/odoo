@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="project_unchargeable" model="project.project">
+        <field name="name">Admin Timesheets</field>
+        <field name="description">
+            Internal project used by the Timesheet Autofill cron.
+            Lines posted here represent unlogged time (shortfall between
+            required daily hours and hours booked against client projects).
+        </field>
+        <field name="allow_timesheets">True</field>
+        <field name="privacy_visibility">followers</field>
+        <field name="partner_id" ref="base.partner_admin"/>
+    </record>
+    <!--  Default task inside that project -->
+    <record id="task_unchargeable" model="project.task">
+        <field name="name">Training / Unchargeable tasks</field>
+        <field name="project_id" ref="project_unchargeable"/>
+        <field name="description">
+            Auto-filled by end-of-day cron.
+            Represents the daily shortfall: Required Hours − Logged Hours.
+        </field>
+    </record>
+    <!--System parameters pointing cron at project + task-->
+    <record id="param_project" model="ir.config_parameter">
+        <field name="key">timesheet_autofill.unchargeable_project_id</field>
+        <field name="value" eval="ref('project_unchargeable')"/>
+    </record>
+    <record id="param_task" model="ir.config_parameter">
+        <field name="key">timesheet_autofill.unchargeable_task_id</field>
+        <field name="value" eval="ref('task_unchargeable')"/>
+    </record>
+</odoo>

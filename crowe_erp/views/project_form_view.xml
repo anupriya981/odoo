@@ -1,0 +1,100 @@
+<odoo>
+    <record id="project_form_view_inherit" model="ir.ui.view">
+        <field name="name">project.form.view.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_tasks_main" type="object"
+                        icon="fa-tasks" string="Tasks" class="oe_stat_button">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="task_count_with_subtasks"
+                                   nolabel="1"/>
+                        </span>
+                        <span class="o_stat_text">
+                            Tasks
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='label_tasks']" position="replace"/>
+            <xpath expr="//button[@name='%(project.project_collaborator_action)d']"
+                   position="replace"/>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="cost_sheet_id"/>
+                <field name="estimated_hours"/>
+                <field name="total_timesheet_time" string="Utilized Hours"/>
+                <field name="sale_order_id" string="Proposal"/>
+                <field name="task_user_ids" string="Assignees" widget="many2many_tags"/>
+                <field name="amount_untaxed"/>
+                <field name="amount_total"/>
+                <field name="total_invoiced"/>
+                <field name="wo_ok" invisible="1"/>
+                <field name="invoice_type" widget="radio" attrs="{'readonly': [('wo_ok','=',True)]}"/>
+            </xpath>
+            <xpath expr="//page[@name='settings']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="string">Director</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='allocated_hours']" position="attributes"><attribute name="invisible">1</attribute></xpath>-->
+        </field>
+    </record>
+    <record id="project_project_view_form_inherit" model="ir.ui.view">
+        <field name="name">project.project.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="hr_timesheet.project_invoice_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='billing_employee_rate']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="project_invoice_form_inherit" model="ir.ui.view">
+        <field name="name">Inherit project form inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="hr_timesheet.project_invoice_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='allocated_hours']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="project.open_view_project_all" model="ir.actions.act_window">
+        <field name="view_id" ref="project.view_project"/>
+    </record>
+    <record id="view_project" model="ir.ui.view">
+        <field name="name">view.project.inherit.crowe.erp</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="sale_order_id"/>
+                <field name="cost_sheet_id"/>
+                <field name="estimated_hours"/>
+                <field name="total_timesheet_time"/>
+                <field name="amount_untaxed"/>
+                <field name="amount_tax"/>
+                <field name="amount_total"/>
+                <field name="total_invoiced"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="project_project_view_tree_inherit_sale_project" model="ir.ui.view">
+        <field name="name">project.project.view.tree.inherit.sale.project</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="sale_project.project_project_view_tree_inherit_sale_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_line_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

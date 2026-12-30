@@ -1,0 +1,269 @@
+<odoo>
+    <record id="group_auditor" model="res.groups">
+        <field name="name">Auditor</field>
+        <field name="implied_ids"
+               eval="[(4,ref('project.group_project_user'))]"/>
+    </record>
+    <record id="group_supervisor" model="res.groups">
+        <field name="name">Supervisor</field>
+        <field name="implied_ids" eval="[(4, ref('group_auditor'))]"/>
+    </record>
+    <record id="group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_supervisor'))]"/>
+    </record>
+    <record id="group_engagement_partner" model="res.groups">
+        <field name="name">Engagement Partner</field>
+        <field name="implied_ids" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="group_managing_partner" model="res.groups">
+        <field name="name">Managing Partner</field>
+        <field name="implied_ids"
+               eval="[(4, ref('group_engagement_partner'))]"/>
+    </record>
+    <record id="group_bdm_sales" model="res.groups">
+        <field name="name">BDM</field>
+        <field name="implied_ids"
+               eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record model="ir.rule" id="crowe_public_members_rule">
+        <field name="name">Project: employees: Rule for task users</field>
+        <field name="model_id" ref="model_project_project"/>
+        <field name="domain_force">[('task_user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record model="ir.rule" id="crowe_sale_order_engagement_partner_rule">
+        <field name="name">Sale Order: Rule Engagement partner</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">[('create_uid.sale_team_id.user_id', '=',
+            user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record model="ir.rule" id="crowe_sale_order_line_engagement_partner_rule">
+        <field name="name">Sale Order line: Rule Engagement partner</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="domain_force">[('create_uid.sale_team_id.user_id', '=',
+            user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+
+    <record model="ir.rule" id="crowe_project_project_engagement_partner_rule">
+        <field name="name">Project: Rule Engagement partner</field>
+        <field name="model_id" ref="model_project_project"/>
+        <field name="domain_force">[('user_id.sale_team_id.user_id', '=',
+            user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record model="ir.rule" id="crowe_project_project_managing_partner_rule">
+        <field name="name">Project: Rule Managing partner</field>
+        <field name="model_id" ref="model_project_project"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_managing_partner'))]"/>
+    </record>
+    <record model="ir.rule" id="crowe_project_task_engagement_partner_rule">
+        <field name="name">Project task: Rule Engagement partner</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="domain_force">[('project_id.user_id.sale_team_id.user_id',
+            '=', user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record model="ir.rule" id="crowe_project_task_managing_partner_rule">
+        <field name="name">Project task: Rule Managing partner</field>
+        <field name="model_id" ref="model_project_task"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_managing_partner'))]"/>
+    </record>
+    <record id="timesheet_analysis_report_engagement_partner" model="ir.rule">
+        <field name="name">Timesheets Analysis Report Engagement partner
+        </field>
+        <field name="model_id" ref="hr_timesheet.model_account_analytic_line"/>
+        <field name="domain_force">[('project_id.user_id.sale_team_id.user_id',
+            '=', user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record id="timesheet_analysis_report_crowe_manager" model="ir.rule">
+        <field name="name">Timesheets Analysis Report Crowe Manager
+        </field>
+        <field name="model_id" ref="hr_timesheet.model_account_analytic_line"/>
+        <field name="domain_force">
+            [('project_id.user_id.sale_team_id.member_ids', 'in', [user.id])]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_manager'))]"/>
+    </record>
+
+    <record id="timesheet_analysis_report_managing_partner" model="ir.rule">
+        <field name="name">Timesheets Analysis Report Managing partner</field>
+        <field name="model_id" ref="hr_timesheet.model_account_analytic_line"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_managing_partner'))]"/>
+    </record>
+
+
+    <record model="ir.rule" id="project_work_order_user">
+        <field name="name">Project: work order: User</field>
+        <field name="model_id" ref="crowe_erp.model_work_order"/>
+        <field name="domain_force">[('staff_in_charge_id','=',user.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+    </record>
+    <record model="ir.rule" id="project_work_order_manager">
+        <field name="name">Project: work order: Manager</field>
+        <field name="model_id" ref="crowe_erp.model_work_order"/>
+        <field name="domain_force">[('project_id.user_id','=',user.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+    </record>
+    <record model="ir.rule" id="project_work_order_engagement_partner">
+        <field name="name">Project: work order: Engagement partner</field>
+        <field name="model_id" ref="crowe_erp.model_work_order"/>
+        <field name="domain_force">
+            [('staff_in_charge_id.sale_team_id.user_id','=',user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+
+
+    <record model="ir.rule" id="project_work_order_administrator">
+        <field name="name">Project: work order: Administrator</field>
+        <field name="model_id" ref="crowe_erp.model_work_order"/>
+        <field name="domain_force">[(1,'=',1)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('project.group_project_manager'))]"/>
+    </record>
+    <record id="cost_sheet_see_sales_man" model="ir.rule">
+        <field name="name">Own Cost Sheet</field>
+        <field ref="crowe_erp.model_cost_sheet" name="model_id"/>
+        <field name="domain_force">['|',('create_uid', '=',
+            user.id),('create_uid','=',False)]
+        </field>
+        <field name="groups" eval="[(4, ref('crowe_erp.group_auditor'))]"/>
+    </record>
+    <record model="ir.rule" id="crowe_cost_sheet_engagement_partner_rule">
+        <field name="name">Cost Sheet:Rule Engagement partner</field>
+        <field name="model_id" ref="model_cost_sheet"/>
+        <field name="domain_force">[('create_uid.sale_team_id.user_id', '=',
+            user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record id="cost_sheet_see_all" model="ir.rule">
+        <field name="name">All Cost Sheet</field>
+        <field ref="crowe_erp.model_cost_sheet" name="model_id"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups"
+               eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+
+    <!--    CRM-->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'crm'), ('name', '=', 'crm_rule_personal_lead')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+    <record model="ir.rule" id="crm.crm_rule_personal_lead">
+        <field name="groups" eval="[(4, ref('crowe_erp.group_auditor'))]"/>
+    </record>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'crm'), ('name', '=', 'crm_rule_personal_lead')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+    <record id="crm_rule_engagement_partner_lead" model="ir.rule">
+        <field name="name">Engagement Partner Leads</field>
+        <field ref="crm.model_crm_lead" name="model_id"/>
+        <field name="domain_force">
+            ['|',('user_id.sale_team_id.user_id','=',user.id),('user_id','=',False)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record id="crm_rule_manager_lead" model="ir.rule">
+        <field name="name">Manager Leads</field>
+        <field ref="crm.model_crm_lead" name="model_id"/>
+        <field name="domain_force">
+            ['|','|',('user_id.employee_id.parent_id.user_id','=',user.id),('user_id','=',user.id),('user_id','=',False)]
+        </field>
+        <field name="groups" eval="[(4, ref('crowe_erp.group_manager'))]"/>
+    </record>
+    <record id="crm.access_res_partner" model="ir.model.access">
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+    </record>
+
+    <!--    Account_move and move_line-->
+    <record id="account_move_rule_engagement_partner" model="ir.rule">
+        <field name="name">Engagement Partner Account move</field>
+        <field ref="account.model_account_move" name="model_id"/>
+        <field name="domain_force">
+            ['|',('invoice_user_id.sale_team_id.user_id','=',user.id),('user_id','=',False)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record id="account_move_rule_manager" model="ir.rule">
+        <field name="name">Manager Account move</field>
+        <field ref="account.model_account_move" name="model_id"/>
+        <field name="domain_force">
+            ['|',('invoice_user_id','=',user.id),('user_id','=',False)]
+        </field>
+        <field name="groups" eval="[(4, ref('crowe_erp.group_manager'))]"/>
+    </record>
+    <record id="account_move_line_rule_engagement_partner" model="ir.rule">
+        <field name="name">Engagement Partner Account move line</field>
+        <field ref="account.model_account_move_line" name="model_id"/>
+        <field name="domain_force">
+            ['|',('create_uid.sale_team_id.user_id','=',user.id),('user_id','=',False)]
+        </field>
+        <field name="groups"
+               eval="[(4, ref('crowe_erp.group_engagement_partner'))]"/>
+    </record>
+    <record id="account_move_line_rule_manager" model="ir.rule">
+        <field name="name">Manager Account move line</field>
+        <field ref="account.model_account_move_line" name="model_id"/>
+        <field name="domain_force">
+            ['|',('create_uid','=',user.id),('user_id','=',False)]
+        </field>
+        <field name="groups" eval="[(4, ref('crowe_erp.group_manager'))]"/>
+    </record>
+
+    <!--    res_partner-->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule_private_employee')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+    <record model="ir.rule" id="base.res_partner_rule_private_employee">
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'base'), ('name', '=', 'res_partner_rule_private_employee')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+
+</odoo>

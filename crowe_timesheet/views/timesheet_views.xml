@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_timesheet_line_tree_autofill" model="ir.ui.view">
+        <field name="name">account.analytic.line.tree.autofill</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="is_client_work" invisible="1"/>
+                <field name="timesheet_category" attrs="{'readonly': [('is_client_work', '=', True)]}" force_save="1"/>
+                <field name="is_autofill_unchargeable" optional="show"/>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-muted">is_autofill_unchargeable == True</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_weekly_timesheet_report_wizard" model="ir.actions.act_window">
+        <field name="name">Weekly Timesheet Report</field>
+        <field name="res_model">weekly.timesheet.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_timesheet_reporting_custom"
+              name="Reporting"
+              parent="hr_timesheet.timesheet_menu_root"
+              sequence="50"/>
+
+    <menuitem id="menu_weekly_timesheet_report"
+              name="Employee Timesheet Report"
+              parent="menu_timesheet_reporting_custom"
+              action="action_weekly_timesheet_report_wizard"
+              sequence="21"/>
+
+     <menuitem id="menu_admin_exception_report"
+              name="Admin Exception Report"
+              parent="menu_timesheet_reporting_custom"
+              action="action_admin_exception_report_wizard"
+              sequence="22"/>
+
+    <menuitem id="menu_project_profitability_report"
+              name="Project Profitability Report"
+              parent="project.menu_project_report"
+              action="action_project_profitability_report_wizard"
+              sequence="23"/>
+
+    <menuitem id="menu_staff_utilization_report"
+              name="Staff Utilization Report"
+              parent="menu_timesheet_reporting_custom"
+              action="action_staff_utilization_report_wizard"
+              sequence="30"/>
+
+</odoo>

@@ -1,0 +1,496 @@
+<odoo>
+    <template id="external_layout_invoice_crowe">
+        <div t-attf-class="header o_company_#{company.id}_layout"
+             t-att-style="report_header_style">
+            <div class="row">
+                <div class="col-3">
+                    <img t-if="company.logo"
+                         t-att-src="image_data_uri(company.logo)"
+                         style="max-height: 60px;" alt="Logo"/>
+                </div>
+                <div class="col-9">
+                    <div class="row" style="margin-bottom:20px;">
+                        <div class="col-xs-6" align="right"
+                             style="font-size: 12pt;line-height: 23px;">
+                            <span class="text-left"
+                                  style="font-size: 18pt;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                <t t-esc="o.company_id.name"/>
+                            </span>
+                            <br/>
+                            <t t-if="o.company_id.zip">PO Box #
+                                <span t-field="o.company_id.zip"/>
+                                ,
+                            </t>
+                            <t t-if="o.company_id.street">
+                                <span t-field="o.company_id.street"/>
+                            </t>
+                            <br/>
+                            <t t-if="o.company_id.street2">
+                                <span t-field="o.company_id.street2"/>
+                                ,
+                            </t>
+                            <t t-if="o.company_id.city">
+                                <span t-field="o.company_id.city"/>
+                            </t>
+                            <t t-if="o.company_id.state_id">
+                                <br/>
+                                <span t-field="o.company_id.state_id.name"/>
+                                ,
+                            </t>
+                            <t t-if="o.company_id.country_id">
+                                <span t-field="o.company_id.country_id.name"/>
+                            </t>
+                            <t t-if="o.company_id.email">
+                                <br/>
+                                <span style="color:#900C3F;">
+                                    <i class="fa fa-envelope"/>
+                                </span>
+                                :
+                                <span t-field="o.company_id.email"/>
+                            </t>
+                            <t t-if="o.company_id.phone">
+                                <br/>
+                                <span style="color:#900C3F;">
+                                    <i class="fa fa-phone"/>
+                                </span>
+                                :
+                                <span t-field="o.company_id.phone"/>
+                            </t>
+                            <t t-if="env.company.cr_no">
+                                <br/>
+                                <span>
+                                    C.R No :
+                                </span>
+                                <span t-field="env.company.cr_no"/>
+                            </t>
+                            <t t-if="env.company.vat">
+                                <br/>
+                                <span>Tax Card No.</span>
+                                <span t-field="env.company.tax_card_no"/>
+                                <span>
+                                    VATIN:
+                                </span>
+                                <span t-field="env.company.vat"/>
+                            </t>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}"
+             t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}}); !important margin-top: 100px;"
+             t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')" >
+            <t t-out="0"/>
+        </div>
+
+        <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+            <div class="text-end" style="border-top: 1px solid black;">
+                <div t-if="report_type == 'pdf'">
+                    Page:
+                    <span class="page"/>
+                    /
+                    <span class="topage"/>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="report_invoice_document_crowe"
+              inherit_id="account.report_invoice_document">
+        <xpath expr="." position="replace">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page"
+                         style="font-size: 14px;">
+                        <br/>
+<!--                        <br/>-->
+                        <div class="col-xs-12 text-center"
+                             style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                            <h4>
+                                <t t-if="o.state=='draft'">
+                                    <u><strong>DRAFT INVOICE</strong></u>
+                                </t>
+                                <t t-if="o.move_type=='out_refund'">
+                                    <u><strong>TAX CREDIT NOTE</strong></u>
+                                </t>
+                                <t t-if="o.move_type=='entry'">
+                                    <strong>
+                                <span t-field="o.journal_id"/></strong>
+                                </t>
+
+                                <t t-if="o.move_type=='out_invoice'">
+                                    <strong t-if="o.amount_tax > 0">
+                                        <u>
+                                        TAX INVOICE
+                                        </u>
+                                    </strong>
+                                    <strong t-else="o.move_type!='out_refund'">
+                                        <u>INVOICE</u>
+                                    </strong>
+                                </t>
+                            </h4>
+                        </div>
+                        <div class="row">
+<!--                            <br/>-->
+<!--                            <br/>-->
+<!--                            <br/>-->
+                            <br/>
+                        </div>
+                        <div class="row">
+                            <br/>
+                            <div name="invoice_address"
+                                 class="col-7"
+                                 style="font-size:16px">
+                                <strong>
+                                    <span t-field="o.partner_id"/>
+                                </strong>
+                                <br/>
+                                <t t-if="o.partner_id.street">
+                                    <span t-field="o.partner_id.street"/>
+                                </t>
+                                <t t-if="o.partner_id.street2">
+                                    <span t-field="o.partner_id.street2"/>
+                                </t>
+                                <t t-if="o.partner_id.street or o.partner_id.street2">
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.city">
+                                    <span t-field="o.partner_id.city"/>
+                                </t>
+                                <t t-if="o.partner_id.state_id">
+                                    <span t-field="o.partner_id.state_id"/>
+                                </t>
+                                <t t-if="o.partner_id.country_id">
+                                    <span t-field="o.partner_id.country_id"/>
+                                </t>
+                                <t t-if="o.partner_id.city or o.partner_id.state_id or o.partner_id.country_id">
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.vat">
+                                    VATIN #:
+                                    <span t-field="o.partner_id.vat"/>
+                                </t>
+                            </div>
+<!--                            <div class="row">-->
+
+<!--                            </div>-->
+
+                            <div class="col-5"
+                                 style="font-size:14px;">
+                                <table class="table">
+                                    <t t-if="o.move_type=='entry'">
+                                            <tr>
+                                        <td style="border:none;">Accounting Date</td>
+                                        <td style="border:none;">:</td>
+                                        <td style="border:none;">
+                                            <t t-if="o.date">
+                                                &amp;nbsp;
+                                                <strong>
+                                                    <span t-field="o.date"/>
+                                                </strong>
+                                            </t>
+<!--                                            <t t-if="not o.date">-->
+<!--                                                &amp;nbsp;-->
+<!--                                                <strong>DRAFT</strong>-->
+<!--                                            </t>-->
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:none;">Journal ID
+                                        </td>
+                                        <td style="border:none;">:</td>
+                                        <td style="border:none;">
+                                            <t t-if="o.name">
+                                                &amp;nbsp;
+                                                <strong>
+                                                    <span t-field="o.name"/>
+                                                </strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                     </t>
+                                    <t t-else="">
+                                    <tr>
+                                        <td style="border:none;">Document</td>
+                                        <td style="border:none;">:</td>
+                                        <td style="border:none;">
+                                            <t t-if="o.name">
+                                                &amp;nbsp;
+                                                <strong>
+                                                    <span t-field="o.name"/>
+                                                </strong>
+                                            </t>
+                                            <t t-if="not o.name">
+                                                &amp;nbsp;
+                                                <strong>DRAFT</strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:none;">Date
+                                        </td>
+                                        <td style="border:none;">:</td>
+                                        <td style="border:none;">
+                                            <t t-if="o.name">
+                                                &amp;nbsp;
+                                                <strong>
+                                                    <span t-field="o.invoice_date"/>
+                                                </strong>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    </t>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <br/>
+                            <t t-if="o.move_type=='entry'">
+                                <strong>
+                                <span>Reference :</span>
+                                <span t-field="o.ref"/></strong>
+                            </t>
+                        </div>
+                        <t t-if="o.move_type not in ['entry','out_refund']">
+                        <strong>TO PROFESSIONAL SERVICES :</strong>
+                        </t>
+                        <t t-else="">
+                            <span t-esc="''"> </span>
+                        </t>
+                        <br/>
+
+                        <table class="table table-condensed"
+                               style="padding-left:2px;width:100%;border:1px solid black;font-size:16px;">
+                            <t t-if="o.move_type!='entry'">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:5%;">
+                                            Sr.No.
+                                        </th>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:37%;">
+                                            DESCRIPTION
+                                        </th>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:15%;">
+                                            Taxable Amount(RO)
+                                        </th>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:7%;">
+                                            Vat
+                                        </th>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:10%;">
+                                            Vat(RO)
+                                        </th>
+                                        <th class="text-right"
+                                            style="border-right:1px solid black;width:15%;">
+                                            Total(RO)
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="count" t-value="0"/>
+                                    <tr t-foreach="o.invoice_line_ids"
+                                        t-as="line" t-att-style="styles">
+                                        <t t-set="count" t-value="count + 1"/>
+                                        <td class="text-center"
+                                            style="border:1px solid black;text-align:center;width:5%;">
+                                            <span t-esc="count"/>
+                                        </td>
+                                        <td
+                                            style="border:1px solid black;text-align:left;width:37%;">
+                                            <span t-esc="line.name"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border:1px solid black;text-align:right;width:15%;">
+                                            <span t-esc="'{0:,.3f}'.format(line.price_subtotal)"/>
+                                        </td>
+                                        <t t-set="vat_total"
+                                           t-value="(line.price_subtotal * 5)/100"/>
+                                        <td class="text-right"
+                                            style="border:1px solid black;text-align:right;width:7%;">
+                                            <div>
+                                                <span t-esc="'%s %s' %(line.tax_ids.amount, '%') "> </span>
+                                            </div>
+                                        </td>
+                                        <t t-set="vat_total"
+                                           t-value="(line.price_subtotal * int(line.tax_ids.amount))/100"/>
+                                        <td class="text-right"
+                                            style="border:1px solid black;text-align:right;width:10%;">
+                                            <div>
+<!--                                            <t t-esc="vat_total"/>-->
+                                            <t t-esc="vat_total" t-options='{"widget": "float","precision": o.currency_id.decimal_places}'/>
+                                            </div>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border:1px solid black;text-align:right;width:15%;">
+                                            <t t-set="t_total"
+                                               t-value="line.price_subtotal + vat_total "/>
+                                            <t t-esc="t_total" t-options='{"widget": "float","precision": o.currency_id.decimal_places}'/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                        <td colspan="2"
+                                            style="border:1px solid black;text-align:left;">
+                                            TOTAL IN RO
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;width:10%">
+                                            <span t-esc="o.amount_untaxed"
+                                                  t-options="{&quot;widget&quot;: &quot;float&quot;,&quot;precision&quot;: o.currency_id.decimal_places}"/>
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;width:7%">
+                                            <span t-esc="''"
+                                                  />
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;width:10%">
+                                            <span t-esc="o.amount_tax"
+                                                  t-options="{&quot;widget&quot;: &quot;float&quot;,&quot;precision&quot;: o.currency_id.decimal_places}"/>
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;width:10%">
+                                            <span t-esc="o.amount_total"
+                                                  t-options="{&quot;widget&quot;: &quot;float&quot;,&quot;precision&quot;: o.currency_id.decimal_places}"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                        <td colspan="6"
+                                            style="border:1px solid black;text-align:left;">
+                                            TOTAL IN WORDS :
+<!--                                            <br/>-->
+                                            <span t-esc="' Rials Omani %s Only' % o.currency_id.amount_to_text(o.amount_total).replace('Rial', '')"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </t>
+
+                            <t t-if="o.move_type=='entry'">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:5%;">
+                                            Account
+                                        </th>
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:10%;">
+                                            Partner
+                                        </th>
+                                         <th class="text-center"
+                                            style="border-right:1px solid black;width:15%;">
+                                            Label
+                                        </th>
+
+                                        <th class="text-center"
+                                            style="border-right:1px solid black;width:10%;">
+                                            Debit
+                                        </th>
+                                        <th class="text-right"
+                                            style="border-right:1px solid black;width:10%;">
+                                            Credit
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="count" t-value="0"/>
+                                    <tr t-foreach="o.invoice_line_ids"
+                                        t-as="line" t-att-style="styles">
+                                        <t t-set="count" t-value="count + 1"/>
+                                        <td class="text-center"
+                                            style="border:1px solid black;text-align:center;width:5%;">
+                                            <span t-esc="line.account_id.name"/>
+                                        </td>
+                                        <td class="text-left"
+                                            style="border:1px solid black;text-align:left;width:10%;">
+                                            <span t-field="line.partner_id.name"/>
+                                        </td>
+                                        <td class="text-left"
+                                            style="border:1px solid black;text-align:left;width:37%;">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border:1px solid black;text-align:right;width:10%;">
+                                            <span t-field="line.debit"/>
+                                        </td>
+                                        <td class="text-right"
+                                            style="border:1px solid black;text-align:right;width:10%;">
+                                            <span t-field="line.credit"/>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                        <td colspan="3"
+                                            style="border:1px solid black;text-align:left;">
+                                            TOTAL IN RO
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;width:10%">
+                                                <span t-esc="sum(o.invoice_line_ids.mapped('debit'))"
+                                                  t-options='{"widget": "float","precision": o.currency_id.decimal_places}'/>
+                                        </td>
+                                        <td style="border:1px solid black;text-align:right;width:10%">
+                                                <span t-esc="sum(o.invoice_line_ids.mapped('credit'))"
+                                                  t-options='{"widget": "float","precision": o.currency_id.decimal_places}'/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </t>
+                            <t t-else="">
+                                <span t-esc="''"/>
+                            </t>
+                        </table>
+                        <t t-if="o.move_type not in ['out_refund', 'entry']">
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <br/>
+                                THE ABOVE AMOUNT IS DUE, PROMPT SETTLEMENT WILL
+                                BE APPRECIATED
+                                <br/>
+                                <div style="font-size:14px;border: 0px solid white;padding-left: 5px;">
+                                    <t t-if="o.company_id.bank_details">
+                                        <strong>PAYMENT IS TO BE MADE TO THE
+                                            FOLLOWING ACCOUNT:
+                                        </strong>
+                                        <br/>
+                                        <span t-field="o.company_id.bank_details"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="font-weight: bold;font-size: 10pt;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;"
+                             class="footer text-center">
+                            <strong>All payments must be issued in the name
+                                of “Crowe Mak Ghazali llc”.
+                            </strong>
+                            <br/>
+                            <strong style="color: #B2BABB;">This is an
+                                electronically generated invoice and does
+                                not require an
+                                authorized signature or seal.
+                            </strong>
+                        </div>
+                        </t>
+                        <t t-else="">
+                            <t t-if="o.move_type=='out_refund'">
+                            <t t-if="o.reversed_entry_id">
+                                <span>Reversal of :</span>
+                                <span t-field="o.reversed_entry_id"/>
+                            </t>
+                                </t>
+
+                            <div style="font-weight: bold;font-size: 10pt;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;"
+                             class="footer text-center">
+                            <strong style="color: #B2BABB;">This is an
+                                electronically generated invoice and does
+                                not require an
+                                authorized signature or seal.
+                            </strong>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <div id="total"/>
+                <div id="reference"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

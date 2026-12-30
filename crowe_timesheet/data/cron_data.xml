@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_timesheet_autofill" model="ir.cron">
+        <field name="name">Timesheet: Auto-fill Unchargeable Hours</field>
+        <field name="model_id" ref="model_hr_timesheet_autofill"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_fill_unchargeable_hours()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active">True</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=(6 - DateTime.now().weekday()) % 7)).replace(hour=11, minute=0, second=0)"/>
+        <field name="numbercall">-1</field>
+        <field name="doall">False</field>
+        <field name="priority">5</field>
+    </record>
+</odoo>

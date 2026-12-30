@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_profitability_pdf_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        .prof-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+                        .prof-table th, .prof-table td { border: 1px solid #999; padding: 3px 5px; }
+                        .prof-table th { background-color: #4472C4; color: #fff; text-align: center; font-weight: bold; }
+                        .tr { text-align: right; }
+                        .tl { text-align: left; }
+                        /* Project row */
+                        .row-project td { background-color: #D9E1F2; font-weight: bold; }
+                        /* Task row */
+                        .row-task td { background-color: #f9f9f9; font-style: italic; }
+                        /* Employee row */
+                        .row-emp td { background-color: #ffffff; }
+                        /* Subtotal row */
+                        .row-sub td { background-color: #f2f2f2; font-weight: bold; }
+                        /* Grand total row */
+                        .row-total td { background-color: #D9E1F2; font-weight: bold; }
+                        .profit-neg { color: red; }
+                        .profit-pos { color: green; }
+                        .title { font-size: 18px; font-weight: bold; margin-bottom: 12px; }
+                        .filter-box { margin-bottom: 12px; font-size: 10px; }
+                        .filter-label { font-weight: bold; background-color: #e0e0e0; padding: 3px 6px; border: 1px solid #999; }
+                        .filter-value { color: #0000cc; padding: 3px 6px; border: 1px solid #999; margin-right: 16px; }
+                    </style>
+                    <div class="title">Profitability Report</div>
+                    <div class="filter-box">
+                        <span class="filter-label">Team</span>
+                        <span class="filter-value"><t t-esc="filters['team']"/></span>
+                        <span class="filter-label">Period</span>
+                        <span class="filter-value"><t t-esc="filters['period']"/></span>
+                    </div>
+                    <table class="prof-table">
+                        <thead>
+                            <tr>
+                                <th class="tl" style="width:22%;">Project / Task / Employee</th>
+                                <th style="width:6%;">Client</th>
+                                <th style="width:6%;">Staff in Charge</th>
+                                <th style="width:4%;">Task</th>
+                                <th style="width:5%;">Hours</th>
+                                <th style="width:7%;">Staff Cost</th>
+                                <th style="width:6%;">Indirect</th>
+                                <th style="width:7%;">Outsourced</th>
+                                <th style="width:6%;">Direct</th>
+                                <th style="width:7%;">Total Cost</th>
+                                <th style="width:7%;">Invoiced</th>
+                                <th style="width:7%;">Profit</th>
+                                <th style="width:5%;">Profit %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="data" t-as="pro">
+                                <!-- ===== PROJECT ROW ===== -->
+                                <tr class="row-project">
+                                    <td class="tl"><t t-esc="pro['project_code']"/></td>
+                                    <td class="tl"><t t-esc="pro['client_name']"/></td>
+                                    <td class="tl"><t t-esc="pro['manager']"/></td>
+                                    <td class="tl"><t t-esc="pro['task_code']"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.1f}'.format(pro['total_hours'])"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.2f}'.format(pro['staff_cost'])"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.2f}'.format(pro['indirect'])"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.2f}'.format(pro['outsourced'])"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.2f}'.format(pro['direct'])"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.2f}'.format(pro['total_cost'])"/></td>
+                                    <td class="tr"><t t-esc="'{0:,.2f}'.format(pro['invoiced'])"/></td>
+                                    <td class="tr">
+                                        <t t-attf-class="#{' profit-neg' if pro['profit'] &lt; 0 else ' profit-pos'}">
+                                            <t t-esc="'{0:,.2f}'.format(pro['profit'])"/>
+                                        </t>
+                                    </td>
+                                    <td class="tr"><t t-esc="'{0:,.0f}%'.format(pro['profit_percent'])"/></td>
+                                </tr>
+                                <t t-foreach="pro.get('tasks', [])" t-as="task">
+                                    <tr class="row-task">
+                                        <td class="tl" style="padding-left:16px;">
+                                            <t t-esc="task['task_name']"/>
+                                        </td>
+                                        <td></td>
+                                        <td class="tl"><t t-esc="task.get('staff_in_charge', '')"/></td>
+                                        <td class="tl"><t t-esc="task['task_code']"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.1f}'.format(task['hours'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(task['staff_cost'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(task['indirect'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(task['outsourced'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(task['direct'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(task['total_cost'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(task.get('invoiced', 0.0))"/></td>
+                                        <td class="tr">
+                                            <t t-attf-class="#{' profit-neg' if task.get('profit', 0.0) &lt; 0 else ' profit-pos'}">
+                                                <t t-esc="'{0:,.2f}'.format(task.get('profit', 0.0))"/>
+                                            </t>
+                                        </td>
+                                        <td class="tr"><t t-esc="'{0:,.0f}%'.format(task.get('profit_percent', 0.0))"/></td>
+                                    </tr>
+                                    <t t-foreach="task.get('employees', [])" t-as="emp">
+                                        <tr class="row-emp">
+                                            <td class="tl" style="padding-left:32px;">
+                                                <t t-esc="emp['name']"/>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="tr"><t t-esc="'{0:,.1f}'.format(emp['hours'])"/></td>
+                                            <td class="tr"><t t-esc="'{0:,.2f}'.format(emp['cost'])"/></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </t>
+
+                            <tr style="height:14px;">
+                                <td colspan="13" style="border:none;"></td>
+                            </tr>
+                            <t t-foreach="manager_stats" t-as="manager">
+                                <t t-foreach="manager_stats[manager]" t-as="task_code">
+                                    <t t-set="vals" t-value="manager_stats[manager][task_code]"/>
+                                    <tr class="row-sub">
+                                        <td colspan="2" class="tl">Subtotals</td>
+                                        <td class="tl"><t t-esc="manager"/></td>
+                                        <td class="tl"><t t-esc="task_code"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.1f}'.format(vals['total_hours'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['staff_cost'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['indirect'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['outsourced'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['direct'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['total_cost'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['invoiced'])"/></td>
+                                        <td class="tr"><t t-esc="'{0:,.2f}'.format(vals['profit'])"/></td>
+                                        <td class="tr">
+                                            <t t-set="p_pct" t-value="vals['profit'] / vals['invoiced'] * 100 if vals['invoiced'] > 0 else 0"/>
+                                            <t t-esc="'{0:,.0f}%'.format(p_pct)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <tr class="row-total">
+                                <td colspan="3" class="tl">Grand Total</td>
+                                <td></td>
+                                <td class="tr"><t t-esc="'{0:,.1f}'.format(grand_total['total_hours'])"/></td>
+                                <td class="tr"><t t-esc="'{0:,.2f}'.format(grand_total['staff_cost'])"/></td>
+                                <td class="tr"><t t-esc="'{0:,.2f}'.format(grand_total['indirect'])"/></td>
+                                <td class="tr"><t t-esc="'{0:,.2f}'.format(grand_total['outsourced'])"/></td>
+                                <td class="tr"><t t-esc="'{0:,.2f}'.format(grand_total['direct'])"/></td>
+                                <td class="tr"><t t-esc="'{0:,.2f}'.format(grand_total['total_cost'])"/></td>
+                                <td class="tr"><t t-esc="'{0:,.2f}'.format(grand_total['invoiced'])"/></td>
+                                <td class="tr">
+                                    <t t-attf-class="#{' profit-neg' if grand_total['profit'] &lt; 0 else ' profit-pos'}">
+                                        <t t-esc="'{0:,.2f}'.format(grand_total['profit'])"/>
+                                    </t>
+                                </td>
+                                <td class="tr">
+                                    <t t-set="g_pct" t-value="grand_total['profit'] / grand_total['invoiced'] * 100 if grand_total['invoiced'] > 0 else 0"/>
+                                    <t t-esc="'{0:,.0f}%'.format(g_pct)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

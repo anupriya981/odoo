@@ -1,0 +1,1098 @@
+<odoo>
+    <data>
+        <!-- Creating a survey for annexure bd -->
+        <record id="crowe_annexure_bd_survey" model="survey.survey">
+            <field name="title">ETHICS AND INDEPENDENCE CHECKLIST FOR PARTNERS’ DECLARATION</field>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="access_mode">public</field>
+            <field name="users_can_go_back" eval="False"/>
+            <field name="scoring_type">no_scoring</field>
+            <field name="questions_layout">page_per_section</field>
+            <field name="description" type="html">
+                <p>Ethics and independence checklist for partners' declaration.</p>
+            </field>
+            <field name="description_done" type="html">
+                <p>Thank you for completing the survey.</p>
+            </field>
+        </record>
+        <!-- Partner Details -->
+        <record id="crowe_annexure_bd_survey_s1" model="survey.question">
+            <field name="title">Partner Details</field>
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">1</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Detail 1 -->
+        <record id="crowe_annexure_bd_survey_s1_d1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Name</field>
+            <field name="question_type">char_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Detail 2 -->
+        <record id="crowe_annexure_bd_survey_s1_d2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">1</field>
+            <field name="title">Date</field>
+            <field name="question_type">date</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- 1.0 FIT AND PROPER STATUS page -->
+        <record id="crowe_annexure_bd_survey_s2" model="survey.question">
+            <field name="title">1.0 FIT AND PROPER STATUS</field>
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Heading 1 -->
+        <record id="crowe_annexure_bd_survey_s2_h1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Financial integrity and reliability</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 1 -->
+        <record id="crowe_annexure_bd_survey_s2_d1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1.1 Have you:</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Question a -->
+        <record id="crowe_annexure_bd_survey_s2_1_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">a) Had a court judgement against you about a debt in the last ten years?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question b -->
+        <record id="crowe_annexure_bd_survey_s2_1_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">b) Made any compromise arrangement with your creditors or otherwise failed to satisfy creditors in full in the last ten years?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question c -->
+        <record id="crowe_annexure_bd_survey_s2_1_q3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">c) Ever been declared bankrupt or been the subject of a bankruptcy court order?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q3_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q3_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question d -->
+        <record id="crowe_annexure_bd_survey_s2_1_q4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">d) Had a bankruptcy petition served on you?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q4_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q4"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q4_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q4"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question e -->
+        <record id="crowe_annexure_bd_survey_s2_1_q5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">e) Ever signed a trust deed for, made an assignment for the benefit of, or made any arrangements for the payment of a composition to creditors?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q5_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q5"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_1_q5_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_1_q5"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Heading 2 -->
+        <record id="crowe_annexure_bd_survey_s2_h2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Convictions or civil liabilities</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 2 -->
+        <record id="crowe_annexure_bd_survey_s2_d2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1.2 Have you at any time:</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Question a -->
+        <record id="crowe_annexure_bd_survey_s2_2_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">a) Pleaded guilty to or been found guilty of any offence?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_2_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_2_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_2_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_2_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question b -->
+        <record id="crowe_annexure_bd_survey_s2_2_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">b) Been the subject of any civil action relating to your business or professional activities which has resulted in a finding against you or a settlement being agreed in the last five years?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_2_q2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_2_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_2_q2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_2_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question c -->
+        <record id="crowe_annexure_bd_survey_s2_2_q3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">c) Ever been disqualified by a court from being a director or acting in the management or affairs of any company?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_2_q3_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_2_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_2_q3_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_2_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Heading 3 -->
+        <record id="crowe_annexure_bd_survey_s2_h3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Good reputation and character</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 3 -->
+        <record id="crowe_annexure_bd_survey_s2_d3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1.3 In the last ten years have you ever been:</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Question a -->
+        <record id="crowe_annexure_bd_survey_s2_3_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">a) Refused or restricted in the right to carry on any trade, business, or profession for which a licence, registration, or other authority is required?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question b -->
+        <record id="crowe_annexure_bd_survey_s2_3_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">b) Investigated for professional misconduct or malpractice where a formal complaint was proved?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question c -->
+        <record id="crowe_annexure_bd_survey_s2_3_q3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">c) Subject to disciplinary procedures by a professional body or employer resulting in a finding against you?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q3_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q3_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question d -->
+        <record id="crowe_annexure_bd_survey_s2_3_q4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">d) Reprimanded, excluded, disciplined, or publicly criticised by a professional body?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q4_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q4"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q4_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q4"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question e -->
+        <record id="crowe_annexure_bd_survey_s2_3_q5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">e) Refused entry to or excluded from membership of any profession or vocation?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q5_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q5"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q5_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q5"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question f -->
+        <record id="crowe_annexure_bd_survey_s2_3_q6" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">f) Dismissed or requested to resign from any office, employment or partnership?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q6_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q6"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q6_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q6"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question g -->
+        <record id="crowe_annexure_bd_survey_s2_3_q7" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">g) Reprimanded, warned about future conduct, disciplined or publicly criticised by any regulatory body, or any officially appointed inquiry concerned with the regulation of financial, professional, or other business activity?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q7_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q7"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q7_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q7"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question h -->
+        <record id="crowe_annexure_bd_survey_s2_3_q8" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">h) The subject of a court order at the instigation of any regulatory body, or any officially appointed inquiry concerned with the regulation of a financial, professional, or other business activity?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q8_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q8"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_3_q8_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_3_q8"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 4 -->
+        <record id="crowe_annexure_bd_survey_s2_4_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1.4 Are you currently undergoing any investigation or disciplinary procedure as described in 1.3 above?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_4_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_4_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_4_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_4_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 5 -->
+        <record id="crowe_annexure_bd_survey_s2_5_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">1.5 Note below the circumstances relating to any ‘yes’ answers in 1.1 to 1.4 above or any other matters of which the firm should be aware in connection with your fit and proper status. In relation to a conviction, please give details of which court convicted you, the offence, the penalty imposed, and the date of the conviction</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_5_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_5_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s2_5_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s2_5_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- 2.0 Independance page -->
+        <record id="crowe_annexure_bd_survey_s3" model="survey.question">
+            <field name="title">2.0 INDEPENDENCE</field>
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Note -->
+        <record id="crowe_annexure_bd_survey_s3_n1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Note</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>An interest in shares or other investments may be direct or as a beneficiary, director, trustee or investor in an entity that has such an interest. Prohibited investments relate specifically to the principals, staff, and associates of listed company auditors. However, any firm could identify prohibited investments.</p>
+            </field>
+        </record>
+        <!-- Heading 1 -->
+        <record id="crowe_annexure_bd_survey_s3_h1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Beneficial, financial, and other interests</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 1 -->
+        <record id="crowe_annexure_bd_survey_s3_d1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.1 Do you or anyone closely connected with you have:</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Question a -->
+        <record id="crowe_annexure_bd_survey_s3_1_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">a) A direct or indirect financial, beneficial or other interest in shares or other investments in a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question b -->
+        <record id="crowe_annexure_bd_survey_s3_1_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">b) A mutual business interest with a client or a principal of a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question c -->
+        <record id="crowe_annexure_bd_survey_s3_1_q3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">c) A loan from or to or given or accepted any guarantee from or to a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q3_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q3_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question d -->
+        <record id="crowe_annexure_bd_survey_s3_1_q4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">d) An interest in any prohibited investments?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q4_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q4"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q4_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q4"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question e -->
+        <record id="crowe_annexure_bd_survey_s3_1_q5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">e) Voting rights in any other registered auditor?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q5_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q5"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_1_q5_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_1_q5"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 2 -->
+        <record id="crowe_annexure_bd_survey_s3_2_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.2 Are you connected in any way with any other business that provides services, goods or advice to a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_2_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_2_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_2_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_2_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 3 -->
+        <record id="crowe_annexure_bd_survey_s3_3_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.3 Have you accepted goods or services on favourable terms, or received undue hospitality from a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_3_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_3_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_3_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_3_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 4 -->
+        <record id="crowe_annexure_bd_survey_s3_4_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.4 Do you act as a cheque signatory or in any management or shadow management role for a client or entity that holds shares in a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_4_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_4_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_4_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_4_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Heading 2 -->
+        <record id="crowe_annexure_bd_survey_s3_h2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Employment by and involvement with a client</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 5 -->
+        <record id="crowe_annexure_bd_survey_s3_d5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.5 Have you been:</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Question a -->
+        <record id="crowe_annexure_bd_survey_s3_5_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">a) Employed by or an officer of a client in the last two years?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_5_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_5_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_5_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_5_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question b -->
+        <record id="crowe_annexure_bd_survey_s3_5_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">b) Seconded to or involved in the management, business, activities or records of a client other than as part of the work of this firm?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_5_q2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_5_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_5_q2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_5_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 6 -->
+        <record id="crowe_annexure_bd_survey_s3_6_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.6 Are you intending to join or currently negotiating with a view to joining a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_6_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_6_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_6_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_6_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Heading 3 -->
+        <record id="crowe_annexure_bd_survey_s3_h3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Trusts</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 7 -->
+        <record id="crowe_annexure_bd_survey_s3_7_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.7 Do you have a beneficial interest in a trust holding shares or other investments in a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_7_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_7_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_7_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_7_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 8 -->
+        <record id="crowe_annexure_bd_survey_s3_8_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.8 Are you a trustee of a trust that holds shares or other investments in a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_8_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_8_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_8_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_8_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Heading 4 -->
+        <record id="crowe_annexure_bd_survey_s3_h4" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Personal and family relationships</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 9 -->
+        <record id="crowe_annexure_bd_survey_s3_d9" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.9 Do you have a personal or family relationship with: A</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Question a -->
+        <record id="crowe_annexure_bd_survey_s3_9_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">a) client or officer or employee or of a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_9_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_9_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_9_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_9_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question b -->
+        <record id="crowe_annexure_bd_survey_s3_9_q2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">b) Any person who is connected with a client as in 2.2 to 2.8 above?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_9_q2_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_9_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_9_q2_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_9_q2"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Question c -->
+        <record id="crowe_annexure_bd_survey_s3_9_q3" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">c) Are you aware of any other interest in or connection with a client?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_9_q3_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_9_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s3_9_q3_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s3_9_q3"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 10 -->
+        <record id="crowe_annexure_bd_survey_s3_10_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.10 Note below the circumstances and details of interests relating to any ‘yes’ answers in 2.1 to 2.9 above or any other matters of which the firm should be aware in connection with your independence. In particular, give details of any outside business interests.</field>
+            <field name="question_type">text_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Heading 5 -->
+        <record id="crowe_annexure_bd_survey_s3_h5" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Industrial and Provident and Friendly Societies</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 11 -->
+        <record id="crowe_annexure_bd_survey_s3_11_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.11 Please list any client societies in which you are employed or an officer. (Please see attached list) If none please state none.</field>
+            <field name="question_type">text_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Heading 6 -->
+        <record id="crowe_annexure_bd_survey_s3_h6" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Solicitors</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 12 -->
+        <record id="crowe_annexure_bd_survey_s3_12_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.12 For any solicitors, both client and non-client, practices, please state if you are related in any way to a solicitor, you complete the accounting records for a solicitor’s practice, place reliance for other client referrals or you are a client or former client of a solicitor. (Please see attached list) If none please state none.</field>
+            <field name="question_type">text_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- Heading 7 -->
+        <record id="crowe_annexure_bd_survey_s3_h7" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Outside Business interests</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 13 -->
+        <record id="crowe_annexure_bd_survey_s3_13_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">2.13 The firm must be independent in its dealing with clients. Please state below any business interests you have and any directorships held. If none please state none.</field>
+            <field name="question_type">text_box</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <!-- 3.0 Confidentiality page -->
+        <record id="crowe_annexure_bd_survey_s4" model="survey.question">
+            <field name="title">3.0 CONFIDENTIALITY</field>
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Heading 1 -->
+        <record id="crowe_annexure_bd_survey_s4_h1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Confidentiality and security</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 1 -->
+        <record id="crowe_annexure_bd_survey_s4_1_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.1 Working papers and client information must always be kept secure so that unauthorized access is not gained by the client’s staff or third parties.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_1_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_1_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_1_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_1_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 2 -->
+        <record id="crowe_annexure_bd_survey_s4_2_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.2 The firm’s procedures and details of the work undertaken for clients must not be disclosed to third parties without proper approval by a principal.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_2_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_2_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_2_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_2_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 3 -->
+        <record id="crowe_annexure_bd_survey_s4_3_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.3 Information about a client must not be disclosed to the client’s staff or third parties without proper approval from a principal or the client.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_3_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_3_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_3_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_3_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 4 -->
+        <record id="crowe_annexure_bd_survey_s4_4_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.4 Information about a client must not be discussed where it could be overheard by the client&#39;s staff or third parties.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_4_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_4_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_4_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_4_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 5 -->
+        <record id="crowe_annexure_bd_survey_s4_5_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.5 The firm’s security procedures in respect of computers, filing, buildings, assets and records must be observed at all times.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_5_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_5_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_5_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_5_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Heading 2 -->
+        <record id="crowe_annexure_bd_survey_s4_h2" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">Use of information and conflicts of interest</field>
+            <field name="question_type">simple_choice</field>
+        </record>
+        <!-- Description 6 -->
+        <record id="crowe_annexure_bd_survey_s4_6_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.6 You must not use information in respect of a client for your own or anyone else’s personal advantage.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_6_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_6_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_6_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_6_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 7 -->
+        <record id="crowe_annexure_bd_survey_s4_7_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.7 You must be aware of the statutory provisions against insider dealing.</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_7_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_7_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_7_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_7_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- Description 8 -->
+        <record id="crowe_annexure_bd_survey_s4_8_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">3.8 You must inform a principal immediately you become aware of a conflict of interest between yourself and a client or between clients</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_8_q1_a1" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_8_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">Yes</field>
+        </record>
+        <record id="crowe_annexure_bd_survey_s4_8_q1_a2" model="survey.question.answer">
+            <field name="question_id" ref="crowe_annexure_bd_survey_s4_8_q1"/>
+            <field name="sequence">1</field>
+            <field name="value">No</field>
+        </record>
+        <!-- 4.0 Declarations page -->
+        <record id="crowe_annexure_bd_survey_s5" model="survey.question">
+            <field name="title">4.1 DECLARATIONS</field>
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="question_type" eval="False"/>
+            <field name="is_page" eval="True"/>
+        </record>
+        <!-- Description 2 -->
+        <record id="crowe_annexure_bd_survey_s5_2_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.2 Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>I have answered the above questions truthfully and honestly, to the best of my knowledge and belief. Should any of the above circumstances change, I shall inform the Firm immediately.</p>
+            </field>
+        </record>
+        <!-- Description 3 -->
+        <record id="crowe_annexure_bd_survey_s5_3_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.3 Declaration as to Fit and Proper Status</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>I have considered the factors for my Fit and Proper Status with respect to my services for the Firm, including but not limited to factors stated in section 1 above, and I hereby confirm that I am a Fit and Proper Person for rendering professional services for the Firm.</p>
+            </field>
+        </record>
+        <!-- Description 4 -->
+        <record id="crowe_annexure_bd_survey_s5_4_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.4 Cyber Security Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>I hereby confirm that I have been provided with the Cyber Security Awareness by Circulars and Classroom Training, and I shall abide by all the instructions communicated to me in this behalf. I hereby confirm that this undertaking shall form part of my responsibilities set out in my employment/services contract concluded with the Firm.</p>
+            </field>
+        </record>
+        <!-- Description 5 -->
+        <record id="crowe_annexure_bd_survey_s5_5_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.5 Anti-money Laundering Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>I have read and understood the Firm’s AML/CFT Policies and procedures and I confirm that I shall fully comply with these policies and procedures. I understand my obligation to report knowledge or suspicion of money laundering or terrorist financing and will make sure I report as required. I am aware of my obligation to not make any disclosure, which could amount to tipping off or prejudicing an investigation.</p>
+            </field>
+        </record>
+        <!-- Description 6 -->
+        <record id="crowe_annexure_bd_survey_s5_6_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.6 Ethical Compliance Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p style="margin-bottom: 0px;">I am familiar with the conditions that may cause threat or compromise to ethical principles according to Part 3 of the IESBA Code of Ethics and principles of professional conduct applicable to me as a member of this Firm. Such conditions may include:</p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                    - Conflicts of interest
+                </p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                    - Professional Appointments
+                </p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Second Opinions
+                </p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Fees and other types of remunerations
+                </p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Inducements including gifts and hospitality
+                </p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Custody of client assets
+                </p>
+                <p style="margin-bottom: 0px;">
+                    <span class="oe-tabs" style="width:40px;"/>
+                - Responding to non-compliance of laws and regulations.
+                </p>
+                <p style="margin-bottom: 0px;">I understand that I am duty-bound to report any such conditions to the Firm, whether present at the time of my joining of the Firm or subsequently arising, and I hereby undertake to report these conditions accordingly.</p>
+            </field>
+        </record>
+        <!-- Description 7 -->
+        <record id="crowe_annexure_bd_survey_s5_7_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.7 Confidentiality Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>I am aware that I am personally responsible for safeguarding the confidentiality of client data/information, including the client’s personnel information and the Firm’s resources. I will not use information in respect of a client for my own or anyone else’s personal advantage. I am aware of the statutory provisions against insider dealing/trading. I will inform my Reporting Partner immediately upon becoming aware of a conflict of interest between myself and a client or between clients.</p>
+            </field>
+        </record>
+        <!-- Description 8 -->
+        <record id="crowe_annexure_bd_survey_s5_8_q1" model="survey.question">
+            <field name="survey_id" ref="crowe_annexure_bd_survey"/>
+            <field name="sequence">2</field>
+            <field name="title">4.8 Independence Declaration</field>
+            <field name="question_type">simple_choice</field>
+            <field name="description" type="html">
+                <p>I am aware that I am required to comply with Independence requirements at all times for all the engagements/jobs that are assigned to me. I acknowledge the responsibility to inform the Firm on a timely basis for any breach or potential breaches of independence on a timely basis. For my role of Engagement Partner or EQ Reviewer for the engagements, I have not accepted any gifts, other than of an insignificant amount, which could result in a violation of the Firm’s policy and impair the Independence. I am aware that I have a personal responsibility to report any relationships, potential or perceived, that could result in issues like breach of objectivity/ confidentiality, conflict of independence, conflict of interest, or favoritism.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

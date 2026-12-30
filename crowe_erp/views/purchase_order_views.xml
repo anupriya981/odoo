@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  To inherit sale order line form view  -->
+    <record model="ir.ui.view" id="purchase_order_form">
+        <field name="name">purchase.order.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="hide_create_bill" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@id='draft_confirm']" position="replace">
+                <button name="button_confirm" type="object" groups="purchase.group_purchase_manager"
+                    states="draft"
+                    context="{'validate_analytic': True}" string="Confirm Order" id="draft_confirm"
+                />
+            </xpath>
+            <xpath expr="//button[@id='bid_confirm']" position="replace">
+                <button name="button_confirm" type="object" states="sent" string="Confirm Order"
+                    groups="purchase.group_purchase_manager"
+                    context="{'validate_analytic': True}" class="oe_highlight" id="bid_confirm"
+                    data-hotkey="v" />
+            </xpath>
+            <xpath expr="(//button[@name='action_create_invoice'])[1]" position="replace">
+                <button name="action_create_invoice" string="Create Bill" type="object" class="oe_highlight" context="{'create_bill':True}" attrs="{'invisible': ['|', '|', ('state', 'not in', ('purchase', 'done')), ('invoice_status', 'in', ('no', 'invoiced')), ('hide_create_bill', '=', True)]}" data-hotkey="w"/>
+            </xpath>
+            <xpath expr="(//button[@name='action_create_invoice'])[2]" position="replace">
+                <button name="action_create_invoice" string="Create Bill" type="object" context="{'create_bill':True}" attrs="{'invisible': ['|', '|', '|', ('state', 'not in', ('purchase', 'done')), ('invoice_status', 'not in', ('no', 'invoiced')), ('order_line', '=', []), ('hide_create_bill', '=', True)]}" data-hotkey="w"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

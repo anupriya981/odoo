@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_staff_utilization_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <style>
+                        .report-container { font-family: 'Arial', sans-serif; font-size: 10px; }
+                        .report-title { font-size: 26px; margin-bottom: 20px; font-weight: normal; }
+                        .team-box { border: 1px solid black; padding: 2px 5px; display: inline-block; margin-bottom: 15px; }
+                        .team-label { font-weight: bold; width: 80px; display: inline-block; }
+                        .team-name { color: #0056b3; font-weight: bold; }
+
+                        .table-util { border-collapse: collapse; width: 100%; table-layout: fixed; }
+                        .table-util th, .table-util td { border: 1px solid black; padding: 3px; text-align: center; }
+                        .table-util th { font-weight: normal; }
+                        .header-main { font-weight: bold; text-align: left; background-color: white; }
+                        .header-period { font-weight: bold; font-size: 11px; }
+                        .staff-member-cell { text-align: left; font-weight: bold; width: 95px; }
+                        .under-performance { color: red; }
+
+                        /* Column widths */
+                        .col-staff { width: 95px; }
+                        .col-val  { width: 48px; }
+                    </style>
+                    <div class="report-container">
+                        <div class="report-title">Staff Utilization Report</div>
+                        <t t-foreach="report_data" t-as="manager_group">
+                            <div class="team-box">
+                                <span class="team-label">Team</span>
+                                <span class="team-name"><t t-out="manager_group['manager']"/></span>
+                            </div>
+                            <table class="table-util mb-4">
+                                <thead>
+                                    <tr>
+                                        <th class="col-staff staff-member-cell">Staff</th>
+                                        <th colspan="6" class="header-period">Week</th>
+                                        <th colspan="6" class="header-period">Month</th>
+                                        <th colspan="6" class="header-period">Year to Date</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="staff-member-cell">Member</th>
+                                        <!-- Week sub-headers -->
+                                        <th class="col-val">Chargeable</th>
+                                        <th class="col-val">Bus Dev</th>
+                                        <th class="col-val">Annual/Sick</th>
+                                        <th class="col-val">Other Leave</th>
+                                        <th class="col-val">Unchargeable</th>
+                                        <th class="col-val">Utilized %</th>
+                                        <!-- Month sub-headers -->
+                                        <th class="col-val">Chargeable</th>
+                                        <th class="col-val">Bus Dev</th>
+                                        <th class="col-val">Annual/Sick</th>
+                                        <th class="col-val">Other Leave</th>
+                                        <th class="col-val">Unchargeable</th>
+                                        <th class="col-val">Utilized %</th>
+                                        <!-- YTD sub-headers -->
+                                        <th class="col-val">Chargeable</th>
+                                        <th class="col-val">Bus Dev</th>
+                                        <th class="col-val">Annual/Sick</th>
+                                        <th class="col-val">Other Leave</th>
+                                        <th class="col-val">Unchargeable</th>
+                                        <th class="col-val">Utilized %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="manager_group['employees']" t-as="emp">
+                                        <tr>
+                                            <td class="staff-member-cell"><t t-out="emp['name']"/></td>
+                                            <!-- Week -->
+                                            <td><t t-out="int(emp['week']['chargeable']) if emp['week']['chargeable'] % 1 == 0 else '%.1f' % emp['week']['chargeable']"/></td>
+                                            <td><t t-out="int(emp['week']['bus_dev']) if emp['week']['bus_dev'] % 1 == 0 else '%.1f' % emp['week']['bus_dev']"/></td>
+                                            <td><t t-out="int(emp['week']['vacation']) if emp['week']['vacation'] % 1 == 0 else '%.1f' % emp['week']['vacation']"/></td>
+                                            <td><t t-out="int(emp['week']['other_leave']) if emp['week']['other_leave'] % 1 == 0 else '%.1f' % emp['week']['other_leave']"/></td>
+                                            <td><t t-out="int(emp['week']['unchargeable']) if emp['week']['unchargeable'] % 1 == 0 else '%.1f' % emp['week']['unchargeable']"/></td>
+                                            <td t-attf-class="{{'under-performance' if emp['week']['utilization'] &lt; 90 else ''}}">
+                                                <t t-out="'%.2f' % (emp['week']['utilization'])"/>%
+                                            </td>
+                                            <!-- Month -->
+                                            <td><t t-out="int(emp['month']['chargeable']) if emp['month']['chargeable'] % 1 == 0 else '%.1f' % emp['month']['chargeable']"/></td>
+                                            <td><t t-out="int(emp['month']['bus_dev']) if emp['month']['bus_dev'] % 1 == 0 else '%.1f' % emp['month']['bus_dev']"/></td>
+                                            <td><t t-out="int(emp['month']['vacation']) if emp['month']['vacation'] % 1 == 0 else '%.1f' % emp['month']['vacation']"/></td>
+                                            <td><t t-out="int(emp['month']['other_leave']) if emp['month']['other_leave'] % 1 == 0 else '%.1f' % emp['month']['other_leave']"/></td>
+                                            <td><t t-out="int(emp['month']['unchargeable']) if emp['month']['unchargeable'] % 1 == 0 else '%.1f' % emp['month']['unchargeable']"/></td>
+                                            <td t-attf-class="{{'under-performance' if emp['month']['utilization'] &lt; 90 else ''}}">
+                                                <t t-out="'%.2f' % (emp['month']['utilization'])"/>%
+                                            </td>
+                                            <!-- YTD -->
+                                            <td><t t-out="int(emp['ytd']['chargeable']) if emp['ytd']['chargeable'] % 1 == 0 else '%.1f' % emp['ytd']['chargeable']"/></td>
+                                            <td><t t-out="int(emp['ytd']['bus_dev']) if emp['ytd']['bus_dev'] % 1 == 0 else '%.1f' % emp['ytd']['bus_dev']"/></td>
+                                            <td><t t-out="int(emp['ytd']['vacation']) if emp['ytd']['vacation'] % 1 == 0 else '%.1f' % emp['ytd']['vacation']"/></td>
+                                            <td><t t-out="int(emp['ytd']['other_leave']) if emp['ytd']['other_leave'] % 1 == 0 else '%.1f' % emp['ytd']['other_leave']"/></td>
+                                            <td><t t-out="int(emp['ytd']['unchargeable']) if emp['ytd']['unchargeable'] % 1 == 0 else '%.1f' % emp['ytd']['unchargeable']"/></td>
+                                            <td t-attf-class="{{'under-performance' if emp['ytd']['utilization'] &lt; 90 else ''}}">
+                                                <t t-out="'%.2f' % (emp['ytd']['utilization'])"/>%
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
