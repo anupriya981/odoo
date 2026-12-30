@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ── Transport Root Menu ─────────────────────────────────────────── -->
+    <menuitem
+        id="menu_education_transport_root"
+        name="Transport"
+        sequence="25"
+        groups="education_security.group_education_admin"/>
+
+    <!-- ── Dashboard ────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_transport_dashboard"
+        name="Dashboard"
+        parent="menu_education_transport_root"
+        action="action_education_transport_dashboard"
+        sequence="1"/>
+
+    <!-- ── Vehicles ─────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_transport_vehicles"
+        name="Vehicles"
+        parent="menu_education_transport_root"
+        action="fleet_vehicle_action_transport"
+        sequence="10"/>
+
+    <!-- ── Routes ───────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_transport_routes"
+        name="Routes"
+        parent="menu_education_transport_root"
+        action="education_transport_route_action"
+        sequence="20"/>
+
+    <!-- ── Student Assignments ──────────────────────────────────────────── -->
+    <menuitem
+        id="menu_transport_assignments"
+        name="Student Assignments"
+        parent="menu_education_transport_root"
+        action="education_transport_assignment_action"
+        sequence="30"/>
+
+    <!-- ── Transportation Fee Invoices ──────────────────────────────────── -->
+    <menuitem
+        id="menu_transport_fee"
+        name="Transportation Fee"
+        parent="menu_education_transport_root"
+        action="account_move_action_transport_fee"
+        sequence="40"/>
+ </odoo>

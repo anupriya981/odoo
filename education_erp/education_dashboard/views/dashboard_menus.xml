@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dashboards Root Menu -->
+    <menuitem
+        id="education_dashboard_menu_root"
+        name="Dashboards"
+        parent="education_config.menu_education_root"
+        sequence="1"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"
+    />
+
+    <menuitem
+        id="education_dashboard_menu_admin"
+        name="Admin Dashboard"
+        parent="education_dashboard_menu_root"
+        action="education_dashboard_action_admin"
+        sequence="10"
+        groups="education_security.group_education_admin"
+    />
+
+    <menuitem
+        id="education_dashboard_menu_faculty"
+        name="Faculty Dashboard"
+        parent="education_dashboard_menu_root"
+        action="education_dashboard_action_faculty"
+        sequence="20"
+        groups="education_security.group_education_teacher,education_security.group_education_admin"
+    />
+
+ </odoo>

@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ================================================================= -->
+    <!-- 1. Dedicated Transport Drivers (res.partner)                      -->
+    <!-- ================================================================= -->
+    <record id="partner_driver_ramesh" model="res.partner">
+        <field name="name">Ramesh Kumar</field>
+        <field name="email">ramesh.driver@school.example.com</field>
+        <field name="phone">+91 98470 11001</field>
+        <field name="is_company" eval="False"/>
+        <field name="comment">Senior Driver — Route 01 (North Campus Express).</field>
+    </record>
+
+    <record id="partner_driver_suresh" model="res.partner">
+        <field name="name">Suresh Nair</field>
+        <field name="email">suresh.driver@school.example.com</field>
+        <field name="phone">+91 98470 22002</field>
+        <field name="is_company" eval="False"/>
+        <field name="comment">Driver — Route 02 (South Metro Corridor).</field>
+    </record>
+
+    <record id="partner_driver_vijay" model="res.partner">
+        <field name="name">Vijay Singh</field>
+        <field name="email">vijay.driver@school.example.com</field>
+        <field name="phone">+91 98470 33003</field>
+        <field name="is_company" eval="False"/>
+        <field name="comment">Driver — Route 03 (East Tech Hub).</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Fleet Vehicle Brands & Models (fleet.vehicle.model.brand/model)-->
+    <!-- ================================================================= -->
+    <record id="brand_tata" model="fleet.vehicle.model.brand">
+        <field name="name">Tata Motors</field>
+    </record>
+
+    <record id="brand_ashok_leyland" model="fleet.vehicle.model.brand">
+        <field name="name">Ashok Leyland</field>
+    </record>
+
+    <record id="brand_force" model="fleet.vehicle.model.brand">
+        <field name="name">Force Motors</field>
+    </record>
+
+    <record id="model_tata_starbus" model="fleet.vehicle.model">
+        <field name="name">Starbus 40-Seater</field>
+        <field name="brand_id" ref="brand_tata"/>
+    </record>
+
+    <record id="model_leyland_sunshine" model="fleet.vehicle.model">
+        <field name="name">Sunshine 50-Seater</field>
+        <field name="brand_id" ref="brand_ashok_leyland"/>
+    </record>
+
+    <record id="model_force_traveller" model="fleet.vehicle.model">
+        <field name="name">Traveller 18-Seater</field>
+        <field name="brand_id" ref="brand_force"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Transport Routes (education.transport.route)                   -->
+    <!-- ================================================================= -->
+    <record id="route_north_campus" model="education.transport.route">
+        <field name="name">Route 01 — North Campus Express</field>
+        <field name="description">Serves northern residential suburbs, university township, and north express bypass.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="route_south_metro" model="education.transport.route">
+        <field name="name">Route 02 — South Metro Corridor</field>
+        <field name="description">Connects central bus terminals, south green metro line, and lakeside colonies.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="route_east_tech" model="education.transport.route">
+        <field name="name">Route 03 — East Tech Hub</field>
+        <field name="description">Covers eastern IT corridor, university satellite campus, and student residences.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="route_west_valley" model="education.transport.route">
+        <field name="name">Route 04 — West Valley</field>
+        <field name="description">Spans western foothill townships, highlands apartment complexes, and outer circle.</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Route Stops (education.transport.stop)                         -->
+    <!-- ================================================================= -->
+
+    <!-- Route 01 Stops -->
+    <record id="stop_north_gate" model="education.transport.stop">
+        <field name="name">North University Terminal</field>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="sequence">10</field>
+        <field name="fee">1200.0</field>
+        <field name="pickup_time">7.00</field>
+        <field name="drop_time">16.00</field>
+        <field name="distance_km">0.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_clock_tower" model="education.transport.stop">
+        <field name="name">Clock Tower Roundabout</field>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="sequence">20</field>
+        <field name="fee">1400.0</field>
+        <field name="pickup_time">7.25</field>
+        <field name="drop_time">15.75</field>
+        <field name="distance_km">3.5</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_city_park" model="education.transport.stop">
+        <field name="name">Central City Park</field>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="sequence">30</field>
+        <field name="fee">1600.0</field>
+        <field name="pickup_time">7.50</field>
+        <field name="drop_time">15.50</field>
+        <field name="distance_km">7.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_north_junction" model="education.transport.stop">
+        <field name="name">North Hills Junction</field>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="sequence">40</field>
+        <field name="fee">1800.0</field>
+        <field name="pickup_time">7.75</field>
+        <field name="drop_time">15.25</field>
+        <field name="distance_km">11.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Route 02 Stops -->
+    <record id="stop_south_gate" model="education.transport.stop">
+        <field name="name">South Campus Terminal</field>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="sequence">10</field>
+        <field name="fee">1200.0</field>
+        <field name="pickup_time">7.00</field>
+        <field name="drop_time">16.00</field>
+        <field name="distance_km">0.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_metro_station" model="education.transport.stop">
+        <field name="name">Green Line Metro Station</field>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="sequence">20</field>
+        <field name="fee">1500.0</field>
+        <field name="pickup_time">7.30</field>
+        <field name="drop_time">15.70</field>
+        <field name="distance_km">4.5</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_market_square" model="education.transport.stop">
+        <field name="name">Royal Market Square</field>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="sequence">30</field>
+        <field name="fee">1750.0</field>
+        <field name="pickup_time">7.55</field>
+        <field name="drop_time">15.45</field>
+        <field name="distance_km">8.5</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_lake_view" model="education.transport.stop">
+        <field name="name">Lake View Residential Colony</field>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="sequence">40</field>
+        <field name="fee">2000.0</field>
+        <field name="pickup_time">7.80</field>
+        <field name="drop_time">15.20</field>
+        <field name="distance_km">13.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Route 03 Stops -->
+    <record id="stop_east_gate" model="education.transport.stop">
+        <field name="name">East Campus Terminal</field>
+        <field name="route_id" ref="route_east_tech"/>
+        <field name="sequence">10</field>
+        <field name="fee">1200.0</field>
+        <field name="pickup_time">7.00</field>
+        <field name="drop_time">16.00</field>
+        <field name="distance_km">0.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_tech_park" model="education.transport.stop">
+        <field name="name">Cyber Tech Park Entry</field>
+        <field name="route_id" ref="route_east_tech"/>
+        <field name="sequence">20</field>
+        <field name="fee">1500.0</field>
+        <field name="pickup_time">7.25</field>
+        <field name="drop_time">15.75</field>
+        <field name="distance_km">5.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_satellite_town" model="education.transport.stop">
+        <field name="name">Satellite Town Centre</field>
+        <field name="route_id" ref="route_east_tech"/>
+        <field name="sequence">30</field>
+        <field name="fee">1900.0</field>
+        <field name="pickup_time">7.60</field>
+        <field name="drop_time">15.40</field>
+        <field name="distance_km">10.5</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Route 04 Stops -->
+    <record id="stop_west_gate" model="education.transport.stop">
+        <field name="name">West Campus Terminal</field>
+        <field name="route_id" ref="route_west_valley"/>
+        <field name="sequence">10</field>
+        <field name="fee">1200.0</field>
+        <field name="pickup_time">7.00</field>
+        <field name="drop_time">16.00</field>
+        <field name="distance_km">0.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_valley_junction" model="education.transport.stop">
+        <field name="name">Valley Cross Road</field>
+        <field name="route_id" ref="route_west_valley"/>
+        <field name="sequence">20</field>
+        <field name="fee">1650.0</field>
+        <field name="pickup_time">7.40</field>
+        <field name="drop_time">15.60</field>
+        <field name="distance_km">6.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="stop_highland" model="education.transport.stop">
+        <field name="name">Highland Residency Complex</field>
+        <field name="route_id" ref="route_west_valley"/>
+        <field name="sequence">30</field>
+        <field name="fee">2100.0</field>
+        <field name="pickup_time">7.75</field>
+        <field name="drop_time">15.25</field>
+        <field name="distance_km">12.0</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. School Transport Fleet (fleet.vehicle)                         -->
+    <!-- ================================================================= -->
+    <record id="vehicle_bus_01" model="fleet.vehicle">
+        <field name="model_id" ref="model_tata_starbus"/>
+        <field name="license_plate">KL 01 AB 1001</field>
+        <field name="seats">40</field>
+        <field name="is_school_vehicle" eval="True"/>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="driver_id" ref="partner_driver_ramesh"/>
+        <field name="condition">good</field>
+        <field name="last_service_date">2026-08-15</field>
+    </record>
+
+    <record id="vehicle_bus_02" model="fleet.vehicle">
+        <field name="model_id" ref="model_leyland_sunshine"/>
+        <field name="license_plate">KL 02 CD 2002</field>
+        <field name="seats">50</field>
+        <field name="is_school_vehicle" eval="True"/>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="driver_id" ref="partner_driver_suresh"/>
+        <field name="condition">good</field>
+        <field name="last_service_date">2026-08-20</field>
+    </record>
+
+    <record id="vehicle_van_03" model="fleet.vehicle">
+        <field name="model_id" ref="model_force_traveller"/>
+        <field name="license_plate">KL 03 EF 3003</field>
+        <field name="seats">18</field>
+        <field name="is_school_vehicle" eval="True"/>
+        <field name="route_id" ref="route_east_tech"/>
+        <field name="driver_id" ref="partner_driver_vijay"/>
+        <field name="condition">fair</field>
+        <field name="last_service_date">2026-07-10</field>
+    </record>
+
+    <record id="vehicle_van_04" model="fleet.vehicle">
+        <field name="model_id" ref="model_force_traveller"/>
+        <field name="license_plate">KL 04 GH 4004</field>
+        <field name="seats">18</field>
+        <field name="is_school_vehicle" eval="True"/>
+        <field name="route_id" ref="route_west_valley"/>
+        <field name="condition">good</field>
+        <field name="last_service_date">2026-09-01</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 6. Student Transport Assignments (education.transport.assignment) -->
+    <!-- ================================================================= -->
+
+    <!-- John Doe: Monthly Plan on Route 01 -->
+    <record id="assign_john_doe" model="education.transport.assignment">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="stop_id" ref="stop_clock_tower"/>
+        <field name="schedule_type">month</field>
+        <field name="from_date">2026-06-01</field>
+        <field name="previous_invoice_date">2026-09-01</field>
+        <field name="next_invoice_date">2026-10-01</field>
+        <field name="state">active</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Sophia Chen: Monthly Plan on Route 02 -->
+    <record id="assign_sophia_chen" model="education.transport.assignment">
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="stop_id" ref="stop_metro_station"/>
+        <field name="schedule_type">month</field>
+        <field name="from_date">2026-06-01</field>
+        <field name="previous_invoice_date">2026-09-01</field>
+        <field name="next_invoice_date">2026-10-01</field>
+        <field name="state">active</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Jane Smith: Quarterly Plan on Route 03 -->
+    <record id="assign_jane_smith" model="education.transport.assignment">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="route_id" ref="route_east_tech"/>
+        <field name="stop_id" ref="stop_tech_park"/>
+        <field name="schedule_type">quarter</field>
+        <field name="from_date">2026-06-01</field>
+        <field name="previous_invoice_date">2026-09-01</field>
+        <field name="next_invoice_date">2026-12-01</field>
+        <field name="state">active</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- David Miller: Semester Plan on Route 04 -->
+    <record id="assign_david_miller" model="education.transport.assignment">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="route_id" ref="route_west_valley"/>
+        <field name="stop_id" ref="stop_highland"/>
+        <field name="schedule_type">semester</field>
+        <field name="from_date">2026-06-01</field>
+        <field name="previous_invoice_date">2026-09-01</field>
+        <field name="next_invoice_date">2027-01-01</field>
+        <field name="state">active</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Carlos Santana: Current Session Monthly Plan on Route 02 -->
+    <record id="assign_carlos_santana_current" model="education.transport.assignment">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="route_id" ref="route_south_metro"/>
+        <field name="stop_id" ref="stop_market_square"/>
+        <field name="schedule_type">month</field>
+        <field name="from_date">2026-06-01</field>
+        <field name="previous_invoice_date">2026-09-01</field>
+        <field name="next_invoice_date">2026-10-01</field>
+        <field name="state">active</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Carlos Santana: Previous Session Inactive Assignment (2025-2026) -->
+    <record id="assign_carlos_santana_past" model="education.transport.assignment">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2025_2026"/>
+        <field name="route_id" ref="route_north_campus"/>
+        <field name="stop_id" ref="stop_city_park"/>
+        <field name="schedule_type">annual</field>
+        <field name="from_date">2025-06-01</field>
+        <field name="state">inactive</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 7. Transportation Fee Invoices (account.move)                      -->
+    <!-- All invoices created in draft state before posting                -->
+    <!-- ================================================================= -->
+
+    <!-- John Doe: Month 1 Invoice (Posted) -->
+    <record id="invoice_transport_john_doe_m1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_john_doe"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">transportation_fee</field>
+        <field name="assignment_id" ref="assign_john_doe"/>
+        <field name="invoice_date">2026-09-01</field>
+        <field name="invoice_date_due">2026-09-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_transport'),
+            'name': 'Transportation Fee: Route 01 — Stop Clock Tower (September 2026)',
+            'quantity': 1,
+            'price_unit': 1400.0
+        })]"/>
+    </record>
+
+    <!-- John Doe: Month 2 Invoice (Draft) -->
+    <record id="invoice_transport_john_doe_m2" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_john_doe"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">transportation_fee</field>
+        <field name="assignment_id" ref="assign_john_doe"/>
+        <field name="invoice_date">2026-10-01</field>
+        <field name="invoice_date_due">2026-10-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_transport'),
+            'name': 'Transportation Fee: Route 01 — Stop Clock Tower (October 2026)',
+            'quantity': 1,
+            'price_unit': 1400.0
+        })]"/>
+    </record>
+
+    <!-- Sophia Chen: Month 1 Invoice (Posted) -->
+    <record id="invoice_transport_sophia_chen_m1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_sophia_chen"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">transportation_fee</field>
+        <field name="assignment_id" ref="assign_sophia_chen"/>
+        <field name="invoice_date">2026-09-01</field>
+        <field name="invoice_date_due">2026-09-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_transport'),
+            'name': 'Transportation Fee: Route 02 — Stop Green Line Metro (September 2026)',
+            'quantity': 1,
+            'price_unit': 1500.0
+        })]"/>
+    </record>
+
+    <!-- Jane Smith: Quarter 1 Invoice (Posted) -->
+    <record id="invoice_transport_jane_smith_q1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_jane_smith"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">transportation_fee</field>
+        <field name="assignment_id" ref="assign_jane_smith"/>
+        <field name="invoice_date">2026-09-01</field>
+        <field name="invoice_date_due">2026-09-20</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_transport'),
+            'name': 'Transportation Fee: Route 03 — Stop Cyber Tech Park (Q2 September-November 2026)',
+            'quantity': 1,
+            'price_unit': 4500.0
+        })]"/>
+    </record>
+
+    <!-- David Miller: Semester 1 Invoice (Draft) -->
+    <record id="invoice_transport_david_miller_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_david_miller"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">transportation_fee</field>
+        <field name="assignment_id" ref="assign_david_miller"/>
+        <field name="invoice_date">2026-09-01</field>
+        <field name="invoice_date_due">2026-09-30</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_transport'),
+            'name': 'Transportation Fee: Route 04 — Stop Highland Residency (Semester 1 2026-2027)',
+            'quantity': 1,
+            'price_unit': 12600.0
+        })]"/>
+    </record>
+
+    <!-- Carlos Santana: Month 1 Invoice (Posted) -->
+    <record id="invoice_transport_carlos_santana_m1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_carlos_santana"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">transportation_fee</field>
+        <field name="assignment_id" ref="assign_carlos_santana_current"/>
+        <field name="invoice_date">2026-09-01</field>
+        <field name="invoice_date_due">2026-09-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_transport'),
+            'name': 'Transportation Fee: Route 02 — Stop Royal Market Square (September 2026)',
+            'quantity': 1,
+            'price_unit': 1750.0
+        })]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 8. Post Selected Invoices via action_post                          -->
+    <!-- ================================================================= -->
+    <function model="account.move" name="action_post">
+        <value eval="[
+            ref('invoice_transport_john_doe_m1'),
+            ref('invoice_transport_sophia_chen_m1'),
+            ref('invoice_transport_jane_smith_q1'),
+            ref('invoice_transport_carlos_santana_m1')
+        ]"/>
+    </function>
+
+    <!-- ================================================================= -->
+    <!-- 9. Link Current Invoices back to Assignments                      -->
+    <!-- ================================================================= -->
+    <record id="assign_john_doe" model="education.transport.assignment">
+        <field name="current_invoice_id" ref="invoice_transport_john_doe_m2"/>
+    </record>
+
+    <record id="assign_sophia_chen" model="education.transport.assignment">
+        <field name="current_invoice_id" ref="invoice_transport_sophia_chen_m1"/>
+    </record>
+
+    <record id="assign_jane_smith" model="education.transport.assignment">
+        <field name="current_invoice_id" ref="invoice_transport_jane_smith_q1"/>
+    </record>
+
+    <record id="assign_david_miller" model="education.transport.assignment">
+        <field name="current_invoice_id" ref="invoice_transport_david_miller_sem1"/>
+    </record>
+
+    <record id="assign_carlos_santana_current" model="education.transport.assignment">
+        <field name="current_invoice_id" ref="invoice_transport_carlos_santana_m1"/>
+    </record>
+
+ </odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="component_composition.TaskItem">
+        <div class="task-item" style="padding: 10px; border: 1px solid #ddd; margin: 5px;">
+            <span t-esc="props.task.name"/>
+            <button t-on-click="() => props.onDelete(props.task.id)"
+                    style="margin-left: 10px;">
+                Delete
+            </button>
+        </div>
+    </t>
+</templates>

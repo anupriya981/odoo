@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ================================================================= -->
+    <!-- 1. Hostel Room Types (education.hostel.room.type)                 -->
+    <!-- ================================================================= -->
+    <record id="room_type_single_ac" model="education.hostel.room.type">
+        <field name="name">Single Occupancy AC</field>
+        <field name="fee">6000.0</field>
+    </record>
+
+    <record id="room_type_single_non_ac" model="education.hostel.room.type">
+        <field name="name">Single Occupancy Standard</field>
+        <field name="fee">4500.0</field>
+    </record>
+
+    <record id="room_type_double_ac" model="education.hostel.room.type">
+        <field name="name">Double Sharing AC</field>
+        <field name="fee">4000.0</field>
+    </record>
+
+    <record id="room_type_double_non_ac" model="education.hostel.room.type">
+        <field name="name">Double Sharing Standard</field>
+        <field name="fee">3000.0</field>
+    </record>
+
+    <record id="room_type_dormitory" model="education.hostel.room.type">
+        <field name="name">Dormitory 4-Bed</field>
+        <field name="fee">1800.0</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Room Amenities (education.hostel.room.amenities)               -->
+    <!-- ================================================================= -->
+    <record id="amenity_wifi" model="education.hostel.room.amenities">
+        <field name="name">High-Speed Wi-Fi</field>
+        <field name="amenity_fee">200.0</field>
+    </record>
+
+    <record id="amenity_ac" model="education.hostel.room.amenities">
+        <field name="name">Air Conditioning</field>
+        <field name="amenity_fee">800.0</field>
+    </record>
+
+    <record id="amenity_attached_bath" model="education.hostel.room.amenities">
+        <field name="name">Attached Bathroom</field>
+        <field name="amenity_fee">500.0</field>
+    </record>
+
+    <record id="amenity_study_desk" model="education.hostel.room.amenities">
+        <field name="name">Study Desk &amp; Ergonomic Chair</field>
+        <field name="amenity_fee">150.0</field>
+    </record>
+
+    <record id="amenity_locker" model="education.hostel.room.amenities">
+        <field name="name">Steel Wardrobe &amp; Locker</field>
+        <field name="amenity_fee">100.0</field>
+    </record>
+
+    <record id="amenity_refrigerator" model="education.hostel.room.amenities">
+        <field name="name">Mini Refrigerator</field>
+        <field name="amenity_fee">350.0</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Hostel Properties / Buildings (education.hostel.property)      -->
+    <!-- ================================================================= -->
+    <record id="property_boys_hostel" model="education.hostel.property">
+        <field name="name">Aryabhata Boys Hostel</field>
+        <field name="block">Block A</field>
+        <field name="warden_id" ref="education_core.faculty_alan_turing"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="property_girls_hostel" model="education.hostel.property">
+        <field name="name">Kalpana Chawla Girls Hostel</field>
+        <field name="block">Block B</field>
+        <field name="warden_id" ref="education_core.faculty_ada_lovelace"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="property_pg_hostel" model="education.hostel.property">
+        <field name="name">Executive PG Residence</field>
+        <field name="block">Block C</field>
+        <field name="warden_id" ref="education_core.faculty_peter_drucker"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Hostel Rooms (education.hostel.room)                           -->
+    <!-- ================================================================= -->
+
+    <!-- Aryabhata Boys Hostel Rooms -->
+    <record id="room_b101" model="education.hostel.room">
+        <field name="room_no">B-101</field>
+        <field name="property_id" ref="property_boys_hostel"/>
+        <field name="room_type_id" ref="room_type_single_ac"/>
+        <field name="capacity">1</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_ac'),
+            ref('amenity_attached_bath'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_b102" model="education.hostel.room">
+        <field name="room_no">B-102</field>
+        <field name="property_id" ref="property_boys_hostel"/>
+        <field name="room_type_id" ref="room_type_double_non_ac"/>
+        <field name="capacity">2</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_b103" model="education.hostel.room">
+        <field name="room_no">B-103</field>
+        <field name="property_id" ref="property_boys_hostel"/>
+        <field name="room_type_id" ref="room_type_double_ac"/>
+        <field name="capacity">2</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_ac'),
+            ref('amenity_attached_bath'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_b104" model="education.hostel.room">
+        <field name="room_no">B-104</field>
+        <field name="property_id" ref="property_boys_hostel"/>
+        <field name="room_type_id" ref="room_type_single_non_ac"/>
+        <field name="capacity">1</field>
+        <field name="is_maintenance" eval="True"/>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_study_desk')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Kalpana Chawla Girls Hostel Rooms -->
+    <record id="room_g101" model="education.hostel.room">
+        <field name="room_no">G-101</field>
+        <field name="property_id" ref="property_girls_hostel"/>
+        <field name="room_type_id" ref="room_type_single_ac"/>
+        <field name="capacity">1</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_ac'),
+            ref('amenity_attached_bath'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_g102" model="education.hostel.room">
+        <field name="room_no">G-102</field>
+        <field name="property_id" ref="property_girls_hostel"/>
+        <field name="room_type_id" ref="room_type_double_ac"/>
+        <field name="capacity">2</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_ac'),
+            ref('amenity_attached_bath'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_g103" model="education.hostel.room">
+        <field name="room_no">G-103</field>
+        <field name="property_id" ref="property_girls_hostel"/>
+        <field name="room_type_id" ref="room_type_double_non_ac"/>
+        <field name="capacity">2</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Executive PG Residence Rooms -->
+    <record id="room_pg201" model="education.hostel.room">
+        <field name="room_no">PG-201</field>
+        <field name="property_id" ref="property_pg_hostel"/>
+        <field name="room_type_id" ref="room_type_single_ac"/>
+        <field name="capacity">1</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_ac'),
+            ref('amenity_attached_bath'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker'),
+            ref('amenity_refrigerator')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_pg202" model="education.hostel.room">
+        <field name="room_no">PG-202</field>
+        <field name="property_id" ref="property_pg_hostel"/>
+        <field name="room_type_id" ref="room_type_single_ac"/>
+        <field name="capacity">1</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_ac'),
+            ref('amenity_attached_bath'),
+            ref('amenity_study_desk'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="room_pg203" model="education.hostel.room">
+        <field name="room_no">PG-203</field>
+        <field name="property_id" ref="property_pg_hostel"/>
+        <field name="room_type_id" ref="room_type_dormitory"/>
+        <field name="capacity">4</field>
+        <field name="amenity_ids" eval="[(6, 0, [
+            ref('amenity_wifi'),
+            ref('amenity_locker')
+        ])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. Hostel Allocations (education.hostel.allocation)               -->
+    <!-- States: draft, confirmed, vacated                                 -->
+    <!-- ================================================================= -->
+
+    <!-- Confirmed: John Doe in Room B-101 (Occupied) -->
+    <record id="alloc_john_doe_b101" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="room_id" ref="room_b101"/>
+        <field name="date_from">2026-06-01</field>
+        <field name="date_to">2027-03-31</field>
+        <field name="state">confirmed</field>
+        <field name="notes">Single AC room allocation for first-year B.Tech CSE student.</field>
+    </record>
+
+    <!-- Confirmed: Sophia Chen in Room G-101 (Occupied) -->
+    <record id="alloc_sophia_chen_g101" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="room_id" ref="room_g101"/>
+        <field name="date_from">2026-06-01</field>
+        <field name="date_to">2027-03-31</field>
+        <field name="state">confirmed</field>
+        <field name="notes">Merit scholar single-occupancy allocation in Kalpana Chawla Girls Hostel.</field>
+    </record>
+
+    <!-- Confirmed: Jane Smith in Room G-102 (Partially Occupied: 1/2) -->
+    <record id="alloc_jane_smith_g102" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="room_id" ref="room_g102"/>
+        <field name="date_from">2026-06-01</field>
+        <field name="date_to">2027-03-31</field>
+        <field name="state">confirmed</field>
+        <field name="notes">Double sharing AC room allocation for MBA student.</field>
+    </record>
+
+    <!-- Confirmed: David Miller in Room PG-201 (Occupied) -->
+    <record id="alloc_david_miller_pg201" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="room_id" ref="room_pg201"/>
+        <field name="date_from">2026-06-01</field>
+        <field name="date_to">2027-03-31</field>
+        <field name="state">confirmed</field>
+        <field name="notes">Executive residence single suite allocation for MBA scholar.</field>
+    </record>
+
+    <!-- Confirmed: Carlos Santana in Room B-102 (Partially Occupied: 1/2) -->
+    <record id="alloc_carlos_santana_b102" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="room_id" ref="room_b102"/>
+        <field name="date_from">2026-06-01</field>
+        <field name="date_to">2027-03-31</field>
+        <field name="state">confirmed</field>
+        <field name="notes">Double sharing standard room allocation for BCA student.</field>
+    </record>
+
+    <!-- Draft: Room change application for upcoming term -->
+    <record id="alloc_carlos_santana_b103_draft" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="room_id" ref="room_b103"/>
+        <field name="date_from">2027-06-01</field>
+        <field name="date_to">2028-03-31</field>
+        <field name="state">draft</field>
+        <field name="notes">Pending room upgrade request to AC Double Sharing for next academic year.</field>
+    </record>
+
+    <!-- Vacated: Historical allocation from previous session -->
+    <record id="alloc_past_john_doe_pg203" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="room_id" ref="room_pg203"/>
+        <field name="date_from">2025-06-01</field>
+        <field name="date_to">2026-05-31</field>
+        <field name="state">vacated</field>
+        <field name="notes">Previous session dormitory allocation; vacated upon completion of orientation year.</field>
+    </record>
+
+    <record id="alloc_past_jane_smith_g103" model="education.hostel.allocation">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="room_id" ref="room_g103"/>
+        <field name="date_from">2025-06-01</field>
+        <field name="date_to">2026-05-31</field>
+        <field name="state">vacated</field>
+        <field name="notes">Previous session standard room allocation; vacated upon moving to AC wing.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 6. Hostel Fee Invoices (account.move) for Confirmed Allocations    -->
+    <!-- All invoices created in draft state before being posted           -->
+    <!-- ================================================================= -->
+
+    <!-- John Doe: Semester 1 Invoice (Posted) -->
+    <record id="invoice_hostel_john_doe_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_john_doe"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_john_doe_b101"/>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-07-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room B-101 (Semester 1)',
+            'quantity': 1,
+            'price_unit': 7750.0
+        })]"/>
+    </record>
+
+    <!-- John Doe: Semester 2 Invoice (Draft) -->
+    <record id="invoice_hostel_john_doe_sem2" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_john_doe"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_john_doe_b101"/>
+        <field name="invoice_date">2026-10-01</field>
+        <field name="invoice_date_due">2026-11-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room B-101 (Semester 2)',
+            'quantity': 1,
+            'price_unit': 7750.0
+        })]"/>
+    </record>
+
+    <!-- Sophia Chen: Semester 1 Invoice (Posted) -->
+    <record id="invoice_hostel_sophia_chen_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_sophia_chen"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_sophia_chen_g101"/>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-07-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room G-101 (Semester 1)',
+            'quantity': 1,
+            'price_unit': 7750.0
+        })]"/>
+    </record>
+
+    <!-- Jane Smith: Semester 1 Invoice (Posted) -->
+    <record id="invoice_hostel_jane_smith_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_jane_smith"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_jane_smith_g102"/>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-07-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room G-102 (Semester 1)',
+            'quantity': 1,
+            'price_unit': 5600.0
+        })]"/>
+    </record>
+
+    <!-- Jane Smith: Semester 2 Invoice (Draft) -->
+    <record id="invoice_hostel_jane_smith_sem2" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_jane_smith"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_jane_smith_g102"/>
+        <field name="invoice_date">2026-10-01</field>
+        <field name="invoice_date_due">2026-11-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room G-102 (Semester 2)',
+            'quantity': 1,
+            'price_unit': 5600.0
+        })]"/>
+    </record>
+
+    <!-- David Miller: Executive Suite Invoice (Posted) -->
+    <record id="invoice_hostel_david_miller_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_david_miller"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_david_miller_pg201"/>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-07-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room PG-201 Executive Suite',
+            'quantity': 1,
+            'price_unit': 8100.0
+        })]"/>
+    </record>
+
+    <!-- Carlos Santana: Standard Sharing Invoice (Draft) -->
+    <record id="invoice_hostel_carlos_santana_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_carlos_santana"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">hostel_fee</field>
+        <field name="allocation_id" ref="alloc_carlos_santana_b102"/>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-07-01</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_financial_management.product_fee_hostel'),
+            'name': 'Hostel Fee: Room B-102 Standard Sharing',
+            'quantity': 1,
+            'price_unit': 3450.0
+        })]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 7. Post Selected Invoices via action_post                          -->
+    <!-- ================================================================= -->
+    <function model="account.move" name="action_post">
+        <value eval="[
+            ref('invoice_hostel_john_doe_sem1'),
+            ref('invoice_hostel_sophia_chen_sem1'),
+            ref('invoice_hostel_jane_smith_sem1'),
+            ref('invoice_hostel_david_miller_sem1')
+        ]"/>
+    </function>
+
+    <!-- ================================================================= -->
+    <!-- 8. Update Allocations with Current Invoice References              -->
+    <!-- ================================================================= -->
+    <record id="alloc_john_doe_b101" model="education.hostel.allocation">
+        <field name="current_invoice_id" ref="invoice_hostel_john_doe_sem2"/>
+        <field name="previous_invoice_date">2026-10-01</field>
+    </record>
+
+    <record id="alloc_sophia_chen_g101" model="education.hostel.allocation">
+        <field name="current_invoice_id" ref="invoice_hostel_sophia_chen_sem1"/>
+        <field name="previous_invoice_date">2026-06-01</field>
+    </record>
+
+    <record id="alloc_jane_smith_g102" model="education.hostel.allocation">
+        <field name="current_invoice_id" ref="invoice_hostel_jane_smith_sem2"/>
+        <field name="previous_invoice_date">2026-10-01</field>
+    </record>
+
+    <record id="alloc_david_miller_pg201" model="education.hostel.allocation">
+        <field name="current_invoice_id" ref="invoice_hostel_david_miller_sem1"/>
+        <field name="previous_invoice_date">2026-06-01</field>
+    </record>
+
+    <record id="alloc_carlos_santana_b102" model="education.hostel.allocation">
+        <field name="current_invoice_id" ref="invoice_hostel_carlos_santana_sem1"/>
+        <field name="previous_invoice_date">2026-06-01</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 9. Update Active Student Enrollments with Assigned Room           -->
+    <!-- ================================================================= -->
+    <record id="education_core.enrollment_john_doe" model="education.enrollment">
+        <field name="room_id" ref="room_b101"/>
+    </record>
+
+    <record id="education_core.enrollment_sophia_chen" model="education.enrollment">
+        <field name="room_id" ref="room_g101"/>
+    </record>
+
+    <record id="education_core.enrollment_jane_smith" model="education.enrollment">
+        <field name="room_id" ref="room_g102"/>
+    </record>
+
+    <record id="education_core.enrollment_david_miller" model="education.enrollment">
+        <field name="room_id" ref="room_pg201"/>
+    </record>
+
+    <record id="education_core.enrollment_carlos_santana" model="education.enrollment">
+        <field name="room_id" ref="room_b102"/>
+    </record>
+
+ </odoo>

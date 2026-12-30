@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_performance,access_student_performance,model_student_performance,base.group_user,1,1,1,1
+scheduled_report_blog.access_permanent_model,access_permanent_model,scheduled_report_blog.model_permanent_model,base.group_user,1,1,1,1

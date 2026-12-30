@@ -1,0 +1,12 @@
+<templates xml:space="preserve">
+    <t t-name="owl_session.Parent_new">
+        <div class="parent-box" style="border: 1px solid green; padding: 20px;">
+            <h2>Parent Component</h2>
+            <input type="text" t-model="state.name" />
+            <hr/>
+            <Child name="state.name" />
+            <Child name="state.salary"  increment="() => this.incrementSalary()" />
+
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_monthly_job" model="ir.cron">
+        <field name="name">Education Transport: create auto invoice</field>
+        <field name="model_id" ref="education_transport.model_education_transport_assignment"/>
+        <field name="state">code</field>
+        <field name="code">model._invoice_cron()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="active">True</field>
+    </record>
+ </odoo>

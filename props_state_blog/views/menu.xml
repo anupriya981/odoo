@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <!-- Client Action for Product List -->
+   <record id="action_product_list" model="ir.actions.client">
+       <field name="name">Product List</field>
+       <field name="tag">estate.ProductListAction</field>
+       <field name="target">current</field>
+   </record>
+   <!-- Sub Menu -->
+    <menuitem id="menu_props" name="Props blog"/>
+
+   <menuitem
+       id="menu_product_list"
+       name="Products"
+       parent="menu_props"
+       action="action_product_list"/>
+</odoo>

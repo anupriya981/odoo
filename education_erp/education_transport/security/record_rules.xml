@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ── Multi-company: education.transport.assignment ─────────────────────── -->
+    <record id="rule_transport_assignment_company" model="ir.rule">
+        <field name="name">Transport Assignment: company isolation</field>
+        <field name="model_id" ref="model_education_transport_assignment"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.transport.route ─────────────────────── -->
+    <record id="rule_transport_route_company" model="ir.rule">
+        <field name="name">Transport Route: company isolation</field>
+        <field name="model_id" ref="model_education_transport_route"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.transport.route ─────────────────────── -->
+    <record id="rule_transport_stop_company" model="ir.rule">
+        <field name="name">Transport Stop: company isolation</field>
+        <field name="model_id" ref="model_education_transport_stop"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+</odoo>

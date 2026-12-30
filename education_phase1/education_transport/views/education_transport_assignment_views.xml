@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Education Transport Assignment Form View ────────────────────────── -->
+    <record id="education_transport_assignment_view_form" model="ir.ui.view">
+        <field name="name">education.transport.assignment.form</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Transport Assignment">
+                <header>
+                    <button name="action_create_invoice"
+                            string="Create Invoice"
+                            type="object"
+                            class="btn-primary"
+                            invisible="not active"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon"
+                            title="Archived"
+                            bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="enrollment_id"/>
+                        <h1>
+                            <field name="enrollment_id"
+                                   placeholder="Select Enrollment"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Student">
+                            <field name="student_name" readonly="1"/>
+                            <field name="class_id" readonly="1"/>
+                            <field name="from_date"/>
+                        </group>
+                        <group string="Status">
+                            <field name="state"
+                                   widget="badge"
+                                   decoration-success="state == 'active'"
+                                   decoration-muted="state == 'inactive'"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="academic_year_id"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Transport">
+                            <field name="route_id"
+                                   options="{'no_create': True}"/>
+                            <field name="stop_id"
+                                   options="{'no_create': True}"/>
+                            <field name="schedule_type"/>
+                        </group>
+                        <group string="Fee">
+                            <field name="transport_fee"/>
+                            <field name="previous_invoice_date" string="Last Fee Date" readonly="1"/>
+                            <field name="next_invoice_date" string="Next Fee Date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoices" name="invoices">
+                            <field name="invoice_ids" readonly="1">
+                                <list string="Invoices">
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="invoice_date_due"/>
+                                    <field name="amount_total" widget="monetary"/>
+                                    <field name="payment_state"
+                                           widget="badge"
+                                           decoration-success="payment_state in ('paid', 'in_payment')"
+                                           decoration-warning="payment_state == 'partial'"
+                                           decoration-danger="payment_state == 'not_paid'"/>
+                                    <field name="state"
+                                           widget="badge"
+                                           decoration-success="state == 'posted'"
+                                           decoration-info="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Education Transport Assignment List View ────────────────────────── -->
+    <record id="education_transport_assignment_view_list" model="ir.ui.view">
+        <field name="name">education.transport.assignment.list</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <list string="Student Transport Assignments">
+                <field name="student_name"/>
+                <field name="class_id" optional="show"/>
+                <field name="academic_year_id"/>
+                <field name="route_id"/>
+                <field name="stop_id"/>
+                <field name="schedule_type" optional="show"/>
+                <field name="transport_fee"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-muted="state == 'inactive'"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Assignment Kanban ────────────────────────────────────────────────
+         One column per route. The student name, border and badge are
+         coloured by fee plan: monthly = blue, quarterly = purple,
+         semester = amber, annual = green. Cards cannot be dragged
+         because the stop must always belong to the route. -->
+    <record id="education_transport_assignment_view_kanban" model="ir.ui.view">
+        <field name="name">education.transport.assignment.kanban</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="route_id" class="o_kanban_small_column"
+                    records_draggable="false" quick_create="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    sample="1">
+                <field name="route_id"/>
+                <field name="schedule_type"/>
+                <field name="state"/>
+                <field name="student_name"/>
+                <field name="transport_fee"/>
+                <field name="from_date"/>
+                <field name="next_invoice_date"/>
+                <field name="overdue_invoice_id"/>
+                <templates>
+                    <t t-name="card">
+                        <t t-set="tone" t-value="{'month': 'info', 'quarter': 'primary', 'semester': 'warning', 'annual': 'success'}[record.schedule_type.raw_value]"/>
+                        <div t-attf-class="ps-2 border-start border-3 border-#{tone}">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <strong t-attf-class="fs-5 text-#{tone}"><field name="student_name"/></strong>
+                                <span t-attf-class="badge text-bg-#{tone}"><field name="schedule_type"/></span>
+                            </div>
+                            <div class="text-muted small mb-1"><field name="class_id"/></div>
+                            <div class="mb-1">
+                                <i class="fa fa-map-marker me-1 text-muted" title="Stop"/><field name="stop_id"/>
+                            </div>
+                            <div class="small mb-1">
+                                <i class="fa fa-calendar me-1 text-muted" title="Using transport since"/>
+                                <field name="from_date"/>
+                                <span t-if="record.next_invoice_date.raw_value" class="text-muted ms-2" title="Next invoice date">
+                                    <i class="fa fa-file-text-o me-1"/><field name="next_invoice_date"/>
+                                </span>
+                            </div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 small">
+                                <span class="text-muted"><i class="fa fa-money me-1" title="Transport fee"/><strong><field name="transport_fee"/></strong></span>
+                                <span t-if="record.overdue_invoice_id.raw_value" class="badge text-bg-danger" title="An invoice is overdue">Fee due</span>
+                                <span t-if="record.state.raw_value == 'inactive'" class="badge text-bg-secondary">Inactive</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ── Education Transport Assignment Search View ──────────────────────── -->
+    <record id="education_transport_assignment_view_search" model="ir.ui.view">
+        <field name="name">education.transport.assignment.search</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <search string="Search Assignments">
+                <field name="student_name" string="Student"/>
+                <field name="enrollment_id"/>
+                <field name="route_id"/>
+                <field name="stop_id"/>
+                <field name="academic_year_id"/>
+                <separator/>
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('state', '=', 'active')]"/>
+                <filter name="filter_inactive"
+                        string="Inactive"
+                        domain="[('state', '=', 'inactive')]"/>
+                <separator/>
+                <filter name="filter_archived"
+                        string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_route"
+                            string="Route"
+                            context="{'group_by': 'route_id'}"/>
+                    <filter name="group_by_stop"
+                            string="Stop"
+                            context="{'group_by': 'stop_id'}"/>
+                    <filter name="group_by_year"
+                            string="Academic Year"
+                            context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_by_schedule_type"
+                            string="Fee Plan"
+                            context="{'group_by': 'schedule_type'}"/>
+                    <filter name="group_by_state"
+                            string="State"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Education Transport Assignment Window Action ─────────────────────── -->
+    <record id="education_transport_assignment_action" model="ir.actions.act_window">
+        <field name="name">Student Transport Assignments</field>
+        <field name="res_model">education.transport.assignment</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="education_transport_assignment_view_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign a student to a transport route
+            </p>
+            <p>Link enrollments to routes and stops for each academic year.</p>
+        </field>
+    </record>
+
+ </odoo>

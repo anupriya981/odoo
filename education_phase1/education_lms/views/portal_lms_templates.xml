@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         0. Website Header Navigation Menu
+    ══════════════════════════════════════════════════════════════════════ -->
+    <record id="website_menu_lms_courses" model="website.menu">
+        <field name="name">Courses</field>
+        <field name="url">/lms</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         1. Portal Home — LMS entry cards (/my)
+    ══════════════════════════════════════════════════════════════════════ -->
+    <template id="portal_my_home_lms"
+              name="Portal My Home: LMS Courses"
+              inherit_id="portal.portal_my_home"
+              priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <!-- 1. Course Catalog Card -->
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Courses</t>
+                <t t-set="url">/lms</t>
+                <t t-set="icon" t-value="'/education_core/static/src/graduation-cap.svg'"/>
+                <t t-set="text">Explore and enroll in online courses</t>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+            <!-- 2. My Courses Card -->
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My LMS Courses</t>
+                <t t-set="url">/lms/my</t>
+                <t t-set="count" t-value="lms_course_count"/>
+                <t t-set="placeholder_count" t-value="'lms_course_count'"/>
+                <t t-set="icon" t-value="'/education_core/static/src/graduation-cap.svg'"/>
+                <t t-set="text">Your accessible online courses</t>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         2. Breadcrumbs
+    ══════════════════════════════════════════════════════════════════════ -->
+    <template id="portal_lms_breadcrumbs"
+              name="Portal Breadcrumbs: LMS"
+              inherit_id="portal.portal_breadcrumbs"
+              priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <!-- Catalog -->
+            <li t-if="page_name in ('lms_catalog', 'lms_course_detail')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'lms_catalog' else ''}">
+                <a t-if="page_name != 'lms_catalog'" href="/lms">Courses</a>
+                <t t-else="">Courses</t>
+            </li>
+            <li t-if="page_name == 'lms_course_detail' and course"
+                class="breadcrumb-item active">
+                <t t-out="course.title"/>
+            </li>
+
+            <!-- My Courses -->
+            <li t-if="page_name in ('lms_my_courses', 'lms_enrollment_detail')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'lms_my_courses' else ''}">
+                <a t-if="page_name != 'lms_my_courses'" href="/lms/my">My Courses</a>
+                <t t-else="">My Courses</t>
+            </li>
+            <li t-if="page_name == 'lms_enrollment_detail' and course"
+                class="breadcrumb-item active">
+                <t t-out="course.title"/>
+            </li>
+
+            <!-- Quiz pages -->
+            <li t-if="page_name in ('lms_quiz_take', 'lms_quiz_result') and course"
+                class="breadcrumb-item">
+                <a t-attf-href="/lms/my/#{course.id}">
+                    <t t-out="course.title"/>
+                </a>
+            </li>
+            <li t-if="page_name in ('lms_quiz_take', 'lms_quiz_result') and quiz"
+                class="breadcrumb-item active">
+                <t t-out="quiz.title"/>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         3. Course Catalog  /lms
+    ══════════════════════════════════════════════════════════════════════ -->
+    <template id="lms_portal_catalog" name="LMS Course Catalog">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Courses</t>
+            </t>
+
+            <div class="container mt-4">
+
+                <!-- Search + Category filter -->
+                <form method="get" action="/lms" class="row g-2 mb-4">
+                    <div class="col-sm-6">
+                        <input type="text" name="search" class="form-control"
+                               placeholder="Search courses..."
+                               t-att-value="search"/>
+                    </div>
+                    <div class="col-sm-4">
+                        <select name="category_id" class="form-select">
+                            <option value="">All Categories</option>
+                            <t t-foreach="categories" t-as="cat">
+                                <option t-att-value="cat.id"
+                                        t-att-selected="category_id == cat.id">
+                                    <t t-out="cat.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="col-sm-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Filter
+                        </button>
+                    </div>
+                </form>
+
+                <!-- No results -->
+                <t t-if="not courses">
+                    <div class="alert alert-info">
+                        No published courses found.
+                        <t t-if="search">Try a different search term.</t>
+                    </div>
+                </t>
+
+                <!-- Course grid -->
+                <div class="row">
+                    <t t-foreach="courses" t-as="course">
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100 shadow-sm">
+
+                                <!-- Thumbnail -->
+                                <t t-if="course.thumbnail">
+                                    <img t-attf-src="/web/image/education.lms.course/#{course.id}/thumbnail"
+                                         class="card-img-top"
+                                         style="height:160px;object-fit:cover;"
+                                         t-att-alt="course.title"/>
+                                </t>
+                                <t t-else="">
+                                    <div class="card-img-top bg-light d-flex align-items-center
+                                                justify-content-center"
+                                         style="height:160px;">
+                                        <i class="fa fa-book fa-3x text-muted"/>
+                                    </div>
+                                </t>
+
+                                <div class="card-body">
+                                    <!-- Category -->
+                                    <t t-if="course.category_id">
+                                        <span class="badge bg-secondary mb-1">
+                                            <t t-out="course.category_id.name"/>
+                                        </span>
+                                    </t>
+
+                                    <!-- Program badge -->
+                                    <t t-if="course.program_id">
+                                        <span class="badge bg-info mb-1">
+                                            <t t-out="course.program_id.full_name"/>
+                                        </span>
+                                    </t>
+
+                                    <!-- Title -->
+                                    <h5 class="card-title">
+                                        <t t-out="course.title"/>
+                                    </h5>
+
+                                    <!-- Teachers -->
+                                    <t t-if="course.teacher_ids">
+                                        <p class="card-text text-muted small mb-1">
+                                            <i class="fa fa-user me-1"/>
+                                            <t t-out="', '.join(course.teacher_ids.mapped('name'))"/>
+                                        </p>
+                                    </t>
+
+                                    <!-- Stats row -->
+                                    <p class="card-text small text-muted">
+                                        <i class="fa fa-play-circle me-1"/>
+                                        <t t-out="course.lesson_count"/> lessons
+                                    </p>
+                                </div>
+
+                                <div class="card-footer bg-transparent">
+                                    <t t-if="course.id in accessible_course_ids">
+                                        <a t-attf-href="/lms/my/#{course.id}"
+                                           class="btn btn-sm btn-outline-success w-100">
+                                            <i class="fa fa-play me-1"/>Start Learning
+                                        </a>
+                                    </t>
+                                    <t t-else="">
+                                        <a t-attf-href="/lms/course/#{course.id}"
+                                           class="btn btn-sm btn-primary w-100">
+                                            View Course
+                                        </a>
+                                    </t>
+                                </div>
+
+                            </div>
+                        </div>
+                    </t>
+                </div><!-- /row -->
+
+            </div>
+        </t>
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         4. Course Detail  /lms/course/<id>
+    ══════════════════════════════════════════════════════════════════════ -->
+    <template id="lms_portal_course_detail" name="LMS Course Detail">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+
+                <div class="row">
+
+                    <!-- Left: Course info -->
+                    <div class="col-lg-8">
+
+                        <!-- Thumbnail -->
+                        <t t-if="course.thumbnail">
+                            <img t-attf-src="/web/image/education.lms.course/#{course.id}/thumbnail"
+                                 class="img-fluid rounded mb-3"
+                                 style="max-height:280px;width:100%;object-fit:cover;"
+                                 t-att-alt="course.title"/>
+                        </t>
+
+                        <h2><t t-out="course.title"/></h2>
+
+                        <!-- Category + program + teachers -->
+                        <p class="text-muted">
+                            <t t-if="course.category_id">
+                                <span class="badge bg-secondary me-2">
+                                    <t t-out="course.category_id.name"/>
+                                </span>
+                            </t>
+                            <t t-if="course.program_id">
+                                <span class="badge bg-info me-2">
+                                    <t t-out="course.program_id.full_name"/>
+                                </span>
+                            </t>
+                            <t t-if="course.teacher_ids">
+                                <i class="fa fa-user me-1"/>
+                                <t t-out="', '.join(course.teacher_ids.mapped('name'))"/>
+                            </t>
+                        </p>
+
+                        <!-- Description -->
+                        <t t-if="course.description">
+                            <div class="mb-4" t-out="course.description"/>
+                        </t>
+
+                        <!-- Lessons -->
+                        <h5 class="mt-4">
+                            <i class="fa fa-list me-2"/>Lessons
+                            <span class="badge bg-info ms-1">
+                                <t t-out="len(lessons)"/>
+                            </span>
+                        </h5>
+                        <t t-if="lessons">
+                            <ol class="list-group list-group-numbered mb-4">
+                                <t t-foreach="lessons" t-as="lesson">
+                                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                                        <div class="ms-2 me-auto">
+                                            <div class="fw-bold">
+                                                <t t-out="lesson.title"/>
+                                            </div>
+                                            <small class="text-muted">
+                                                <t t-out="dict(lesson._fields['lesson_type'].selection).get(lesson.lesson_type, lesson.lesson_type)"/>
+                                            </small>
+                                        </div>
+                                        <span class="badge bg-light text-dark">
+                                            <i class="fa fa-clock-o me-1"/>
+                                            <t t-out="lesson.duration_mins"/> min
+                                        </span>
+                                    </li>
+                                </t>
+                            </ol>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted">No lessons added yet.</p>
+                        </t>
+
+                        <!-- Quizzes -->
+                        <t t-if="quizzes">
+                            <h5 class="mt-2">
+                                <i class="fa fa-question-circle me-2"/>Quizzes
+                            </h5>
+                            <ul class="list-group mb-4">
+                                <t t-foreach="quizzes" t-as="quiz">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><t t-out="quiz.title"/></span>
+                                        <span class="text-muted small">
+                                            <t t-out="quiz.question_count"/> questions ·
+                                            Pass: <t t-out="quiz.pass_marks"/>%
+                                        </span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </t>
+
+                    </div><!-- /col-lg-8 -->
+
+                    <!-- Right: Access sidebar -->
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm sticky-top" style="top:1rem;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">
+                                    <t t-out="course.lesson_count"/> Lessons ·
+                                    <t t-out="len(quizzes)"/> Quizzes
+                                </h5>
+
+                                <t t-if="has_access">
+                                    <a t-attf-href="/lms/my/#{course.id}"
+                                       class="btn btn-success w-100">
+                                        <i class="fa fa-play me-1"/>Start Learning
+                                    </a>
+                                </t>
+                                <t t-elif="course.program_id">
+                                    <div class="alert alert-info small mb-0">
+                                        <i class="fa fa-lock me-1"/>
+                                        This course is restricted to students in the
+                                        <strong><t t-out="course.program_id.full_name"/></strong> program.
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="alert alert-warning small mb-0">
+                                        Please log in to access this course.
+                                    </div>
+                                </t>
+
+                            </div>
+                        </div>
+                    </div><!-- /col-lg-4 -->
+
+                </div><!-- /row -->
+            </div>
+        </t>
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         5. My Courses  /lms/my
+    ══════════════════════════════════════════════════════════════════════ -->
+    <template id="lms_portal_my_courses" name="LMS My Courses">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Courses</t>
+            </t>
+
+            <div class="container mt-4">
+
+                <!-- Teaching courses (for faculty/teachers) -->
+                <t t-if="taught_courses">
+                    <h4 class="mb-3"><i class="fa fa-graduation-cap me-2"/>Courses You Teach</h4>
+                    <div class="row mb-4">
+                        <t t-foreach="taught_courses" t-as="t_course">
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="card h-100 shadow-sm border-primary">
+                                    <t t-if="t_course.thumbnail">
+                                        <img t-attf-src="/web/image/education.lms.course/#{t_course.id}/thumbnail"
+                                             class="card-img-top"
+                                             style="height:140px;object-fit:cover;"
+                                             t-att-alt="t_course.title"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                                             style="height:140px;">
+                                            <i class="fa fa-book fa-2x text-muted"/>
+                                        </div>
+                                    </t>
+                                    <div class="card-body">
+                                        <span class="badge bg-info mb-2">Faculty</span>
+                                        <span t-attf-class="badge mb-2 ms-1 #{'bg-success' if t_course.state == 'published' else 'bg-secondary'}">
+                                            <t t-out="dict(t_course._fields['state'].selection).get(t_course.state, t_course.state)"/>
+                                        </span>
+                                        <h5 class="card-title"><t t-out="t_course.title"/></h5>
+                                        <p class="card-text text-muted small">
+                                            <i class="fa fa-play-circle me-1"/> <t t-out="t_course.lesson_count"/> lessons
+                                        </p>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <a t-attf-href="/lms/course/#{t_course.id}"
+                                           class="btn btn-sm btn-outline-primary w-100">
+                                            View Course
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- Accessible courses (program-based) -->
+                <t t-if="courses">
+                    <h4 class="mb-3" t-if="taught_courses"><i class="fa fa-book me-2"/>My Courses</h4>
+                    <div class="row">
+                        <t t-foreach="courses" t-as="course">
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="card h-100 shadow-sm">
+
+                                    <!-- Thumbnail -->
+                                    <t t-if="course.thumbnail">
+                                        <img  t-attf-src="/web/image/education.lms.course/#{course.id}/thumbnail"
+                                             class="card-img-top"
+                                             style="height:140px;object-fit:cover;"
+                                             t-att-alt="course.title"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="card-img-top bg-light d-flex align-items-center
+                                                    justify-content-center"
+                                             style="height:140px;">
+                                            <i class="fa fa-book fa-2x text-muted"/>
+                                        </div>
+                                    </t>
+
+                                    <div class="card-body">
+                                        <!-- Program badge -->
+                                        <t t-if="course.program_id">
+                                            <span class="badge bg-info mb-2">
+                                                <t t-out="course.program_id.full_name"/>
+                                            </span>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="badge bg-success mb-2">
+                                                Open to All
+                                            </span>
+                                        </t>
+
+                                        <h5 class="card-title">
+                                            <t t-out="course.title"/>
+                                        </h5>
+
+                                        <p class="card-text text-muted small">
+                                            <i class="fa fa-play-circle me-1"/>
+                                            <t t-out="course.lesson_count"/> lessons
+                                            <span class="mx-2">·</span>
+                                            <i class="fa fa-question-circle me-1"/>
+                                            <t t-out="len(course.quiz_ids)"/> quizzes
+                                        </p>
+                                    </div>
+
+                                    <div class="card-footer bg-transparent">
+                                        <a t-attf-href="/lms/my/#{course.id}"
+                                           class="btn btn-sm btn-outline-primary w-100">
+                                            <i class="fa fa-play me-1"/>Start Learning
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- No courses -->
+                <t t-if="not courses and not taught_courses">
+                    <div class="alert alert-info">
+                        You do not have access to any courses yet.
+                        <a href="/lms" class="alert-link">Browse the course catalog</a>.
+                    </div>
+                </t>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         6. Course Detail (Student)  /lms/my/<course_id>
+    ══════════════════════════════════════════════════════════════════════ -->
+    <template id="lms_portal_enrollment_detail" name="LMS Course Detail (Student)">
+        <t t-call="portal.portal_layout">
+
+            <div class="container mt-4">
+
+                <!-- Course header -->
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <t t-if="course.thumbnail">
+                        <img t-attf-src="/web/image/education.lms.course/#{course.id}/thumbnail"
+                             style="width:80px;height:80px;object-fit:cover;border-radius:8px;"
+                             t-att-alt="course.title"/>
+                    </t>
+                    <div>
+                        <h3 class="mb-1"><t t-out="course.title"/></h3>
+                        <t t-if="course.teacher_ids">
+                            <p class="text-muted mb-1">
+                                <i class="fa fa-user me-1"/>
+                                <t t-out="', '.join(course.teacher_ids.mapped('name'))"/>
+                            </p>
+                        </t>
+                        <!-- Program badge -->
+                        <t t-if="course.program_id">
+                            <span class="badge bg-info me-2">
+                                <t t-out="course.program_id.full_name"/>
+                            </span>
+                        </t>
+                        <t t-else="">
+                            <span class="badge bg-success me-2">Open to All</span>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    <!-- Lessons -->
+                    <div class="col-md-7">
+                        <h5><i class="fa fa-list me-2"/>Lessons</h5>
+                        <t t-if="lessons">
+                            <div class="lms-lesson-list mb-4">
+                                <t t-foreach="lessons" t-as="lesson">
+                                    <div class="lms-lesson-card card mb-3 shadow-sm border-0"
+                                         t-attf-id="lesson-card-#{lesson.id}">
+
+                                        <!-- Lesson header / toggle -->
+                                        <div class="lms-lesson-header card-header d-flex justify-content-between align-items-center"
+                                             style="cursor:pointer; background:linear-gradient(135deg,#f8f9fa 0%,#e9ecef 100%);"
+                                             t-attf-onclick="lmsToggleLesson('#{lesson.id}')">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span t-attf-class="badge #{
+                                                    'bg-danger'            if lesson.lesson_type == 'video' else
+                                                    'bg-primary'           if lesson.lesson_type == 'pdf'   else
+                                                    'bg-warning text-dark' if lesson.lesson_type == 'slide' else
+                                                    'bg-success'}"
+                                                      style="font-size:0.7rem;">
+                                                    <i t-attf-class="fa #{
+                                                        'fa-play-circle' if lesson.lesson_type == 'video' else
+                                                        'fa-file-pdf-o'  if lesson.lesson_type == 'pdf'   else
+                                                        'fa-picture-o'   if lesson.lesson_type == 'slide' else
+                                                        'fa-link'} me-1"/>
+                                                    <t t-out="dict(lesson._fields['lesson_type'].selection).get(lesson.lesson_type, lesson.lesson_type)"/>
+                                                </span>
+                                                <span class="fw-semibold">
+                                                    <t t-out="lesson_index + 1"/>. <t t-out="lesson.title"/>
+                                                </span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="badge bg-light text-dark border">
+                                                    <i class="fa fa-clock-o me-1"/>
+                                                    <t t-out="lesson.duration_mins"/> min
+                                                </span>
+                                                <i class="fa fa-chevron-down lms-chevron text-muted"
+                                                   t-attf-id="chevron-#{lesson.id}"
+                                                   style="transition:transform .3s;"/>
+                                            </div>
+                                        </div>
+
+                                        <!-- Collapsible content body -->
+                                        <div class="lms-lesson-body"
+                                             t-attf-id="body-#{lesson.id}"
+                                             style="display:none; overflow:hidden;">
+                                            <div class="card-body p-0">
+
+                                                <!-- VIDEO -->
+                                                <t t-if="lesson.lesson_type == 'video' and lesson.content_url">
+                                                    <t t-set="is_youtube" t-value="'youtube.com' in (lesson.content_url or '') or 'youtu.be' in (lesson.content_url or '')"/>
+                                                    <t t-if="is_youtube">
+                                                        <t t-set="yt_id" t-value="lesson.content_url.split('v=')[-1].split('&amp;')[0] if 'v=' in lesson.content_url else lesson.content_url.rstrip('/').split('/')[-1]"/>
+                                                        <div class="ratio ratio-16x9">
+                                                            <iframe t-attf-src="https://www.youtube.com/embed/#{yt_id}"
+                                                                    allowfullscreen="1"
+                                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                                    frameborder="0"
+                                                                    style="border-radius:0 0 6px 6px;"/>
+                                                        </div>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <video controls="1" class="w-100"
+                                                               style="max-height:400px; border-radius:0 0 6px 6px; background:#000;">
+                                                            <source t-att-src="lesson.content_url"/>
+                                                            Your browser does not support the video tag.
+                                                        </video>
+                                                    </t>
+                                                </t>
+
+                                                <!-- PDF -->
+                                                <t t-elif="lesson.lesson_type == 'pdf' and lesson.content_url">
+                                                    <div class="p-2">
+                                                        <iframe t-att-src="lesson.content_url"
+                                                                style="width:100%; height:520px; border:none; border-radius:4px;"
+                                                                title="PDF Viewer"/>
+                                                        <div class="text-end mt-1">
+                                                            <a t-att-href="lesson.content_url"
+                                                               target="_blank" rel="noopener"
+                                                               class="btn btn-sm btn-outline-primary">
+                                                                <i class="fa fa-external-link me-1"/>Open in new tab
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </t>
+
+                                                <!-- SLIDE / IMAGE -->
+                                                <t t-elif="lesson.lesson_type == 'slide' and lesson.content_url">
+                                                    <t t-set="is_img" t-value="any(lesson.content_url.lower().endswith(ext) for ext in ['.png','.jpg','.jpeg','.gif','.webp','.svg'])"/>
+                                                    <t t-if="is_img">
+                                                        <div class="text-center p-3" style="background:#f8f9fa;">
+                                                            <img t-att-src="lesson.content_url"
+                                                                 class="img-fluid rounded shadow-sm"
+                                                                 style="max-height:500px;"
+                                                                 t-att-alt="lesson.title"/>
+                                                        </div>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <div class="ratio ratio-16x9 p-2">
+                                                            <iframe t-att-src="lesson.content_url"
+                                                                    frameborder="0"
+                                                                    allowfullscreen="1"
+                                                                    style="border-radius:4px;"/>
+                                                        </div>
+                                                    </t>
+                                                    <div class="text-end px-3 pb-2">
+                                                        <a t-att-href="lesson.content_url"
+                                                           target="_blank" rel="noopener"
+                                                           class="btn btn-sm btn-outline-secondary">
+                                                            <i class="fa fa-external-link me-1"/>Open in new tab
+                                                        </a>
+                                                    </div>
+                                                </t>
+
+                                                <!-- URL / generic link -->
+                                                <t t-elif="lesson.content_url">
+                                                    <div class="p-3 text-center">
+                                                        <i class="fa fa-link fa-2x text-muted mb-2 d-block"/>
+                                                        <p class="text-muted mb-2">External resource</p>
+                                                        <a t-att-href="lesson.content_url"
+                                                           target="_blank" rel="noopener"
+                                                           class="btn btn-primary">
+                                                            <i class="fa fa-external-link me-1"/>Open Resource
+                                                        </a>
+                                                    </div>
+                                                </t>
+
+                                                <!-- No content -->
+                                                <t t-else="">
+                                                    <div class="p-3 text-center text-muted">
+                                                        <i class="fa fa-info-circle me-1"/>No content available for this lesson.
+                                                    </div>
+                                                </t>
+
+                                            </div>
+                                        </div><!-- /lms-lesson-body -->
+                                    </div><!-- /lms-lesson-card -->
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted">No lessons in this course yet.</p>
+                        </t>
+
+                        <!-- Inline JS accordion toggle -->
+                        <script type="text/javascript">
+                            function lmsToggleLesson(lessonId) {
+                                var body    = document.getElementById('body-'    + lessonId);
+                                var chevron = document.getElementById('chevron-' + lessonId);
+                                if (!body) return;
+                                var isOpen = body.style.display !== 'none';
+                                body.style.display      = isOpen ? 'none'  : 'block';
+                                chevron.style.transform = isOpen ? ''      : 'rotate(180deg)';
+                            }
+                        </script>
+                    </div>
+
+                    <!-- Quizzes + Actions -->
+                    <div class="col-md-5">
+                        <t t-if="quizzes">
+                            <h5><i class="fa fa-question-circle me-2"/>Quizzes</h5>
+                            <div class="d-flex flex-column gap-3 mb-4">
+                                <t t-foreach="quizzes" t-as="quiz">
+                                    <t t-set="q_attempts" t-value="quiz_attempts_map.get(quiz.id, []) if quiz_attempts_map else []"/>
+                                    <t t-set="latest_att" t-value="q_attempts[0] if q_attempts else False"/>
+
+                                    <div class="card shadow-sm">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                <h6 class="card-title fw-bold mb-0">
+                                                    <t t-out="quiz.title"/>
+                                                </h6>
+                                                <t t-if="latest_att">
+                                                    <span t-attf-class="badge #{'bg-success' if latest_att.passed else 'bg-danger'}">
+                                                        <t t-if="latest_att.passed">Passed</t><t t-else="">Failed</t>
+                                                        (<t t-out="'%.1f' % latest_att.percentage"/>%)
+                                                    </span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-secondary">Not Attempted</span>
+                                                </t>
+                                            </div>
+
+                                            <small class="text-muted d-block mb-2">
+                                                <t t-out="quiz.question_count"/> questions ·
+                                                Pass: <t t-out="quiz.pass_marks"/>% ·
+                                                <t t-out="quiz.time_limit_mins"/> min
+                                                <t t-if="quiz.max_attempts">
+                                                    · Max attempts: <t t-out="quiz.max_attempts"/>
+                                                </t>
+                                            </small>
+
+                                            <t t-if="q_attempts">
+                                                <small class="text-muted d-block mb-2">
+                                                    Attempts: <t t-out="len(q_attempts)"/> / <t t-out="quiz.max_attempts or '∞'"/>
+                                                </small>
+                                            </t>
+
+                                            <!-- Action Button -->
+                                            <t t-if="not quiz.max_attempts or len(q_attempts) &lt; quiz.max_attempts">
+                                                <a t-attf-href="/lms/quiz/#{quiz.id}?course_id=#{course.id}"
+                                                   class="btn btn-sm btn-primary w-100">
+                                                    <i class="fa fa-pencil me-1"/>
+                                                    <t t-if="not q_attempts">Take Quiz</t>
+                                                    <t t-else="">Retake Quiz</t>
+                                                </a>
+                                            </t>
+                                            <t t-elif="latest_att">
+                                                <a t-attf-href="/lms/quiz/#{quiz.id}/result/#{latest_att.id}?course_id=#{course.id}"
+                                                   class="btn btn-sm btn-outline-info w-100">
+                                                    <i class="fa fa-bar-chart me-1"/>View Latest Result
+                                                </a>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="badge bg-secondary w-100 py-2">Max Attempts Reached</span>
+                                            </t>
+
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                        <!-- Actions card -->
+                        <div class="card">
+                            <div class="card-body">
+                                <a href="/lms/my" class="btn btn-outline-secondary w-100">
+                                    <i class="fa fa-arrow-left me-1"/>Back to My Courses
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+</odoo>

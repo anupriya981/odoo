@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+   <t t-name="owl_session.Hooks">
+       <div class="container">
+           <h1>UseEffect</h1>
+           <input type="text" t-model="state.age"/>
+           <t t-foreach="state.filteredData" t-as="value" t-key="value.id">
+               <div class="d-flex">
+                   <h3 class="col-6"><t t-esc="value.name"/></h3>
+                   <h3 class="col-6"><t t-esc="value.age"/></h3>
+               </div>
+           </t>
+       </div>
+       <div class="container">
+            <button class="btn btn-secondary mx-2" t-on-click="windowAction">Open Sale Orders</button>
+
+           <button class="btn btn-primary mx-2" t-on-click="divClick">Sale Order table</button>
+           <div t-ref="rootDiv" class="">
+               <h1>Use Ref Example</h1>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>State</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="state.orders" t-as="order" t-key="order.id">
+                            <tr>
+                                <td><t t-esc="order.name"/></td>
+                                <td><t t-esc="order.state"/></td>
+                                <td><t t-esc="order.amount_total"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+        </div>
+       </div>
+
+   </t>
+</templates>
+
+
+
+

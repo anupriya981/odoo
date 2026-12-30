@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl_advanced_training.Main" owl="1">
+        <div class="owl-training-container">
+            <h1>OWL 2 Advanced Training Module</h1>
+            <p class="text-muted">A comprehensive guide to mastering core OWL concepts and standard Odoo hooks.</p>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <SubEnvDemo />
+                    <ExternalListenerDemo />
+                    <PropsDemo />
+                    <SlotsDemo />
+                    <BusServiceDemo />
+                    <RealtimeBusDemo />
+                    <SyntheticEventsDemo />
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── 1. Form View ─────────────────────────────────────────────────── -->
+    <record id="education_exam_mark_entry_view_form" model="ir.ui.view">
+        <field name="name">education.exam.mark.entry.form</field>
+        <field name="model">education.exam.mark.entry</field>
+        <field name="arch" type="xml">
+            <form string="Mark Entry">
+                <sheet>
+                    <group string="Select Exam &amp; Class">
+                        <group>
+                            <field name="exam_id" options="{'no_open': True}"/>
+                            <field name="class_id" options="{'no_create': True,'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="paper_id" options="{'no_create': True,'no_open': True}"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list string="Student Marks" editable="bottom">
+                            <field name="enrollment_id" column_invisible="1" force_save="1"/>
+                            <field name="student_name" readonly="1"/>
+                            <field name="subject_id" readonly="1" force_save="1"/>
+                            <field name="max_marks" readonly="1" optional="show"/>
+                            <field name="pass_marks" readonly="1" optional="show"/>
+                            <field name="absent"/>
+                            <field name="marks_obtained"
+                                   readonly="absent"
+                                   decoration-danger="marks_obtained == 0 and not absent"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_save_marks" type="object"
+                            string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── 2. Window Action ─────────────────────────────────────────────── -->
+    <record id="education_exam_mark_entry_action" model="ir.actions.act_window">
+        <field name="name">Enter Marks</field>
+        <field name="res_model">education.exam.mark.entry</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

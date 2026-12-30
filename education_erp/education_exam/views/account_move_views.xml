@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── account.move Action (Exam Fees) ──────────────────────────────── -->
+    <record id="account_move_action_exam_fee" model="ir.actions.act_window">
+        <field name="name">Exam Fees</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('invoice_type', '=', 'exam_fee')]</field>
+        <field name="context">{'default_invoice_type': 'exam_fee', 'default_move_type': 'out_invoice'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No exam fee invoices found
+            </p>
+            <p>
+                Customer invoices generated for paid examinations will appear here.
+            </p>
+        </field>
+    </record>
+
+</odoo>

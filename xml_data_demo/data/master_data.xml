@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            ============================================================
+            1. Basic Records with noupdate="1"
+            ============================================================
+            These records are created on module install and will NOT be
+            overwritten during module upgrades. If a user modifies them,
+            the changes persist across upgrades.
+        -->
+
+        <!-- Master Tags (used later via Command.link) -->
+        <record id="tag_configuration" model="xml.data.demo.tag">
+            <field name="name">Configuration</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="tag_important" model="xml.data.demo.tag">
+            <field name="name">Important</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="tag_archived" model="xml.data.demo.tag">
+            <field name="name">Archived</field>
+            <field name="color">9</field>
+        </record>
+
+        <!--
+            ============================================================
+            2. Partner record (standard record creation)
+            ============================================================
+            Creates a partner that other demo records can reference.
+        -->
+        <record id="partner_acme_corp" model="res.partner">
+            <field name="name">Acme Corp</field>
+            <field name="email">info@acme.com</field>
+        </record>
+
+        <!--
+            ============================================================
+            3. Partner with One2many child contacts via Command.create()
+            ============================================================
+            Demonstrates using Command.create() to create child records
+            directly inside a One2many field.
+        -->
+        <record id="partner_globex" model="res.partner">
+            <field name="name">Globex Corporation</field>
+            <field name="email">contact@globex.com</field>
+            <field name="child_ids"
+                   eval="[
+                       Command.create({'name': 'John Doe', 'type': 'contact', 'email': 'john@globex.com'}),
+                       Command.create({'name': 'Jane Smith', 'type': 'contact', 'email': 'jane@globex.com'}),
+                   ]"/>
+        </record>
+
+        <!--
+            ============================================================
+            4. XML Data Demo record with Many2many via Command.link()
+            ============================================================
+            Demonstrates using Command.link() to link existing tags
+            to a record through a Many2many field.
+        -->
+        <record id="demo_record_config" model="xml.data.demo">
+            <field name="name">System Configuration Entry</field>
+            <field name="description">This record was loaded via XML with noupdate=1. It demonstrates linking existing tags using Command.link().</field>
+            <field name="category">config</field>
+            <field name="value">42.0</field>
+            <field name="partner_id" ref="partner_acme_corp"/>
+            <field name="tag_ids"
+                   eval="[
+                       Command.link(ref('tag_configuration')),
+                       Command.link(ref('tag_important')),
+                   ]"/>
+        </record>
+
+        <!--
+            ============================================================
+            5. XML Data Demo record with One2many via Command.create()
+            ============================================================
+            Demonstrates using Command.create() to create detail lines
+            directly inside a One2many field.
+        -->
+        <record id="demo_record_master" model="xml.data.demo">
+            <field name="name">Master Data Entry</field>
+            <field name="description">This record demonstrates Command.create() for One2many lines and Command.link() for Many2many tags.</field>
+            <field name="category">master</field>
+            <field name="value">100.0</field>
+            <field name="partner_id" ref="partner_globex"/>
+            <field name="tag_ids"
+                   eval="[Command.link(ref('tag_important'))]"/>
+            <field name="line_ids"
+                   eval="[
+                       Command.create({'name': 'Line Item Alpha', 'sequence': 1, 'quantity': 5.0, 'note': 'Created via Command.create()'}),
+                       Command.create({'name': 'Line Item Beta', 'sequence': 2, 'quantity': 10.0, 'note': 'Also created via Command.create()'}),
+                       Command.create({'name': 'Line Item Gamma', 'sequence': 3, 'quantity': 2.5, 'note': 'Third line created inline'}),
+                   ]"/>
+        </record>
+    </data>
+</odoo>

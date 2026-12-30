@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="owl_advanced_training.SyntheticEventsDemo" owl="1">
+        <div class="topic-card mt-4">
+            <h2>7. Synthetic Events</h2>
+            <p>
+                In OWL, adding <code>.synthetic</code> to an event handler (e.g. <code>t-on-click.synthetic="handler"</code>) 
+                creates a custom event that wraps the DOM event natively, allowing payload passing directly via templates.
+            </p>
+
+            <div class="demo-area" t-on-click="onWrapperClick">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Normal Event</h5>
+                        <button class="btn btn-secondary btn-sm mb-2" 
+                                t-on-click="onNormalClick">
+                            Normal Click
+                        </button>
+                        <p>Clicks: <strong class="text-primary"><t t-esc="state.normalClicks"/></strong></p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5>Synthetic Event</h5>
+                        <!-- TODO (Task): Add a payload to the synthetic event using .payload -->
+                        <button class="btn btn-info btn-sm mb-2" 
+                                t-on-click.synthetic="onSyntheticClick">
+                                <!-- t-on-click.synthetic="onSyntheticClick" payload="{'mydata': 123}" -->
+                            Synthetic Click
+                        </button>
+                        <p>Clicks: <strong class="text-primary"><t t-esc="state.syntheticClicks"/></strong></p>
+                    </div>
+                </div>
+
+                <div class="mt-3 p-2 bg-white border rounded">
+                    <strong>Log: </strong> <span class="text-muted"><t t-esc="state.logMessage"/></span>
+                </div>
+            </div>
+
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>synthetic_events.xml</code>.</p>
+                <p>2. Add a payload parameter to the generic synthetic button by adding <code>payload="{mydata: 123}"</code> on the button.</p>
+                <p>3. Note how the JS handler receives this natively in <code>ev.detail</code> without inline fat arrows.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

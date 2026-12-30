@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="education_dashboard.FacultyDashboard">
+        <div class="o_edu_dashboard o_edu_faculty_dashboard">
+            <div t-if="state.loading" class="o_edu_loading">
+                <div class="o_edu_loading_spinner"><i class="fa fa-spinner fa-spin"/></div>
+                <div>Loading dashboard…</div>
+            </div>
+            <t t-elif="!state.data.is_admin and !state.data.is_faculty">
+                <div class="o_edu_empty_state">
+                    <i class="fa fa-user-times"/>
+                    <h4>No faculty record found.</h4>
+                </div>
+            </t>
+            <t t-else="">
+                <header class="o_edu_dashboard_header">
+                    <div>
+                        <div class="o_edu_eyebrow">Academic workspace</div>
+                        <h2>
+                            <i class="fa fa-graduation-cap"/>
+                            <t t-if="state.data.is_admin">Faculty Dashboard</t>
+                            <t t-else="">My Faculty Dashboard</t>
+                        </h2>
+                        <p>Here’s an overview of your academic activities.</p>
+                    </div>
+                    <div class="o_edu_header_actions">
+                        <div class="o_edu_global_filters">
+                            <label class="o_edu_filter_field">
+                                <span>From</span>
+                                <input type="date" t-att-value="state.filters.date_from"
+                                       t-att-max="state.filters.date_to or false"
+                                       t-on-change="(ev) => this.onGlobalFilterChange('date_from', ev)"/>
+                            </label>
+                            <label class="o_edu_filter_field">
+                                <span>To</span>
+                                <input type="date" t-att-value="state.filters.date_to"
+                                       t-att-min="state.filters.date_from or false"
+                                       t-on-change="(ev) => this.onGlobalFilterChange('date_to', ev)"/>
+                            </label>
+                            <label class="o_edu_filter_field">
+                                <span>Class</span>
+                                <select class="o_edu_select" t-ref="classFilter" t-on-change="(ev) => this.onGlobalFilterChange('class_id', ev)">
+                                    <option value="">All Classes</option>
+                                    <t t-foreach="state.data.class_options or []" t-as="c" t-key="c.id">
+                                        <option t-att-value="c.id">
+                                            <t t-esc="c.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </label>
+                            <button t-if="hasActiveFilters" type="button" class="o_edu_filter_clear"
+                                    title="Clear filters" t-on-click="() => this.clearGlobalFilters()">
+                                <i class="fa fa-times"/>
+                            </button>
+                        </div>
+                        <button class="o_edu_refresh_btn" t-on-click="() => this.load()">
+                            <i class="fa fa-refresh"/>
+                            Refresh
+                        </button>
+                    </div>
+                </header>
+                <t t-if="state.data.is_admin">
+                    <section class="o_edu_kpi_grid o_edu_admin_kpis">
+                        <div class="o_edu_kpi_card o_edu_kpi_blue o_edu_kpi_click"
+                             t-if="state.data.is_admin"
+                             style="cursor: pointer;"
+                             t-on-click="() => this.onFaculty()">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-users"/></div>
+                            <div><span class="o_edu_kpi_label">Faculty</span><strong t-esc="state.data.admin_data.kpis.total_faculty"/></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_green o_edu_kpi_click"
+                             style="cursor: pointer;"
+                             t-on-click="() => this.onClasses()">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-list-alt"/></div>
+                            <div><span class="o_edu_kpi_label">Class / Sections</span><strong t-esc="state.data.admin_data.kpis.total_classes"/></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_teal o_edu_kpi_click"
+                             style="cursor: pointer;"
+                             t-on-click="() => this.onStudents()">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-graduation-cap"/></div>
+                            <div><span class="o_edu_kpi_label">Students</span><strong t-esc="state.data.admin_data.kpis.total_students"/></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_amber">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-calendar-check-o"/></div>
+                            <div><span class="o_edu_kpi_label">Attendance Due</span><strong t-esc="state.data.admin_data.kpis.attendance_pending"/></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_red o_edu_kpi_click"
+                             t-if="state.data.admin_data.kpis.total_upcoming_exams"
+                             style="cursor: pointer;"
+                             t-on-click="() => this.openList('Upcoming Exams', 'education.exam', [['state', '=', 'scheduled']])">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-file-text-o"/></div>
+                            <div><span class="o_edu_kpi_label">Upcoming Exams</span><strong t-esc="state.data.admin_data.kpis.total_upcoming_exams"/></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_purple o_edu_kpi_click"
+                             t-if="state.data.admin_data.kpis.total_ongoing_exams"
+                             style="cursor: pointer;"
+                             t-on-click="() => this.openList('Ongoing Exams', 'education.exam', [['state', '=', 'ongoing']])">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-hourglass-half"/></div>
+                            <div><span class="o_edu_kpi_label">Ongoing Exams</span><strong t-esc="state.data.admin_data.kpis.total_ongoing_exams"/></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_orange o_edu_kpi_click"
+                             t-if="state.data.admin_data.kpis.total_under_valuation"
+                             style="cursor: pointer;"
+                             t-on-click="() => this.openList('Under Valuation', 'education.exam', [['state', '=', 'valuation']])">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-clipboard"/></div>
+                            <div><span class="o_edu_kpi_label">Under Valuation</span><strong t-esc="state.data.admin_data.kpis.total_under_valuation"/></div>
+                        </div>
+                    </section>
+                    <div class="o_edu_section_heading">
+                        <div>
+                            <h4>Faculty</h4>
+                            <span>Open a faculty row to see workload, timetable, exams and attendance.</span>
+                        </div>
+                    </div>
+                    <div class="o_edu_admin_faculty_list">
+                        <t t-foreach="state.data.admin_data.faculties" t-as="f" t-key="f.faculty.id">
+                            <article class="o_edu_faculty_card">
+                                <button type="button" class="o_edu_faculty_toggle" t-on-click="() => this.toggleFaculty(f.faculty.id)">
+                                    <div class="o_edu_faculty_identity">
+                                        <div class="o_edu_avatar"><i class="fa fa-user"/></div>
+                                        <div>
+                                            <strong t-esc="f.faculty.name"/>
+                                            <span>
+                                                <t t-esc="f.faculty.designation"/>
+                                                <t t-if="f.faculty.department"> · <t t-esc="f.faculty.department"/></t>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="o_edu_faculty_metrics">
+                                        <span><b t-esc="f.kpis.my_classes"/> classes</span>
+                                        <span><b t-esc="f.kpis.my_students"/> students</span>
+                                        <span><b t-esc="f.kpis.upcoming_exams"/> exams</span>
+                                        <i t-attf-class="fa {{ state.expandedId === f.faculty.id ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                    </div>
+                                </button>
+                                <t t-if="state.expandedId === f.faculty.id">
+                                    <div class="o_edu_faculty_expanded">
+                                        <div class="o_edu_mini_kpis">
+                                            <div><span>Work hours today</span><strong><t t-if="f.work_hours_today" t-esc="f.work_hours_today"/><t t-else="">—</t></strong></div>
+                                            <div><span>Classes</span><strong t-esc="f.kpis.my_classes"/></div>
+                                            <div><span>Students</span><strong t-esc="f.kpis.my_students"/></div>
+                                            <div><span>Subjects</span><strong t-esc="f.kpis.my_subjects"/></div>
+                                        </div>
+                                        <div class="o_edu_content_grid o_edu_grid_2">
+                                            <section class="o_edu_panel">
+                                                <div class="o_edu_panel_header">
+                                                    <div><h5>Today’s Schedule</h5><span>Teaching timetable</span></div>
+                                                    <i class="fa fa-calendar-o"/>
+                                                </div>
+                                                <t t-if="f.today_schedule and f.today_schedule.length">
+                                                    <div class="o_edu_schedule">
+                                                        <div t-foreach="f.today_schedule" t-as="s" t-key="s_index" t-attf-class="o_edu_schedule_item o_edu_schedule_{{s_index % 4}}">
+                                                            <div class="o_edu_schedule_time">
+                                                                <strong><t t-esc="s.start_time or '—'"/></strong>
+                                                                <span><t t-esc="s.end_time or '—'"/></span>
+                                                            </div>
+                                                            <div class="o_edu_schedule_subject">
+                                                                <strong t-esc="s.subject or '—'"/>
+                                                                <span><t t-esc="s.period or '—'"/></span>
+                                                            </div>
+                                                            <span class="o_edu_room"><i class="fa fa-map-marker"/> <t t-esc="s.class_room or '—'"/></span>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                                <p t-else="" class="o_edu_empty_text">No timetable entries available for today.</p>
+                                            </section>
+                                            <section class="o_edu_panel o_edu_chart_panel">
+                                                <div class="o_edu_panel_header">
+                                                    <div><h5>Attendance Overview</h5><span>Attendance summary</span></div>
+                                                    <div class="o_edu_range_filter">
+                                                        <input type="date" t-att-value="getAttendanceRange(f.faculty.id).from"
+                                                               t-att-max="getAttendanceRange(f.faculty.id).to or false"
+                                                               t-on-change="(ev) => this.onAttendanceRangeChange(f.faculty.id, 'from', ev)"/>
+                                                        <span>–</span>
+                                                        <input type="date" t-att-value="getAttendanceRange(f.faculty.id).to"
+                                                               t-att-min="getAttendanceRange(f.faculty.id).from or false"
+                                                               t-on-change="(ev) => this.onAttendanceRangeChange(f.faculty.id, 'to', ev)"/>
+                                                        <button t-if="getAttendanceRange(f.faculty.id).from or getAttendanceRange(f.faculty.id).to" type="button"
+                                                                title="Clear range" t-on-click="() => this.clearAttendanceRange(f.faculty.id)"><i class="fa fa-times"/></button>
+                                                    </div>
+                                                </div>
+                                                <div class="o_edu_attendance_chart">
+                                                    <div class="o_edu_donut_wrap">
+                                                        <canvas class="o_edu_attendance_canvas" t-att-data-faculty-id="f.faculty.id"/>
+                                                        <div class="o_edu_donut_center">
+                                                            <strong t-esc="getAttendanceSummary(f).rate + '%'"/>
+                                                            <span>Overall<br/>Attendance</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="o_edu_chart_legend">
+                                                        <div class="o_legend_item"><i class="o_legend_dot o_legend_present"/> <span class="o_legend_label">Present</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).present.toLocaleString()"/></div>
+                                                        <div class="o_legend_item"><i class="o_legend_dot o_legend_late"/> <span class="o_legend_label">Late</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).late.toLocaleString()"/></div>
+                                                        <div class="o_legend_item"><i class="o_legend_dot o_legend_absent"/> <span class="o_legend_label">Absent</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).absent.toLocaleString()"/></div>
+                                                        <div class="o_legend_item"><i class="o_legend_dot o_legend_excused"/> <span class="o_legend_label">Excused</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).excused.toLocaleString()"/></div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </div>
+                                        <div class="o_edu_content_grid o_edu_grid_3">
+                                            <section class="o_edu_panel">
+                                                <div class="o_edu_panel_header"><div><h5>Classes</h5><span>Assigned classes</span></div><i class="fa fa-users"/></div>
+                                                <t t-if="f.classes and f.classes.length">
+                                                    <div class="o_edu_class_list">
+                                                        <div class="o_edu_class_row" t-foreach="f.classes" t-as="c" t-key="c.id" t-on-click="() => this.openClassStudents(c.id)">
+                                                            <span class="o_edu_class_dot"/>
+                                                            <strong t-esc="c.name"/>
+                                                            <span><t t-esc="c.students"/> students</span>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                                <p t-else="" class="o_edu_empty_text">No classes assigned.</p>
+                                            </section>
+                                            <section class="o_edu_panel">
+                                                <div class="o_edu_panel_header"><div><h5>Student Distribution</h5><span>Students by class</span></div><i class="fa fa-bar-chart"/></div>
+                                                <div class="o_edu_bar_chart_box">
+                                                    <t t-if="f.classes and f.classes.length">
+                                                        <canvas class="o_edu_class_chart"
+                                                                t-att-data-faculty-id="f.faculty.id"
+                                                                t-att-data-chart="getClassChartData(f)"/>
+                                                    </t>
+                                                    <p t-else="" class="o_edu_empty_text">No class data available.</p>
+                                                </div>
+                                            </section>
+                                            <section class="o_edu_panel">
+                                                <div class="o_edu_panel_header"><div><h5>Subjects Taught</h5><span>From timetable</span></div><i class="fa fa-book"/></div>
+                                                <div class="o_edu_chips">
+                                                    <t t-if="f.subjects and f.subjects.length">
+                                                        <span class="o_edu_subject_chip" t-foreach="f.subjects" t-as="s" t-key="s_index" t-esc="s"/>
+                                                    </t>
+                                                    <p t-else="" class="o_edu_empty_text">No subjects on timetable.</p>
+                                                </div>
+                                            </section>
+                                        </div>
+                                        <section class="o_edu_panel" t-if="f.kpis.upcoming_exams or f.kpis.ongoing_exams or f.kpis.under_valuation_exams">
+                                            <div class="o_edu_panel_header">
+                                                <div><h5>Exam Schedule</h5><span>Upcoming, ongoing and under valuation</span></div>
+                                            </div>
+                                            <div class="o_education_exam_columns">
+                                                <div class="o_education_exam_group">
+                                                    <h6><i class="fa fa-calendar-check-o"/> Upcoming</h6>
+                                                    <t t-if="f.upcoming_exams and f.upcoming_exams.length">
+                                                        <div t-foreach="f.upcoming_exams" t-as="e" t-key="e.id" class="o_education_exam_row" t-on-click="() => this.openRecord('education.exam', e.exam_id)">
+                                                            <div><strong t-esc="e.name or '—'"/><span><t t-esc="e.date or '—'"/> · <t t-esc="e.time or '—'"/></span></div>
+                                                            <em t-esc="e.state"/>
+                                                        </div>
+                                                    </t>
+                                                    <p t-else="" class="o_edu_empty_text">No upcoming exam schedule available.</p>
+                                                </div>
+                                                <div class="o_education_exam_group">
+                                                    <h6><i class="fa fa-play-circle"/> Ongoing</h6>
+                                                    <t t-if="f.ongoing_exams and f.ongoing_exams.length">
+                                                        <div t-foreach="f.ongoing_exams" t-as="e" t-key="e.id" class="o_education_exam_row" t-on-click="() => this.openRecord('education.exam', e.exam_id)">
+                                                            <div><strong t-esc="e.name or '—'"/><span><t t-esc="e.date or '—'"/> · <t t-esc="e.time or '—'"/></span></div>
+                                                            <em t-esc="e.state"/>
+                                                        </div>
+                                                    </t>
+                                                    <p t-else="" class="o_edu_empty_text">No ongoing exam schedule available.</p>
+                                                </div>
+                                                <div class="o_education_exam_group">
+                                                    <h6><i class="fa fa-clipboard"/> Under Valuation</h6>
+                                                    <t t-if="f.under_valuation_exams and f.under_valuation_exams.length">
+                                                        <div t-foreach="f.under_valuation_exams" t-as="e" t-key="e.id" class="o_education_exam_row" t-on-click="() => this.openRecord('education.exam', e.exam_id)">
+                                                            <div><strong t-esc="e.name or '—'"/><span><t t-esc="e.date or '—'"/> · <t t-esc="e.time or '—'"/></span></div>
+                                                            <em t-esc="e.state"/>
+                                                        </div>
+                                                    </t>
+                                                    <p t-else="" class="o_edu_empty_text">No exams under valuation.</p>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section class="o_edu_panel">
+                                            <div class="o_edu_panel_header">
+                                                <div><h5>Attendance Records</h5><span>Filter student attendance by date</span></div>
+                                                <div class="o_edu_attendance_filter">
+                                                    <input type="date" t-att-value="getAttendanceDate(f.faculty.id)" t-on-change="(ev) => this.onAttendanceDateChange(f.faculty.id, ev)"/>
+                                                    <button t-if="getAttendanceDate(f.faculty.id)" type="button" t-on-click="() => this.clearAttendanceFilter(f.faculty.id)"><i class="fa fa-times"/></button>
+                                                </div>
+                                            </div>
+                                            <div class="o_edu_attendance_stats">
+                                                <span><b t-esc="getAttendanceDateSummary(f).present"/> Present</span>
+                                                <span><b t-esc="getAttendanceDateSummary(f).late"/> Late</span>
+                                                <span><b t-esc="getAttendanceDateSummary(f).absent"/> Absent</span>
+                                                <span><b t-esc="getAttendanceDateSummary(f).excused"/> Excused</span>
+                                                <span><b><t t-esc="getAttendanceDateSummary(f).rate"/>%</b> Rate</span>
+                                            </div>
+                                            <div class="o_edu_attendance_table">
+                                                <t t-if="getFilteredAttendance(f).length">
+                                                    <div class="o_edu_attendance_table_header"><span>Student</span><span>Class</span><span>Date</span><span>Status</span></div>
+                                                    <div t-foreach="getFilteredAttendance(f)" t-as="a" t-key="a.id" class="o_edu_attendance_table_row">
+                                                        <strong t-esc="a.student"/>
+                                                        <span t-esc="a.class_name"/>
+                                                        <span t-esc="a.date_display"/>
+                                                        <em t-esc="a.status"/>
+                                                    </div>
+                                                </t>
+                                                <p t-else="" class="o_edu_empty_text">
+                                                    <t t-if="getAttendanceDate(f.faculty.id)">No attendance records for the selected date.</t>
+                                                    <t t-else="">No attendance records available.</t>
+                                                </p>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </t>
+                            </article>
+                        </t>
+                    </div>
+                </t>
+                <t t-if="state.data.is_faculty">
+                    <t t-set="f" t-value="state.data.faculty_data"/>
+                    <section class="o_edu_profile_banner">
+                        <div class="o_edu_profile_avatar"><i class="fa fa-user"/></div>
+                        <div>
+                            <div class="o_edu_eyebrow">Faculty profile</div>
+                            <h3 t-esc="f.faculty.name"/>
+                            <span>
+                                <t t-esc="f.faculty.designation"/>
+                                <t t-if="f.faculty.department"> · <t t-esc="f.faculty.department"/></t>
+                            </span>
+                        </div>
+                        <div class="o_edu_profile_meta">
+                            <span><i class="fa fa-clock-o"/> <b><t t-if="f.work_hours_today" t-esc="f.work_hours_today"/><t t-else="">—</t></b> today</span>
+                            <span><i class="fa fa-calendar"/> <b t-esc="f.kpis.weekly_slots"/> weekly slots</span>
+                        </div>
+                    </section>
+                    <section class="o_edu_kpi_grid">
+                        <div class="o_edu_kpi_card o_edu_kpi_blue"><div class="o_edu_kpi_icon"><i class="fa fa-list-alt"/></div><div><span class="o_edu_kpi_label">My Classes</span><strong t-esc="f.kpis.my_classes"/><small>This semester</small></div></div>
+                        <div class="o_edu_kpi_card o_edu_kpi_green"><div class="o_edu_kpi_icon"><i class="fa fa-users"/></div><div><span class="o_edu_kpi_label">Total Students</span><strong t-esc="f.kpis.my_students"/><small>Across all classes</small></div></div>
+                        <div class="o_edu_kpi_card o_edu_kpi_amber"><div class="o_edu_kpi_icon"><i class="fa fa-calendar-check-o"/></div><div><span class="o_edu_kpi_label">Pending Attendance</span><strong t-esc="f.kpis.attendance_pending"/><small>Due today</small></div></div>
+                        <div class="o_edu_kpi_card o_edu_kpi_red" t-if="f.kpis.upcoming_exams">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-file-text-o"/></div>
+                            <div><span class="o_edu_kpi_label">Upcoming Exams</span><strong t-esc="f.kpis.upcoming_exams"/><small>To review</small></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_purple" t-if="f.kpis.ongoing_exams">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-hourglass-half"/></div>
+                            <div><span class="o_edu_kpi_label">Ongoing Exams</span><strong t-esc="f.kpis.ongoing_exams"/><small>In progress</small></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_orange" t-if="f.kpis.under_valuation_exams">
+                            <div class="o_edu_kpi_icon"><i class="fa fa-clipboard"/></div>
+                            <div><span class="o_edu_kpi_label">Under Valuation</span><strong t-esc="f.kpis.under_valuation_exams"/><small>To complete</small></div>
+                        </div>
+                        <div class="o_edu_kpi_card o_edu_kpi_teal"><div class="o_edu_kpi_icon"><i class="fa fa-calendar"/></div><div><span class="o_edu_kpi_label">Weekly Slots</span><strong t-esc="f.kpis.weekly_slots"/><small>Timetable</small></div></div>
+                    </section>
+                    <div class="o_edu_content_grid o_edu_grid_8_4">
+                        <section class="o_edu_panel o_edu_schedule_panel">
+                            <div class="o_edu_panel_header">
+                                <div><h5>Today’s Schedule</h5><span>Your timetable for today</span></div>
+                            </div>
+                            <t t-if="f.today_schedule and f.today_schedule.length">
+                                <div class="o_edu_schedule">
+                                    <div t-foreach="f.today_schedule" t-as="s" t-key="s_index" t-attf-class="o_edu_schedule_item o_edu_schedule_{{s_index % 4}}">
+                                        <div class="o_edu_schedule_time">
+                                            <strong><t t-esc="s.start_time or '—'"/></strong>
+                                            <span><t t-esc="s.end_time or '—'"/></span>
+                                        </div>
+                                        <div class="o_edu_schedule_subject">
+                                            <strong t-esc="s.subject or '—'"/>
+                                            <span><t t-esc="s.period or '—'"/></span>
+                                        </div>
+                                        <span class="o_edu_room"><i class="fa fa-map-marker"/> <t t-esc="s.class_room or '—'"/></span>
+                                    </div>
+                                </div>
+                            </t>
+                            <p t-else="" class="o_edu_empty_text">No timetable entries available for today.</p>
+                        </section>
+                        <section class="o_edu_panel o_edu_chart_panel">
+                            <div class="o_edu_panel_header">
+                                <div><h5>Attendance Overview</h5><span>Teaching attendance breakdown</span></div>
+                                <div class="o_edu_range_filter">
+                                    <input type="date" t-att-value="getAttendanceRange(f.faculty.id).from"
+                                           t-att-max="getAttendanceRange(f.faculty.id).to or false"
+                                           t-on-change="(ev) => this.onAttendanceRangeChange(f.faculty.id, 'from', ev)"/>
+                                    <span>–</span>
+                                    <input type="date" t-att-value="getAttendanceRange(f.faculty.id).to"
+                                           t-att-min="getAttendanceRange(f.faculty.id).from or false"
+                                           t-on-change="(ev) => this.onAttendanceRangeChange(f.faculty.id, 'to', ev)"/>
+                                    <button t-if="getAttendanceRange(f.faculty.id).from or getAttendanceRange(f.faculty.id).to" type="button"
+                                            title="Clear range" t-on-click="() => this.clearAttendanceRange(f.faculty.id)"><i class="fa fa-times"/></button>
+                                </div>
+                            </div>
+                            <div class="o_edu_attendance_chart">
+                                <div class="o_edu_donut_wrap">
+                                    <canvas class="o_edu_attendance_canvas" t-att-data-faculty-id="f.faculty.id"/>
+                                    <div class="o_edu_donut_center">
+                                        <strong t-esc="getAttendanceSummary(f).rate + '%'"/>
+                                        <span>Overall<br/>Attendance</span>
+                                    </div>
+                                </div>
+                                <div class="o_edu_chart_legend">
+                                    <div class="o_legend_item"><i class="o_legend_dot o_legend_present"/> <span class="o_legend_label">Present</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).present.toLocaleString()"/></div>
+                                    <div class="o_legend_item"><i class="o_legend_dot o_legend_late"/> <span class="o_legend_label">Late</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).late.toLocaleString()"/></div>
+                                    <div class="o_legend_item"><i class="o_legend_dot o_legend_absent"/> <span class="o_legend_label">Absent</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).absent.toLocaleString()"/></div>
+                                    <div class="o_legend_item"><i class="o_legend_dot o_legend_excused"/> <span class="o_legend_label">Excused</span><b class="o_legend_val" t-esc="getAttendanceSummary(f).excused.toLocaleString()"/></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="o_edu_content_grid o_edu_grid_3 mt-3">
+                        <section class="o_edu_panel">
+                            <div class="o_edu_panel_header"><div><h5>My Classes</h5><span>Students by class</span></div></div>
+                            <t t-if="f.classes and f.classes.length">
+                                <div class="o_edu_class_list">
+                                    <div class="o_edu_class_row" t-foreach="f.classes" t-as="c" t-key="c.id" t-on-click="() => this.openClassStudents(c.id)">
+                                        <span class="o_edu_class_dot"/>
+                                        <strong t-esc="c.name"/>
+                                        <span><t t-esc="c.students"/> Students</span>
+                                    </div>
+                                </div>
+                            </t>
+                            <p t-else="" class="o_edu_empty_text">No classes assigned.</p>
+                        </section>
+                        <section class="o_edu_panel">
+                            <div class="o_edu_panel_header"><div><h5>Student Distribution</h5><span>Students across my classes</span></div><i class="fa fa-bar-chart"/></div>
+                            <div class="o_edu_bar_chart_box">
+                                <t t-if="f.classes and f.classes.length">
+                                    <canvas class="o_edu_class_chart"
+                                            t-att-data-faculty-id="f.faculty.id"
+                                            t-att-data-chart="getClassChartData(f)"/>
+                                </t>
+                                <p t-else="" class="o_edu_empty_text">No class data available.</p>
+                            </div>
+                        </section>
+                        <section class="o_edu_panel">
+                            <div class="o_edu_panel_header"><div><h5>My Subjects</h5><span>Subjects on timetable</span></div><i class="fa fa-book"/></div>
+                            <div class="o_edu_chips">
+                                <t t-if="f.subjects and f.subjects.length">
+                                    <span class="o_edu_subject_chip" t-foreach="f.subjects" t-as="s" t-key="s_index" t-esc="s"/>
+                                </t>
+                                <p t-else="" class="o_edu_empty_text">No subjects on timetable.</p>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="o_edu_panel mt-3" t-if="f.kpis.upcoming_exams or f.kpis.ongoing_exams or f.kpis.under_valuation_exams">
+                        <div class="o_edu_panel_header">
+                            <div><h5>Upcoming Deadlines &amp; Exams</h5><span>Exam activity across your classes</span></div>
+                            <span class="o_edu_panel_count"><t t-esc="f.upcoming_exams.length"/> upcoming</span>
+                        </div>
+                        <div class="o_education_exam_columns">
+                            <div class="o_education_exam_group">
+                                <h6><i class="fa fa-calendar-check-o"/> Upcoming</h6>
+                                <t t-if="f.upcoming_exams and f.upcoming_exams.length">
+                                    <div t-foreach="f.upcoming_exams" t-as="e" t-key="e.id" class="o_education_exam_row" t-on-click="() => this.openRecord('education.exam', e.exam_id)">
+                                        <div>
+                                            <strong t-esc="e.name or '—'"/>
+                                            <span><t t-esc="e.date or '—'"/> · <t t-esc="e.time or '—'"/> · <t t-esc="e.subject or '—'"/></span>
+                                        </div>
+                                        <em t-esc="e.state"/>
+                                    </div>
+                                </t>
+                                <p t-else="" class="o_edu_empty_text">No upcoming exam schedule available.</p>
+                            </div>
+                            <div class="o_education_exam_group">
+                                <h6><i class="fa fa-play-circle"/> Ongoing</h6>
+                                <t t-if="f.ongoing_exams and f.ongoing_exams.length">
+                                    <div t-foreach="f.ongoing_exams" t-as="e" t-key="e.id" class="o_education_exam_row" t-on-click="() => this.openRecord('education.exam', e.exam_id)">
+                                        <div>
+                                            <strong t-esc="e.name or '—'"/>
+                                            <span><t t-esc="e.date or '—'"/> · <t t-esc="e.time or '—'"/> · <t t-esc="e.subject or '—'"/></span>
+                                        </div>
+                                        <em t-esc="e.state"/>
+                                    </div>
+                                </t>
+                                <p t-else="" class="o_edu_empty_text">No ongoing exam schedule available.</p>
+                            </div>
+                            <div class="o_education_exam_group">
+                                <h6><i class="fa fa-clipboard"/> Under Valuation</h6>
+                                <t t-if="f.under_valuation_exams and f.under_valuation_exams.length">
+                                    <div t-foreach="f.under_valuation_exams" t-as="e" t-key="e.id" class="o_education_exam_row" t-on-click="() => this.openRecord('education.exam', e.exam_id)">
+                                        <div>
+                                            <strong t-esc="e.name or '—'"/>
+                                            <span><t t-esc="e.date or '—'"/> · <t t-esc="e.time or '—'"/> · <t t-esc="e.subject or '—'"/></span>
+                                        </div>
+                                        <em t-esc="e.state"/>
+                                    </div>
+                                </t>
+                                <p t-else="" class="o_edu_empty_text">No exams under valuation.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="o_edu_panel mt-3">
+                        <div class="o_edu_panel_header">
+                            <div><h5>Attendance Records</h5><span>Filter student attendance by date</span></div>
+                            <div class="o_edu_attendance_filter">
+                                <input type="date" t-att-value="getAttendanceDate(f.faculty.id)" t-on-change="(ev) => this.onAttendanceDateChange(f.faculty.id, ev)"/>
+                                <button t-if="getAttendanceDate(f.faculty.id)" type="button" t-on-click="() => this.clearAttendanceFilter(f.faculty.id)"><i class="fa fa-times"/></button>
+                            </div>
+                        </div>
+                        <div class="o_edu_attendance_stats">
+                            <span><b t-esc="getAttendanceDateSummary(f).present"/> Present</span>
+                            <span><b t-esc="getAttendanceDateSummary(f).late"/> Late</span>
+                            <span><b t-esc="getAttendanceDateSummary(f).absent"/> Absent</span>
+                            <span><b t-esc="getAttendanceDateSummary(f).excused"/> Excused</span>
+                            <span><b><t t-esc="getAttendanceDateSummary(f).rate"/>%</b> Rate</span>
+                        </div>
+                        <div class="o_edu_attendance_table">
+                            <t t-if="getFilteredAttendance(f).length">
+                                <div class="o_edu_attendance_table_header"><span>Student</span><span>Class</span><span>Date</span><span>Status</span></div>
+                                <div t-foreach="getFilteredAttendance(f)" t-as="a" t-key="a.id" class="o_edu_attendance_table_row">
+                                    <strong t-esc="a.student"/>
+                                    <span t-esc="a.class_name"/>
+                                    <span t-esc="a.date_display"/>
+                                    <em t-esc="a.status"/>
+                                </div>
+                            </t>
+                            <p t-else="" class="o_edu_empty_text">
+                                <t t-if="getAttendanceDate(f.faculty.id)">No attendance records for the selected date.</t>
+                                <t t-else="">No attendance records available.</t>
+                            </p>
+                        </div>
+                    </section>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

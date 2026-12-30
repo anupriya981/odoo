@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="education_transport.Dashboard">
+        <div class="o_transport_dashboard o_action">
+            <div class="o_transport_dashboard_body">
+
+                <!-- ── Header ─────────────────────────────────────── -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div>
+                        <h2 class="mb-0">Transport Dashboard</h2>
+                        <span class="text-muted">Fleet, routes, students and fee collection at a glance</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <select class="form-select" t-on-change="onRouteChange" t-att-disabled="state.loading">
+                            <option value="">All Routes</option>
+                            <t t-if="state.data">
+                                <t t-foreach="state.data.routes_filter" t-as="r" t-key="r.id">
+                                    <option t-att-value="r.id" t-att-selected="r.id === state.routeId">
+                                        <t t-esc="r.name"/>
+                                    </option>
+                                </t>
+                            </t>
+                        </select>
+                        <button class="btn btn-light border" t-on-click="load" title="Refresh">
+                            <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/>
+                        </button>
+                        <button class="btn btn-primary text-nowrap" t-on-click="newAssignment">
+                            <i class="fa fa-plus me-1"/>New Assignment
+                        </button>
+                    </div>
+                </div>
+
+                <t t-if="state.data">
+                    <t t-set="vehicles" t-value="state.data.vehicles"/>
+                    <t t-set="routes" t-value="state.data.routes"/>
+                    <t t-set="students" t-value="state.data.students"/>
+                    <t t-set="fees" t-value="state.data.fees"/>
+                    <t t-set="seat" t-value="seatSummary"/>
+
+                    <!-- ── Needs attention ─────────────────────────── -->
+                    <div class="o_tr_attention mb-3">
+                        <t t-if="attention.length">
+                            <span class="fw-semibold me-1"><i class="fa fa-bell-o me-1"/>Needs attention</span>
+                            <t t-foreach="attention" t-as="item" t-key="item_index">
+                                <button type="button" t-attf-class="btn btn-sm o_tr_chip o_tr_chip_#{item.cls}" t-on-click="item.click">
+                                    <i t-attf-class="fa #{item.icon} me-1"/><t t-esc="item.text"/>
+                                </button>
+                            </t>
+                        </t>
+                        <span t-else="" class="text-success fw-semibold">
+                            <i class="fa fa-check-circle me-1"/>Everything is on track — nothing needs attention.
+                        </span>
+                    </div>
+
+                    <!-- ── KPI cards ───────────────────────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-xl-3">
+                            <div class="o_tr_card o_tr_clickable" t-on-click="() => this.openAssignments('Active Students', [['state', '=', 'active']])">
+                                <div class="o_tr_icon bg-success text-white"><i class="fa fa-users"/></div>
+                                <div>
+                                    <div class="o_tr_value"><t t-esc="students.active"/></div>
+                                    <div class="o_tr_label">Students using transport · <t t-esc="routes.count"/> routes · <t t-esc="routes.stop_count"/> stops</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="o_tr_card o_tr_clickable" t-on-click="() => this.openVehicles()">
+                                <div class="o_tr_icon bg-info text-white"><i class="fa fa-bus"/></div>
+                                <div>
+                                    <div class="o_tr_value"><t t-esc="vehicles.count"/> <small class="text-muted fw-normal">vehicles</small></div>
+                                    <div class="o_tr_label"><t t-esc="vehicles.total_seats"/> seats in total</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="o_tr_card o_tr_clickable" t-on-click="() => this.openInvoices('unpaid')">
+                                <div class="o_tr_icon bg-primary text-white"><i class="fa fa-file-text-o"/></div>
+                                <div>
+                                    <div class="o_tr_value"><t t-esc="money(fees.outstanding)"/></div>
+                                    <div class="o_tr_label">Fees to collect · <t t-esc="fees.unpaid_count"/> invoices</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="o_tr_card">
+                                <div class="o_tr_icon bg-success text-white"><i class="fa fa-check"/></div>
+                                <div>
+                                    <div class="o_tr_value"><t t-esc="money(fees.collected_month)"/></div>
+                                    <div class="o_tr_label">Collected this month · <t t-esc="fees.collection_rate"/>% of billed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Seat utilisation + fee trend ────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-lg-5">
+                            <div class="o_tr_panel h-100">
+                                <h5 class="o_tr_title">Seat Utilisation</h5>
+                                <div class="d-flex align-items-center justify-content-around gap-3 flex-wrap">
+                                    <div class="o_tr_donut">
+                                        <svg viewBox="0 0 36 36">
+                                            <circle class="o_tr_seg_track" cx="18" cy="18" r="15.9155" fill="none" stroke-width="4"/>
+                                            <t t-foreach="donutSegments" t-as="seg" t-key="seg_index">
+                                                <circle t-attf-class="o_tr_seg_#{seg.cls}" cx="18" cy="18" r="15.9155" fill="none" stroke-width="4"
+                                                        t-att-stroke-dasharray="seg.dash" t-att-stroke-dashoffset="seg.offset"/>
+                                            </t>
+                                        </svg>
+                                        <div class="o_tr_donut_center">
+                                            <div class="o_tr_value"><t t-esc="seat.pct"/>%</div>
+                                            <small class="text-muted">seats filled</small>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small text-muted mb-1">Students vs seats</div>
+                                        <t t-foreach="seatLegend" t-as="s" t-key="s.key">
+                                            <div class="py-1">
+                                                <span t-attf-class="o_tr_dot bg-#{s.cls}"/>
+                                                <t t-esc="s.label"/>
+                                                <strong class="ms-1"><t t-esc="s.count"/></strong>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-top">
+                                    <div class="small text-muted mb-2">Vehicle condition</div>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <t t-foreach="conditionStats" t-as="c" t-key="c.key">
+                                            <button type="button" t-attf-class="btn btn-sm o_tr_chip o_tr_chip_#{c.cls}"
+                                                    t-on-click="() => this.openVehicles(c.label + ' Condition', [['condition', '=', c.key]])">
+                                                <t t-esc="c.label"/> <strong class="ms-1"><t t-esc="c.count"/></strong>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-7">
+                            <div class="o_tr_panel h-100">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="o_tr_title">Fees billed vs collected</h5>
+                                    <div class="small">
+                                        <span class="me-3"><span class="o_tr_dot bg-primary"/>Billed</span>
+                                        <span><span class="o_tr_dot bg-success"/>Collected</span>
+                                    </div>
+                                </div>
+                                <div class="o_tr_bars">
+                                    <t t-foreach="fees.trend" t-as="t" t-key="t_index">
+                                        <div class="o_tr_bar_group">
+                                            <div class="o_tr_bar_pair">
+                                                <div class="o_tr_bar_col">
+                                                    <small class="o_tr_bar_val"><t t-esc="compact(t.billed)"/></small>
+                                                    <div class="o_tr_bar bg-primary" t-attf-style="height: #{barHeight(t.billed)}%" t-att-title="'Billed: ' + money(t.billed)"/>
+                                                </div>
+                                                <div class="o_tr_bar_col">
+                                                    <small class="o_tr_bar_val"><t t-esc="compact(t.collected)"/></small>
+                                                    <div class="o_tr_bar bg-success" t-attf-style="height: #{barHeight(t.collected)}%" t-att-title="'Collected: ' + money(t.collected)"/>
+                                                </div>
+                                            </div>
+                                            <small class="text-muted"><t t-esc="t.label"/></small>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Routes & stops ──────────────────────────── -->
+                    <div class="o_tr_panel mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <h5 class="o_tr_title mb-0">Routes &amp; Stops <small class="text-muted fw-normal">· click a route, vehicle or stop to open it</small></h5>
+                            <div class="small">
+                                <span class="me-3"><span class="o_tr_dot bg-success"/>Within capacity</span>
+                                <span class="me-3"><span class="o_tr_dot bg-warning"/>Almost full</span>
+                                <span><span class="o_tr_dot bg-danger"/>Over capacity</span>
+                            </div>
+                        </div>
+                        <t t-foreach="routes.rows" t-as="route" t-key="route.id">
+                            <div class="o_tr_route">
+                                <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <div class="o_tr_clickable" t-on-click="() => this.openRoute(route.id)">
+                                            <strong class="fs-5"><t t-esc="route.name"/></strong>
+                                            <span class="text-muted ms-1">· <t t-esc="route.stops.length"/> stops</span>
+                                            <span t-if="route.over_capacity" class="badge text-bg-danger ms-2">Over capacity</span>
+                                            <span t-if="route.no_vehicle" class="badge text-bg-warning ms-2">No vehicle</span>
+                                        </div>
+                                        <div class="mt-1 d-flex flex-wrap gap-2">
+                                            <t t-foreach="route.vehicles" t-as="v" t-key="v.id">
+                                                <span class="o_tr_vehicle o_tr_clickable" t-on-click="() => this.openVehicle(v.id)"
+                                                      t-att-title="v.model + ' · ' + v.seats + ' seats'">
+                                                    <i t-attf-class="fa fa-bus text-#{conditionClass(v.condition)}"/>
+                                                    <strong class="ms-1"><t t-esc="v.plate"/></strong>
+                                                    <span class="text-muted ms-1"><i class="fa fa-user-o"/> <t t-esc="v.driver or 'No driver'"/></span>
+                                                </span>
+                                            </t>
+                                            <span t-if="!route.vehicles.length" class="small text-muted">No vehicle assigned yet.</span>
+                                        </div>
+                                    </div>
+                                    <div class="o_tr_route_stats">
+                                        <div class="small text-muted text-end">
+                                            <strong><t t-esc="route.students"/></strong> students ·
+                                            <strong><t t-esc="route.seats"/></strong> seats
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress" style="height: 8px; width: 180px">
+                                                <div class="progress-bar" t-att-class="utilisationClass(route.utilisation)"
+                                                     t-attf-style="width: #{capPct(route.utilisation)}%"/>
+                                            </div>
+                                            <strong><t t-esc="route.utilisation"/>%</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_tr_stops">
+                                    <t t-foreach="route.stops" t-as="stop" t-key="stop.id">
+                                        <div class="o_tr_stop o_tr_clickable" t-on-click="() => this.openStop(route, stop)"
+                                             t-att-title="stop.name + (stop.distance ? ' · ' + stop.distance + ' km' : '') + ' · ' + money(stop.fee)">
+                                            <div class="o_tr_stop_no"><t t-esc="stop_index + 1"/></div>
+                                            <div class="o_tr_stop_body">
+                                                <div class="fw-semibold text-truncate"><t t-esc="stop.name"/></div>
+                                                <div class="small text-muted">
+                                                    <span t-if="stop.pickup"><i class="fa fa-clock-o"/> <t t-esc="stop.pickup"/></span>
+                                                    <span t-if="stop.drop" class="ms-2"><i class="fa fa-home"/> <t t-esc="stop.drop"/></span>
+                                                </div>
+                                                <div class="small"><i class="fa fa-user"/> <strong><t t-esc="stop.students"/></strong> students</div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <span t-if="!route.stops.length" class="text-muted small">No stops added yet.</span>
+                                </div>
+                            </div>
+                        </t>
+                        <div t-if="!routes.rows.length" class="text-center text-muted py-4">No transport routes yet.</div>
+                    </div>
+
+                    <!-- ── Fleet status + lists ────────────────────── -->
+                    <div class="row g-3">
+                        <div class="col-12 col-xl-7">
+                            <div class="o_tr_panel h-100">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_tr_title">Fleet Status</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.openVehicles()">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Vehicle</th><th>Route</th><th>Driver</th><th class="text-end">Seats</th><th>Last service</th><th>Condition</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="vehicles.rows" t-as="v" t-key="v.id">
+                                                <tr class="o_tr_clickable" t-on-click="() => this.openVehicle(v.id)">
+                                                    <td><strong><t t-esc="v.plate"/></strong><div class="small text-muted"><t t-esc="v.model"/></div></td>
+                                                    <td><t t-esc="v.route or '—'"/></td>
+                                                    <td><t t-esc="v.driver or '—'"/></td>
+                                                    <td class="text-end"><t t-esc="v.seats"/></td>
+                                                    <td>
+                                                        <span t-att-class="v.service_due ? 'text-danger' : ''"><t t-esc="serviceText(v)"/></span>
+                                                    </td>
+                                                    <td><span t-attf-class="badge text-bg-#{conditionClass(v.condition)}"><t t-esc="conditionLabel(v.condition)"/></span></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!vehicles.rows.length"><td colspan="6" class="text-center text-muted py-4">No school vehicles yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-xl-5">
+                            <div class="o_tr_panel mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_tr_title text-danger">Overdue Fees</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.openInvoices('overdue')">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Route</th><th>Overdue</th><th class="text-end">Amount</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="fees.overdue" t-as="o" t-key="o.id">
+                                                <tr class="o_tr_clickable" t-on-click="() => this.openInvoice(o.id)">
+                                                    <td><t t-esc="o.student"/></td>
+                                                    <td><t t-esc="o.route or '—'"/></td>
+                                                    <td><span class="text-danger"><t t-esc="o.days_overdue"/> days</span></td>
+                                                    <td class="text-end"><t t-esc="money(o.amount)"/></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!fees.overdue.length"><td colspan="4" class="text-center text-muted py-3">No overdue fees 🎉</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="o_tr_panel">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_tr_title">Recent Assignments</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.openAssignments()">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Route · Stop</th><th>Fee plan</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="students.recent" t-as="a" t-key="a.id">
+                                                <tr class="o_tr_clickable" t-on-click="() => this.openAssignment(a.id)">
+                                                    <td><t t-esc="a.student"/><div class="small text-muted"><t t-esc="a.from_date"/></div></td>
+                                                    <td><t t-esc="a.route"/><div class="small text-muted"><t t-esc="a.stop"/></div></td>
+                                                    <td><span class="badge text-bg-info"><t t-esc="planLabel(a.schedule_type)"/></span></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!students.recent.length"><td colspan="3" class="text-center text-muted py-3">No assignments yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

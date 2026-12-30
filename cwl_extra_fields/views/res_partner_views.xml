@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_cwl_extra_fields" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.cwl.extra.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <field name="vat" position="attributes">
+                <attribute name="string">VAT Number</attribute>
+            </field>
+            <xpath expr="//sheet/group/group[2]/field[@name='vat']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[1]/div[hasclass('o_address_format')]" position="after">
+                <field name="vat" string="VAT Number"/>
+                <field name="brn"/>
+                <field name="id_number"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

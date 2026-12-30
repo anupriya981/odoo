@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+   <t t-name="props_state_blog.ProductList">
+       <div class="o_action_manager">
+           <div class="o_content">
+               <div class="container-fluid">
+                   <div class="row mt-4 mb-4">
+                       <div class="col-12 text-center">
+                           <h1 class="mb-2">Product Catalog</h1>
+                           <p class="text-muted">Browse our collection of products</p>
+                       </div>
+                   </div>
+                   <div class="row justify-content-center">
+                       <div class="col-lg-8 col-md-10 col-12">
+                           <div class="row g-4">
+                               <div class="col-md-6">
+                                   <ProductItem
+                                       name="'Notebook'"
+                                       price="120"
+                                   />
+                               </div>
+                               <div class="col-md-6">
+                                   <ProductItem
+                                       name="'Pen'"
+                                       price="25"
+                                   />
+                               </div>
+                               <div class="col-md-6">
+                                   <ProductItem
+                                       name="'Pencil'"
+                                       price="10"
+                                   />
+                               </div>
+                               <div class="col-md-6">
+                                   <ProductItem
+                                       name="'Eraser'"
+                                       price="5"
+                                   />
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </t>
+</templates>
+
+

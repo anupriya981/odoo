@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_partner_form_inherit_security" model="ir.ui.view">
+        <field name="name">res.partner.form.field.security</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+
+                <field name="credit_limit" groups='field_level_security.group_sales_manager_contact'/>
+
+                <field name="bank_account_id" groups='field_level_security.group_accountant_contact'/>
+                <field name="vat"  groups='field_level_security.group_accountant_contact'/>
+
+                <field name="employee_salary"  groups='field_level_security.group_hr_manager_contact'/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

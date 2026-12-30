@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- EXACT CODE FROM BLOG: MultiRecordSelector -->
+    <t t-name="my_custom_module.FilterPanel">
+        <div class="my-custom-filter o_input d-flex align-items-center gap-2">
+            <span class="fw-bold">Filter Partners:</span>
+            <MultiRecordSelector 
+                resModel="'res.partner'" 
+                resIds="state.partnerIds" 
+                update.bind="onPartnersUpdated" 
+                domain="[['is_company', '=', true]]"
+                placeholder="'Select companies...'"
+            />
+        </div>
+    </t>
+
+    <!-- EXACT CODE FROM BLOG: RecordSelector -->
+    <t t-name="my_module.DashboardFilter">
+        <div class="p-3 bg-light border rounded">
+            <label class="form-label fw-bold">Select Responsible User:</label>
+            <RecordSelector
+                resModel="'res.users'"
+                resId="state.selectedUserId"
+                update.bind="onUserSelected"
+                placeholder="'Search or select a user...'"
+                domain="[['share', '=', false]]"
+            />
+        </div>
+    </t>
+
+    <!-- EXACT CODE FROM BLOG: RecordAutocomplete -->
+    <t t-name="my_module.QuickSearchInput">
+        <div class="quick-search-box">
+            <RecordAutocomplete
+                resModel="'product.template'"
+                value="state.selectedRecordName"
+                placeholder="'Type product name to search...'"
+                multiSelect="false"
+                getIds.bind="getIds"
+                update.bind="onRecordSelected"
+                className="'form-control shadow-none'"
+            />
+        </div>
+    </t>
+
+    <!-- EXACT CODE FROM BLOG: TagsList -->
+    <t t-name="my_module.TagsDemo">
+        <div class="tags-container p-3 border">
+            <h5 class="mb-2">Active Tags:</h5>
+            <TagsList
+                tags="state.tags"
+                visibleItemsLimit="3"
+            />
+        </div>
+    </t>
+
+    <!-- Helper Wrapper Client Action to mount all of the above -->
+    <t t-name="owl_widget_test.dashboard">
+        <div class="p-4 bg-white h-100 overflow-auto">
+            <h2 class="mb-4">Widgets From Blog</h2>
+            <div>
+                <h4 class="mt-4">1. MultiRecordSelector</h4>
+                <FilterPanel />
+            </div>
+            <div>
+                <h4 class="mt-4">2. RecordSelector</h4>
+                <DashboardFilter />
+            </div>
+            <div>
+                <h4 class="mt-4">3. RecordAutocomplete</h4>
+                <QuickSearchInput />
+            </div>
+            <div>
+                <h4 class="mt-4">4. TagsList</h4>
+                <TagsDemo />
+            </div>
+            
+            <!-- From Blog: Notebook -->
+            <div>
+                <h4 class="mt-4">5. Notebook</h4>
+                <Notebook defaultPage="'general_info'">
+                    <t t-set-slot="general_info" title="'General Info'" isVisible="true">
+                        <div class="p-3">
+                            <!-- Content for General Info Tab -->
+                            <p>General Info Tab Content</p>
+                        </div>
+                    </t>
+                    <t t-set-slot="settings" title="'Settings'" isVisible="true">
+                        <div class="p-3">
+                            <!-- Content for Settings Tab -->
+                            <p>Settings Tab Content</p>
+                        </div>
+                    </t>
+                </Notebook>
+            </div>
+
+            <!-- From Blog: Pager -->
+            <div>
+                <h4 class="mt-4">6. Pager</h4>
+                <div class="d-flex w-50 p-2 border">
+                    <Pager 
+                        offset="state.offset" 
+                        limit="state.limit" 
+                        total="state.total" 
+                        onUpdate.bind="onPagerUpdate"
+                    />
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

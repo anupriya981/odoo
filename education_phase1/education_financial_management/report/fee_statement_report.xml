@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         STUDENT FEE STATEMENT (printable, one page per student)
+         Appears under Print ▸ Fee Statement on the student enrollment.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="action_report_fee_statement" model="ir.actions.report">
+        <field name="name">Fee Statement</field>
+        <field name="model">education.enrollment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">education_financial_management.fee_statement</field>
+        <field name="report_file">education_financial_management.fee_statement</field>
+        <field name="print_report_name">'Fee Statement - %s' % object.student_name</field>
+        <field name="binding_model_id" model="ir.model" search="[('model', '=', 'education.enrollment')]"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="fee_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="enr">
+                <t t-set="s" t-value="statement[enr.id]"/>
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 12.5px; color: #334155; line-height: 1.45;">
+
+                        <div class="pb-2 mb-3" style="border-bottom: 2px solid #cbd5e1;">
+                            <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #0284c7; font-weight: 700;">
+                                Student Fee Statement
+                            </div>
+                            <h2 style="margin: 2px 0; font-weight: 800; color: #0f172a;"><t t-out="enr.student_name"/></h2>
+                            <div style="color: #475569;">
+                                <strong>Class:</strong> <t t-out="enr.class_id.display_name or '—'"/> &#160;·&#160;
+                                <strong>Academic Year:</strong> <t t-out="enr.academic_year_id.name or '—'"/> &#160;·&#160;
+                                <strong>Fee Plan:</strong> <t t-out="enr.fee_plan_id.name or '—'"/> &#160;·&#160;
+                                <strong>As of:</strong> <t t-out="today"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm mb-3" style="border: 1px solid #e2e8f0;">
+                            <tr class="text-center" style="background: #f1f5f9;">
+                                <td><div style="font-size: 18px; font-weight: 700;"><t t-out="s['total']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></div>Total billed</td>
+                                <td><div style="font-size: 18px; font-weight: 700; color: #15803d;"><t t-out="s['paid']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></div>Paid</td>
+                                <td><div style="font-size: 18px; font-weight: 700; color: #b45309;"><t t-out="s['balance']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></div>Balance due</td>
+                                <td><div style="font-size: 18px; font-weight: 700; color: #b91c1c;"><t t-out="s['overdue_amount']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></div>Overdue</td>
+                            </tr>
+                        </table>
+
+                        <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">Invoices</h5>
+                        <table class="table table-sm table-bordered" style="font-size: 12px;">
+                            <thead style="background: #f1f5f9;">
+                                <tr>
+                                    <th>Invoice</th><th>Date</th><th>Due</th><th>Description</th>
+                                    <th class="text-end">Total</th><th class="text-end">Paid</th>
+                                    <th class="text-end">Balance</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="s['invoices']" t-as="row">
+                                    <td><t t-out="row['number']"/></td>
+                                    <td><t t-out="row['date']"/></td>
+                                    <td><t t-out="row['due']"/></td>
+                                    <td><t t-out="row['label']"/></td>
+                                    <td class="text-end"><t t-out="row['total']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></td>
+                                    <td class="text-end"><t t-out="row['paid']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></td>
+                                    <td class="text-end"><strong><t t-out="row['balance']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></strong></td>
+                                    <td><span t-att-style="'color: #b91c1c; font-weight: 700;' if row['overdue'] else ''"><t t-out="row['status']"/></span></td>
+                                </tr>
+                                <tr t-if="not s['invoices']"><td colspan="8" class="text-center text-muted">No invoices have been posted yet.</td></tr>
+                                <tr t-if="s['invoices']" style="background: #f8fafc; font-weight: 700;">
+                                    <td colspan="4">Total</td>
+                                    <td class="text-end"><t t-out="s['total']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></td>
+                                    <td class="text-end"><t t-out="s['paid']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></td>
+                                    <td class="text-end"><t t-out="s['balance']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></td>
+                                    <td/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">Instalment Schedule</h5>
+                        <table class="table table-sm table-bordered" style="font-size: 12px;">
+                            <thead style="background: #f1f5f9;">
+                                <tr><th>Instalment</th><th>Due date</th><th class="text-end">%</th><th class="text-end">Amount</th><th>Invoice</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="s['instalments']" t-as="inst">
+                                    <td><t t-out="inst['name']"/></td>
+                                    <td><t t-out="inst['due']"/></td>
+                                    <td class="text-end"><t t-out="inst['percentage']"/></td>
+                                    <td class="text-end"><t t-out="inst['amount']" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/></td>
+                                    <td><t t-out="inst['invoice'] or '—'"/></td>
+                                    <td><t t-out="inst['status']"/></td>
+                                </tr>
+                                <tr t-if="not s['instalments']"><td colspan="6" class="text-center text-muted">No instalment schedule.</td></tr>
+                            </tbody>
+                        </table>
+
+                        <p t-if="enr.scholarship_amount" class="text-muted" style="font-size: 11px;">
+                            A fee deduction of <t t-out="enr.scholarship_amount" t-options="{'widget': 'monetary', 'display_currency': s['currency']}"/> is applied to this student's invoices.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="group_sales_manager_contact" model="res.groups">
+        <field name="name">Contact: Sales Manager</field>
+    </record>
+
+    <record id="group_accountant_contact" model="res.groups">
+        <field name="name">Contact: Accountant</field>
+    </record>
+
+    <record id="group_hr_manager_contact" model="res.groups">
+        <field name="name">Contact: HR Manager</field>
+    </record>
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cwl_pricelist_rule_tree" model="ir.ui.view">
+        <field name="name">cwl.pricelist.rule.list</field>
+        <field name="model">cwl.pricelist.rule</field>
+        <field name="arch" type="xml">
+            <list string="Pricelist Rules">
+                <field name="apply_on"/>
+                <field name="name" string="Applied On"/>
+                <field name="currency_id"/>
+                <field name="min_quantity"/>
+                <field name="date_start" optional="hide"/>
+                <field name="date_end" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cwl_pricelist_rule_form" model="ir.ui.view">
+        <field name="name">cwl.pricelist.rule.form</field>
+        <field name="model">cwl.pricelist.rule</field>
+        <field name="arch" type="xml">
+            <form string="Pricelist Rule">
+                <sheet>
+                    <group string="Conditions" col="2">
+                        <group>
+                            <field name="apply_on" widget="radio"/>
+                            <group invisible="apply_on == 'all_products'">
+                                <field name="product_category_id" invisible="apply_on != 'product_category'" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="product_tmpl_id" invisible="apply_on != 'product'" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="product_id" invisible="apply_on != 'product_variant'" required="apply_on == 'product_variant'" options="{'no_create': True, 'no_open': True}"/>
+                            </group>
+                            <group>
+                                <field name="currency_id" readonly="1" groups="base.group_no_one"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="min_quantity"/>
+                            <label for="date_start" string="Validity"/>
+                            <div class="o_row">
+                                <field name="date_start" nolabel="1"/>
+                                <span class="mx-2 fw-bold fs-5">→</span>
+                                <field name="date_end" nolabel="1"/>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cwl_pricelist_rule_search" model="ir.ui.view">
+        <field name="name">cwl.pricelist.rule.search</field>
+        <field name="model">cwl.pricelist.rule</field>
+        <field name="arch" type="xml">
+            <search string="Pricelist Rules">
+                <field name="pricelist_id"/>
+                <field name="apply_on"/>
+                <field name="currency_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Pricelist" name="groupby_pricelist" context="{'group_by': 'pricelist_id'}"/>
+                    <filter string="Apply On" name="groupby_apply_on" context="{'group_by': 'apply_on'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cwl_pricelist_rules" model="ir.actions.act_window">
+        <field name="name">Pricelist Rules</field>
+        <field name="res_model">cwl.pricelist.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_cwl_pricelist_rule_search"/>
+    </record>
+
+    <record id="action_cwl_pricelist_rules_tree_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_cwl_pricelist_rule_tree"/>
+        <field name="act_window_id" ref="action_cwl_pricelist_rules"/>
+    </record>
+
+    <record id="action_cwl_pricelist_rules_form_view" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_cwl_pricelist_rule_form"/>
+        <field name="act_window_id" ref="action_cwl_pricelist_rules"/>
+    </record>
+
+    <menuitem
+        id="menu_cwl_pricelist_rules"
+        name="Pricelist Rules"
+        parent="sale.product_menu_catalog"
+        action="action_cwl_pricelist_rules"
+        groups="product.group_product_pricelist"
+        sequence="31"
+    />
+
+</odoo>

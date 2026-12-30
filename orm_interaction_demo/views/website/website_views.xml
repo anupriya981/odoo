@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Website Navigation Menu -->
+    <record id="menu_interactions" model="website.menu">
+        <field name="name">Interactions</field>
+        <field name="url">/interactions</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <!-- Website Page Template -->
+   <template id="my_simple_page" name="Simple Website Page">
+       <t t-call="website.layout">
+           <div class="container mt-5">
+               <div class="text-center">
+                   <h1>Welcome to Our Custom Page</h1>
+                   <p class="lead">
+                       View Few of the sale order.
+                   </p>
+                   <div class="show_sale_order">
+                       <div class="main_section"/>
+                   </div>
+               </div>
+           </div>
+       </t>
+   </template>
+</odoo>

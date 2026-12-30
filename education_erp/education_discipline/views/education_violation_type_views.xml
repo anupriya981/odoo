@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="education_violation_type_view_list" model="ir.ui.view">
+        <field name="name">education.violation.type.list</field>
+        <field name="model">education.violation.type</field>
+        <field name="arch" type="xml">
+            <list string="Violation Types">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="education_violation_type_view_form" model="ir.ui.view">
+        <field name="name">education.violation.type.form</field>
+        <field name="model">education.violation.type</field>
+        <field name="arch" type="xml">
+            <form string="Violation Type">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Violation Type"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Tardy, Uniform Violation, Academic Misconduct"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description of the violation type..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="education_violation_type_view_search" model="ir.ui.view">
+        <field name="name">education.violation.type.search</field>
+        <field name="model">education.violation.type</field>
+        <field name="arch" type="xml">
+            <search string="Violation Types">
+                <field name="name"/>
+                <field name="description"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="education_violation_type_action" model="ir.actions.act_window">
+        <field name="name">Violation Types</field>
+        <field name="res_model">education.violation.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="education_violation_type_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new violation type
+            </p>
+            <p>
+                Define categories of violations such as tardiness, behavioral issues, or academic dishonesty.
+            </p>
+        </field>
+    </record>
+
+ </odoo>

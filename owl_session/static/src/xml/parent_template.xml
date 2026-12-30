@@ -1,0 +1,12 @@
+    <templates xml:space="preserve">
+
+        <t t-name="owl_session.parent">
+            <h1>Hello World</h1>
+            <t t-set="test_value" t-value="counter + 20"/>
+                <p>Counter : <t t-esc="test_value"/></p>
+                <p>Test Value : <t t-esc="test_value"/></p>
+                <t t-log="counter"/>
+                <t t-log="'Counter',counter"/>
+                <button class="btn btn-primary" t-on-click="increment">Increment</button>
+        </t>
+</templates>

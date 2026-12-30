@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="action_parent_tab" model="ir.actions.client">
+        <field name="name">Parent Component</field>
+        <field name="tag">parent_tag</field>
+    </record>
+     <record id="action_extend_parent_tab" model="ir.actions.client">
+        <field name="name">Parent Extend Component</field>
+        <field name="tag">parent_extend_tag</field>
+    </record>
+
+<!--    hooks-->
+    <record id="action_extend_hook_tab" model="ir.actions.client">
+        <field name="name">Hook Component</field>
+        <field name="tag">hooks_tag</field>
+    </record>
+
+    <record id="action_extend_parent_new" model="ir.actions.client">
+    <field name="name">Parent props</field>
+    <field name="tag">parent_new_tag</field>
+</record>
+      <record id="action_child_new" model="ir.actions.client">
+        <field name="name">Child Screen</field>
+        <field name="tag">child_new_tag</field>
+    </record>
+
+
+
+
+
+
+
+
+
+
+
+
+    <menuitem id="menu_workshop" name="parent workhop"/>
+        <menuitem id="menu_parent" action="action_parent_tab" name="Parent Work" parent="menu_workshop"/>
+        <menuitem id="menu_parent" action="action_parent_tab" name="Parent Work" parent="menu_workshop"/>
+
+
+<!--    hooks-->
+        <menuitem id="menu_hook" action="action_extend_hook_tab" name="Hook Work" parent="menu_workshop"/>
+        <menuitem id="menu_parent_props" name="Parent Work props" parent="menu_workshop" action="action_extend_parent_new"/>
+      <!-- Child menu -->
+    <menuitem
+        id="menu_child_new"
+        name="Child Menu"
+        parent="menu_workshop"
+        action="action_child_new"
+    />
+
+</odoo>

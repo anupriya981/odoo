@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── account.move Inherited List View ──────────────────────────────── -->
+    <record id="account_move_view_list_inherit_hostel" model="ir.ui.view">
+        <field name="name">account.move.view.list.inherit.hostel</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="education_core.education_fee_invoice_status"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_partner_display_name']" position="after">
+                <field name="allocation_id" string="Allocation"/>
+            </xpath>
+            <xpath expr="//field[@name='status_in_payment']" position="after">
+                <field name="allocation_state"
+                       string="Accommodation Status"
+                       widget="badge"
+                       decoration-info="allocation_state == 'draft'"
+                       decoration-muted="allocation_state == 'vacated'"
+                       decoration-success="allocation_state == 'confirmed'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── account.move Search View ──────────────────────────────────────── -->
+    <record id="account_move_view_search_hostel" model="ir.ui.view">
+        <field name="name">account.move.view.search.hostel</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <search string="Hostel Invoices">
+                <field name="name" string="Invoice"/>
+                <field name="partner_id" string="Student"/>
+                <field name="allocation_id" string="Allocation"/>
+                <field name="allocation_state" string="Allocation Status"/>
+                <separator/>
+                <filter name="filter_due"
+                        string="Due"
+                        domain="[('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <separator/>
+                <filter name="allocation_confirmed"
+                        string="Confirmed"
+                        domain="[('allocation_state', '=', 'confirmed')]"/>
+                <filter name="allocation_draft"
+                        string="Draft"
+                        domain="[('allocation_state', '=', 'draft')]"/>
+                <filter name="allocation_vacated"
+                        string="Vacated"
+                        domain="[('allocation_state', '=', 'vacated')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_allocation_state"
+                            string="Allocation Status"
+                            context="{'group_by': 'allocation_state'}"/>
+                    <filter name="group_allocation"
+                            string="Allocation"
+                            context="{'group_by': 'allocation_id'}"/>
+                    <filter name="group_student"
+                            string="Student"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── account.move Action (Hostel Invoices) ─────────────────────────── -->
+    <record id="account_move_action_hostel_invoices" model="ir.actions.act_window">
+        <field name="name">Hostel Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="account_move_view_search_hostel"/>
+        <field name="view_id" ref="education_core.education_fee_invoice_status"/>
+        <field name="domain">[('invoice_type', '=', 'hostel_fee')]</field>
+        <field name="context">{
+            'default_invoice_type': 'hostel_fee',
+            'default_move_type': 'out_invoice',
+            'search_default_allocation_confirmed': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Invoices of allocated students to hostel rooms
+            </p>
+        </field>
+    </record>
+
+ </odoo>

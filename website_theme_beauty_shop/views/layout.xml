@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="layout" inherit_id="website.layout" name="Beauty Shop Layout">
+        <xpath expr="//head" position="inside">
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+        </xpath>
+        
+        <xpath expr="//header" position="replace">
+            <header id="top">
+                <!-- Announcement bar -->
+                <div class="announcement-bar">
+                    <div class="container d-flex justify-content-between align-items-center">
+                    <div class="d-none d-md-flex align-items-center gap-3 small">
+                        <span><i class="bi bi-telephone me-1"></i> +1 (415) 555-0143</span>
+                        <span class="op-50">|</span>
+                        <span><i class="bi bi-envelope me-1"></i> hello@glowing.com</span>
+                        <span class="op-50">|</span>
+                        <span class="op-50">USD $ · EN</span>
+                    </div>
+                    <div class="announcement-text ms-auto">
+                        <i class="bi bi-truck me-2"></i> Free shipping on all U.S. orders over $50
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="navbar navbar-expand-lg site-nav sticky-top">
+                    <div class="container">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                        <i class="bi bi-list fs-3"></i>
+                    </button>
+
+                    <a class="navbar-brand brand-mark mx-auto mx-lg-0 order-lg-0 d-flex gap-2" href="/">
+                        <img src="/website_theme_beauty_shop/static/src/img/logo.svg" alt="" width="30"/>
+                        Glowing<span>.</span></a>
+
+                    <div class="collapse navbar-collapse order-lg-1" id="primaryNav">
+                        <ul class="navbar-nav mx-auto gap-lg-4">
+                        <li class="nav-item active"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Collections</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Journal</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-actions d-flex align-items-center gap-1 order-lg-2">
+                        <button class="icon-btn" aria-label="Search"><i class="bi bi-search"></i></button>
+                        <button class="icon-btn d-none d-sm-inline-flex" aria-label="Account"><i class="bi bi-person"></i></button>
+                        <button class="icon-btn position-relative" aria-label="Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="badge-dot">3</span>
+                        </button>
+                        <a href="/shop/cart" class="icon-btn position-relative" aria-label="Cart">
+                        <i class="bi bi-handbag"></i>
+                        <span class="badge-dot">2</span>
+                        </a>
+                    </div>
+                    </div>
+                </nav>
+
+                <!-- Offcanvas mobile menu -->
+                <div class="offcanvas offcanvas-start" id="mobileMenu" tabindex="-1">
+                    <div class="offcanvas-header">
+                    <span class="brand-mark fs-4">Glowing<span>.</span></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                    <ul class="list-unstyled mobile-nav">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/shop">Shop</a></li>
+                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">Journal</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                    </div>
+                </div>
+            </header>
+        </xpath>
+
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo text-break" t-ignore="true" t-if="not no_footer">
+                <!-- Footer -->
+                <footer class="site-footer">
+                    <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-4">
+                        <span class="brand-mark fs-2 d-inline-flex align-items-center gap-2"><img src="/website_theme_beauty_shop/static/src/img/logo.svg" alt="" width="40"/>Glowing<span>.</span></span>
+                        <p class="mt-3 footer-muted">Clean beauty, plant-powered formulas, and packaging that loves the planet as much as your skin.</p>
+                        <div class="social d-flex gap-2 mt-3">
+                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        </div>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2">
+                        <h6>Shop</h6>
+                        <ul>
+                            <li><a href="#">Skincare</a></li>
+                            <li><a href="#">Haircare</a></li>
+                            <li><a href="#">Body Care</a></li>
+                            <li><a href="#">Fragrance</a></li>
+                            <li><a href="#">Gift Cards</a></li>
+                        </ul>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2">
+                        <h6>Help</h6>
+                        <ul>
+                            <li><a href="/contact">Contact us</a></li>
+                            <li><a href="#">Shipping</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Track order</a></li>
+                        </ul>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                        <h6>Visit us</h6>
+                        <p class="footer-muted mb-2">122 Marigold Lane, Suite 410<br/>San Francisco, CA 94110</p>
+                        <p class="footer-muted mb-0"><i class="bi bi-telephone me-2"></i> +1 (415) 555-0143</p>
+                        <p class="footer-muted"><i class="bi bi-envelope me-2"></i> hello@glowing.com</p>
+                        <div class="payment-icons">
+                            <i class="bi bi-credit-card-2-front"></i>
+                            <i class="bi bi-paypal"></i>
+                            <i class="bi bi-apple"></i>
+                            <i class="bi bi-google"></i>
+                        </div>
+                        </div>
+                    </div>
+                    <hr/>
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small footer-muted">
+                        <span>© 2026 Glowing Co. All rights reserved.</span>
+                        <div class="d-flex gap-3">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Cookies</a>
+                        <a href="#">Accessibility</a>
+                        </div>
+                    </div>
+                    </div>
+                </footer>
+            </div>
+        </xpath>
+    </template>
+</odoo>
+

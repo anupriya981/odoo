@@ -1,0 +1,37 @@
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <record id="page_my_custom" model="website.page">
+       <field name="name">My Custom Page</field>
+       <field name="type">qweb</field>
+       <field name="url">/my-custom-page</field>
+       <field name="is_published">True</field>
+       <field name="website_indexed" eval="False"/>
+        <field name="key">my_module.page_my_custom</field>
+           <field name="arch" type="xml">
+               <t t-name="my_module.page_my_custom">
+                   <t t-call="website.layout">
+                       <div class="container py-5 text-center">
+                       <h1 class="text-primary">
+                           Welcome to My Custom Page (Odoo 19+)
+                       </h1>
+                       <p class="mt-3">
+                           This page is created using XML and QWeb in Odoo19+.
+                       </p>
+                   </div>
+               </t>
+           </t>
+       </field>
+   </record>
+
+
+   <record id="menu_my_custom_page" model="website.menu">
+       <field name="name">My Page</field>
+       <field name="url">/my-custom-page</field>
+       <field name="page_id" ref="my_module.page_my_custom"/>
+       <field name="parent_id" ref="website.main_menu"/>
+       <field name="sequence">50</field>
+   </record>
+</odoo>
+

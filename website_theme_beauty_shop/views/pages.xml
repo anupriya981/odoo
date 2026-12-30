@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Replace the homepage content with the beauty theme homepage -->
+    <template id="theme_beauty_homepage" inherit_id="website.homepage" name="Beauty Shop Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- Hero section from theme_beauty_shop -->
+                <section class="hero s_beauty_hero">
+                    <div class="container-xl">
+                    <div class="hero-grid">
+
+                        <!-- Left: Headline -->
+                        <div class="hero-cell cell-text">
+                        <span class="mini-eyebrow">— The Essentials</span>
+                        <h1 class="hero-title">
+                            <span>Beauty</span>
+                            <span>inspired by</span>
+                            <span>Real Life.</span>
+                        </h1>
+                        <p class="hero-sub">Made using clean, non-toxic ingredients, our products are designed for everyone.</p>
+                        <a href="/shop" class="btn-routine">
+                            <span>Shop the Collection</span>
+                            <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+                        </a>
+                        <div class="cell-meta">
+                            <span><i class="bi bi-shield-check"></i> Cruelty-free</span>
+                            <span><i class="bi bi-flower2"></i> Plant-powered</span>
+                        </div>
+                        </div>
+
+                        <!-- Middle: Hero image -->
+                        <a href="/shop" class="hero-cell cell-image">
+                        <img src="/website_theme_beauty_shop/static/src/img/hero-oil.jpg"
+                            alt="Glowing skincare essentials"/>
+                        <span class="btn-routine light sm image-btn">
+                            <span>Shop now</span>
+                            <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+                        </span>
+                        </a>
+
+                        <!-- Top right: New arrival -->
+                        <a href="/shop" class="hero-cell cell-card card-cream">
+                        <img class="card-bg"
+                            src="/website_theme_beauty_shop/static/src/img/product-serum.jpg"
+                            alt=""/>
+                        <div class="card-text">
+                            <small class="mini-eyebrow dark">New Arrival</small>
+                            <h3>Intensive Glow<br/><em>C+ Serum</em></h3>
+                            <span class="card-link">Explore <span class="line"></span></span>
+                        </div>
+                        <span class="arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+                        </a>
+
+                        <!-- Bottom right: Sale -->
+                        <a href="/shop" class="hero-cell cell-card card-dark">
+                        <img class="card-bg dim"
+                            src="/website_theme_beauty_shop/static/src/img/product-spray.jpg"
+                            alt=""/>
+                        <div class="card-text">
+                            <h3 class="sale-title">25% <em>off</em></h3>
+                            <p>Everything in store.<br/>Limited time only.</p>
+                            <span class="btn-routine light sm">
+                            <span>Shop Sale</span>
+                            <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+                            </span>
+                        </div>
+                        </a>
+
+                    </div>
+                    </div>
+                </section>
+
+<!-- Featured products -->
+  <section id="products" class="section-products">
+    <div class="container">
+      <div class="section-head">
+        <div class="row align-items-end">
+          <div class="col-md-8">
+            <span class="eyebrow">— Bestsellers</span>
+            <h2 class="display-4 fw-light mb-2">Our Featured <em>Products</em></h2>
+            <p class="text-muted mb-md-0">Get the skin you want to feel curated picks loved by our community.</p>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <a href="shop.html" class="btn-routine sm">
+              <span>View all products</span>
+              <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="nav category-pills mb-5" role="tablist">
+        <li><button class="cat-pill active" data-cat="all">All Products</button></li>
+        <li><button class="cat-pill" data-cat="skin">Skincare</button></li>
+        <li><button class="cat-pill" data-cat="hair">Haircare</button></li>
+        <li><button class="cat-pill" data-cat="body">Body</button></li>
+        <li><button class="cat-pill" data-cat="new">New In</button></li>
+      </ul>
+
+      <div class="row g-4" id="productGrid">
+        <!-- Card 1 -->
+        <div class="col-6 col-lg-3" data-cat="skin">
+          <article class="product-card">
+            <div class="product-media tone-mint">
+              <span class="tag tag-new">New</span>
+              <button class="wish-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+              <img class="product-img"
+                   src="/website_theme_beauty_shop/static/src/img/product-cleanser.jpg"
+                   alt="Natural Coconut Cleansing Oil" loading="lazy"/>
+              <button class="quick-add"><i class="bi bi-bag-plus me-2"></i>Add to Cart</button>
+            </div>
+            <div class="product-body">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <small class="cat-label">Skincare</small>
+                <div class="rating"><i class="bi bi-star-fill"></i> 4.8 <span>(248)</span></div>
+              </div>
+              <h3 class="product-title">Natural Coconut Cleansing Oil</h3>
+              <div class="price"><span>$15.00</span><span class="strike">$20.00</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-6 col-lg-3" data-cat="hair">
+          <article class="product-card">
+            <div class="product-media tone-fog">
+              <span class="tag tag-sale">−7%</span>
+              <button class="wish-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+              <img class="product-img"
+                   src="/website_theme_beauty_shop/static/src/img/product-cream.jpg"
+                   alt="Scalp Moisturizing Cream" loading="lazy"/>
+              <button class="quick-add"><i class="bi bi-bag-plus me-2"></i>Add to Cart</button>
+            </div>
+            <div class="product-body">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <small class="cat-label">Haircare</small>
+                <div class="rating"><i class="bi bi-star-fill"></i> 4.7 <span>(132)</span></div>
+              </div>
+              <h3 class="product-title">Scalp Moisturizing Cream</h3>
+              <div class="price"><span>$42.00</span><span class="strike">$45.00</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-6 col-lg-3" data-cat="body">
+          <article class="product-card">
+            <div class="product-media tone-cream">
+              <span class="tag tag-sale">Sale</span>
+              <button class="wish-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+              <img class="product-img"
+                   src="/website_theme_beauty_shop/static/src/img/product-serum.jpg"
+                   alt="Supreme Polishing Treatment" loading="lazy"/>
+              <button class="quick-add"><i class="bi bi-bag-plus me-2"></i>Add to Cart</button>
+            </div>
+            <div class="product-body">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <small class="cat-label">Body</small>
+                <div class="rating"><i class="bi bi-star-fill"></i> 4.9 <span>(412)</span></div>
+              </div>
+              <h3 class="product-title">Supreme Polishing Treatment</h3>
+              <div class="price"><span>$14.00</span><span class="strike">$48.00</span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-6 col-lg-3" data-cat="new">
+          <article class="product-card">
+            <div class="product-media tone-stone">
+              <span class="tag tag-new">Best Seller</span>
+              <button class="wish-btn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+              <img class="product-img"
+                   src="/website_theme_beauty_shop/static/src/img/product-spray.jpg"
+                   alt="Shield Spray" loading="lazy"/>
+              <button class="quick-add"><i class="bi bi-bag-plus me-2"></i>Add to Cart</button>
+            </div>
+            <div class="product-body">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <small class="cat-label">New In</small>
+                <div class="rating"><i class="bi bi-star-fill"></i> 5.0 <span>(89)</span></div>
+              </div>
+              <h3 class="product-title">Shield Spray</h3>
+              <div class="price"><span>$30.00</span><span class="strike">$58.00</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Routine / How to use -->
+  <section class="section-routine">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="routine-collage">
+            <div class="r-tile r-tile-1">
+              <img src="/website_theme_beauty_shop/static/src/img/routine-ritual.jpg" alt="Daily skincare ritual"/>
+              <span class="r-label">Daily Ritual</span>
+            </div>
+            <div class="r-tile r-tile-2">
+              <img src="/website_theme_beauty_shop/static/src/img/product-serum.jpg" alt="Perfecting facial serum"/>
+              <span class="r-label">Cleanser</span>
+            </div>
+            <div class="r-tile r-tile-3">
+              <img src="/website_theme_beauty_shop/static/src/img/product-cream.jpg" alt="Moisturizing cream"/>
+              <span class="r-label">C+ Serum</span>
+            </div>
+            <div class="r-tile r-tile-4">
+              <img src="/website_theme_beauty_shop/static/src/img/hero-oil.jpg" alt="Facial oil dropper"/>
+              <span class="r-label">Body Lotion</span>
+            </div>
+            <div class="r-tile r-tile-5">
+              <img src="/website_theme_beauty_shop/static/src/img/product-spray.jpg" alt="Shield spray"/>
+              <span class="r-label">Hair Mask</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <span class="eyebrow">— Your daily ritual</span>
+          <h2 class="display-4 fw-light mb-4">Glowing skin in <em>three steps</em></h2>
+          <div class="routine-steps">
+            <div class="step">
+              <span class="step-no">01</span>
+              <div>
+                <h6>Cleanse</h6>
+                <p class="text-muted mb-0">Wash with our gentle coconut oil cleanser to lift impurities without stripping skin.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">02</span>
+              <div>
+                <h6>Treat</h6>
+                <p class="text-muted mb-0">Apply 3–4 drops of perfecting facial oil to lock in hydration overnight.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">03</span>
+              <div>
+                <h6>Protect</h6>
+                <p class="text-muted mb-0">Finish with shield spray for SPF defense and a luminous, dewy finish.</p>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn-routine mt-4">
+            <span>Build your routine</span>
+            <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise / Values -->
+  <section id="promise" class="section-promise">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-7">
+          <span class="eyebrow">— The Glowing Promise</span>
+          <h2 class="display-5 fw-light mb-0">Skincare with <em>nothing to hide</em></h2>
+        </div>
+        <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+          <p class="text-muted mb-0">Every formula is screened against our 1,800+ "no" list, so you only get what your skin actually needs.</p>
+        </div>
+      </div>
+      <div class="row g-3 g-md-4">
+        <div class="col-6 col-md-3">
+          <div class="promise-card">
+            <i class="bi bi-flower2"></i>
+            <h6>Plant-Powered</h6>
+            <p>Botanical extracts at the heart of every formula.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="promise-card">
+            <i class="bi bi-shield-check"></i>
+            <h6>Dermatologist Tested</h6>
+            <p>Clinically proven for every skin type.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="promise-card">
+            <i class="bi bi-recycle"></i>
+            <h6>Refillable</h6>
+            <p>Packaging designed to live more than once.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="promise-card">
+            <i class="bi bi-heart"></i>
+            <h6>Cruelty-Free</h6>
+            <p>Never tested on animals Leaping Bunny certified.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press / testimonials -->
+  <section class="press-section">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="text-center mb-5 press-head">
+        <span class="eyebrow">— Customer reviews</span>
+        <h2 class="display-5 fw-light mb-0">Loved by <em>customers worldwide</em></h2>
+      </div>
+
+      <!-- Review cards -->
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="review-card">
+            <div class="rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>5.0</span>
+            </div>
+            <h6 class="review-title">Phenomenal service</h6>
+            <p>"Also the customer service is phenomenal. I would purchase again they know how to make their customers feel valued."</p>
+            <div class="reviewer">
+              <span class="avatar bg-accent">EM</span>
+              <div>
+                <strong>Emma Rivers <i class="bi bi-patch-check-fill"></i></strong>
+                <small>Perfecting Facial Oil</small>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="review-card featured">
+            <span class="badge-pick">Most Loved</span>
+            <div class="rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>5.0</span>
+            </div>
+            <h6 class="review-title">Luxe without compromise</h6>
+            <p>"Great product line. Very attentive staff to deal with clean formulas without compromising on luxe textures."</p>
+            <div class="reviewer">
+              <span class="avatar bg-cream">SC</span>
+              <div>
+                <strong>Sofia Chen <i class="bi bi-patch-check-fill"></i></strong>
+                <small>Intensive Glow C+ Serum</small>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="review-card">
+            <div class="rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>4.8</span>
+            </div>
+            <h6 class="review-title">Thoughtfully made</h6>
+            <p>"Looking to affordably upgrade your everyday routine? Look no further than this thoughtfully made skincare."</p>
+            <div class="reviewer">
+              <span class="avatar bg-rose">AJ</span>
+              <div>
+                <strong>Ava Johansson <i class="bi bi-patch-check-fill"></i></strong>
+                <small>Shield Spray</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Summary footer -->
+      <div class="reviews-footer">
+        <div class="big-rating">
+          <strong>4.9</strong>
+          <div>
+            <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <small>Based on <strong>4,200+ verified</strong> reviews</small>
+          </div>
+        </div>
+        <a href="#" class="btn-routine sm">
+          <span>Read all reviews</span>
+          <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Instagram grid -->
+  <section class="instagram-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow"><i class="bi bi-instagram me-1"></i> @glowing</span>
+        <h2 class="display-4 fw-light mb-2">Join the <em>#GlowingFamily</em></h2>
+        <p class="text-muted">Share your glow with us we love seeing how you ritual.</p>
+      </div>
+      <div class="ig-grid">
+        <a href="#" class="ig-tile" aria-label="Instagram post — applying skincare ritual" style="background-image:url('img/ig-1.jpg')"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="ig-tile" aria-label="Instagram post — flatlay of skincare products" style="background-image:url('img/ig-2.jpg')"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="ig-tile" aria-label="Instagram post — bathroom shelf with bottles" style="background-image:url('img/ig-3.jpg')"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="ig-tile" aria-label="Instagram post — close-up of glowing skin" style="background-image:url('img/ig-4.jpg')"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="ig-tile" aria-label="Instagram post — customer with our facial oil" style="background-image:url('img/ig-5.jpg')"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="ig-tile" aria-label="Instagram post — customer portrait sharing routine" style="background-image:url('img/ig-6.jpg')"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-card">
+        <span class="eyebrow">— Stay in the glow</span>
+        <h2 class="news-title">Get <em>10% off</em> your first order</h2>
+        <p class="news-sub">Subscribe for early access, expert skin tips, and subscriber-only offers.</p>
+
+        <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('.sub-msg').classList.add('show');">
+          <label class="news-input-group">
+            <input type="email" placeholder="Your email address" required="required"/>
+            <button type="submit" class="btn-routine sm news-submit">
+              <span>Subscribe</span>
+              <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+            </button>
+          </label>
+          <small class="form-foot">By subscribing you agree to our <a href="#">privacy policy</a>.</small>
+          <small class="sub-msg">✓ Welcome — check your inbox for your code.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  
+            </div>
+        </xpath>
+    </template>
+    
+    <template id="beauty_success_page" name="Success Page">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_text_block pt80 pb80 text-center">
+                    <div class="container">
+                        <i class="bi bi-check-circle-fill text-success fs-1 mb-4 d-block"></i>
+                        <h1>Thank you for contacting us!</h1>
+                        <p class="lead text-muted">We have received your message and will get back to you shortly.</p>
+                        <a href="/" class="btn btn-primary mt-3">Back to Homepage</a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

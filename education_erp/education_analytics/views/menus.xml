@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Reporting Root Menu -->
+    <menuitem
+        id="menu_education_analytics_root"
+        name="Reporting"
+        parent="education_config.menu_education_root"
+        sequence="95"
+        groups="education_security.group_education_admin,account.group_account_user"
+    />
+
+    <!-- education.analytics.enrollment.summary Menu -->
+    <menuitem
+        id="education_analytics_enrollment_summary_menu"
+        name="Enrollment Summary"
+        parent="menu_education_analytics_root"
+        action="education_analytics_enrollment_summary_action"
+        sequence="10"
+    />
+
+    <!-- education.analytics.attendance.rate Menu -->
+    <menuitem
+        id="education_analytics_attendance_rate_menu"
+        name="Attendance Rate"
+        parent="menu_education_analytics_root"
+        action="education_analytics_attendance_rate_action"
+        sequence="30"
+    />
+
+    <!-- Accountant Dashboard Menu -->
+    <menuitem
+        id="education_analytics_accountant_dashboard_menu"
+        name="Accountant Dashboard"
+        parent="menu_education_analytics_root"
+        action="education_analytics_accountant_dashboard_action"
+        sequence="60"
+        groups="account.group_account_user"
+    />
+
+ </odoo>

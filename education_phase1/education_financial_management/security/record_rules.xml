@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ── Multi-company: education.enrollment.installment ─────────────────────── -->
+    <record id="rule_installment_company" model="ir.rule">
+        <field name="name">Enrollment Installment: company isolation</field>
+        <field name="model_id" ref="model_education_enrollment_installment"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.fee.plan ─────────────────────── -->
+    <record id="rule_fee_plan_company" model="ir.rule">
+        <field name="name">Fee Plan: company isolation</field>
+        <field name="model_id" ref="model_education_fee_plan"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.fee.plan.installment ─────────────────────── -->
+    <record id="rule_fee_plan_installment_company" model="ir.rule">
+        <field name="name">Fee Plan Installment: company isolation</field>
+        <field name="model_id" ref="model_education_fee_plan_installment"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.analytics.fee.collection ─────────────────────── -->
+    <record id="rule_analytics_fee_collection_company" model="ir.rule">
+        <field name="name">Analytics Fee Collection: company isolation</field>
+        <field name="model_id" ref="model_education_analytics_fee_collection"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.fee.outstanding ─────────────────────── -->
+    <record id="rule_fee_outstanding_company" model="ir.rule">
+        <field name="name">Fee Outstanding: company isolation</field>
+        <field name="model_id" ref="model_education_fee_outstanding"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+
+    <!-- ── Multi-company: education.finance.report.invoice ───────────────── -->
+    <record id="rule_finance_report_invoice_company" model="ir.rule">
+        <field name="name">Finance Report (invoice): company isolation</field>
+        <field name="model_id" ref="model_education_finance_report_invoice"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- ── Multi-company: education.finance.report.component ───────────────── -->
+    <record id="rule_finance_report_component_company" model="ir.rule">
+        <field name="name">Finance Report (component): company isolation</field>
+        <field name="model_id" ref="model_education_finance_report_component"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- ── Multi-company: education.finance.report.payment ───────────────── -->
+    <record id="rule_finance_report_payment_company" model="ir.rule">
+        <field name="name">Finance Report (payment): company isolation</field>
+        <field name="model_id" ref="model_education_finance_report_payment"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- ── Multi-company: education.finance.report.instalment ───────────────── -->
+    <record id="rule_finance_report_instalment_company" model="ir.rule">
+        <field name="name">Finance Report (instalment): company isolation</field>
+        <field name="model_id" ref="model_education_finance_report_instalment"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+</odoo>

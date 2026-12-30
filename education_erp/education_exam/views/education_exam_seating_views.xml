@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── 1. List View ─────────────────────────────────────────────────── -->
+    <record id="education_exam_seating_view_list" model="ir.ui.view">
+        <field name="name">education.exam.seating.list</field>
+        <field name="model">education.exam.seating</field>
+        <field name="arch" type="xml">
+            <list string="Seating Assignments">
+                <field name="exam_id" optional="hide"/>
+                <field name="student_name"/>
+                <field name="enrollment_id"/>
+                <field name="class_id"/>
+                <field name="classroom_id"/>
+                <field name="seat_no"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

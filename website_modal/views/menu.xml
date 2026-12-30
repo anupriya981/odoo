@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Website top-level menu item linking to /subscription -->
+    <record id="menu_subscription_form" model="website.menu">
+        <field name="name">Subscription</field>
+        <field name="url">/subscription</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+    <record id="page_subscription_form" model="website.page">
+        <field name="website_published">True</field>
+        <field name="url">/subscription</field>
+        <field name="type">qweb</field>
+        <field name="key">modal_test_module.subscription_form_page</field>
+        <field name="arch" type="xml">
+            <t t-name="website_modal.subscription_form_page">
+                <t t-call="website_modal.subscription_form"/>
+            </t>
+        </field>
+    </record>
+
+</odoo>

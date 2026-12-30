@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ================================================================= -->
+    <!-- 1. School Rules (education.school.rule)                           -->
+    <!-- Categories: general, academic, uniform, conduct, other            -->
+    <!-- ================================================================= -->
+    <!-- Record 1: Conduct Category -->
+        <record id="demo_rule_anti_bullying" model="education.school.rule">
+            <field name="name">Anti-Bullying Policy</field>
+            <field name="description">The school maintains a strict zero-tolerance policy against any form of bullying, physical or verbal, on school premises.</field>
+            <field name="category">conduct</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Record 2: Uniform Category -->
+        <record id="demo_rule_uniform_code" model="education.school.rule">
+            <field name="name">Standard Uniform Code</field>
+            <field name="description">All students are required to wear the official school uniform cleanly and properly during standard academic hours.</field>
+            <field name="category">uniform</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Record 3: Academic Category -->
+        <record id="demo_rule_minimum_attendance" model="education.school.rule">
+            <field name="name">Minimum Attendance Requirement</field>
+            <field name="description">Students must maintain a minimum attendance rate of 85% per semester to be eligible for final examinations.</field>
+            <field name="category">academic</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Record 4: General Category -->
+        <record id="demo_rule_campus_hours" model="education.school.rule">
+            <field name="name">Campus Operating Hours</field>
+            <field name="description">The school campus is open to students from 7:30 AM to 5:00 PM on regular working days.</field>
+            <field name="category">general</field>
+            <field name="active">True</field>
+        </record>
+
+    <!-- Academic Category -->
+    <record id="demo_rule_academic_integrity" model="education.school.rule">
+        <field name="name">Academic Integrity and Anti-Plagiarism Policy</field>
+        <field name="description">Students are strictly expected to submit original work for all term assignments, lab records, capstone projects, and examinations. Plagiarism, unauthorized collaboration, and use of generative tools without attribution constitute academic misconduct.</field>
+        <field name="category">academic</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="demo_rule_exam_hall_conduct" model="education.school.rule">
+        <field name="name">Examination Hall Protocol &amp; Electronic Device Policy</field>
+        <field name="description">All students must display a valid student ID card and official hall ticket during examination sessions. Mobile phones, smartwatches, programmable calculators, and unauthorized physical study materials are strictly prohibited within examination halls.</field>
+        <field name="category">academic</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Conduct Category -->
+    <record id="demo_rule_respectful_behavior" model="education.school.rule">
+        <field name="name">Classroom Etiquette &amp; Respectful Conduct Policy</field>
+        <field name="description">Students must treat fellow peers, faculty members, administrative personnel, and support staff with dignity, courtesy, and mutual respect. Disruptive behavior, offensive language, harassment, and insubordination will lead to disciplinary proceedings.</field>
+        <field name="category">conduct</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="demo_rule_substance_prohibition" model="education.school.rule">
+        <field name="name">Substance-Free Campus Policy</field>
+        <field name="description">The possession, distribution, consumption, or influence of alcoholic beverages, tobacco products, e-cigarettes, and unauthorized controlled substances is strictly prohibited on campus, in student hostels, and during university-sponsored excursions.</field>
+        <field name="category">conduct</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Uniform Category -->
+    <record id="demo_rule_lab_safety_attire" model="education.school.rule">
+        <field name="name">Laboratory Safety Attire &amp; PPE Protocol</field>
+        <field name="description">All students attending computer hardware, science, or engineering laboratories must wear the designated white lab coat, closed-toe safety footwear, and personal protective equipment where indicated.</field>
+        <field name="category">uniform</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- General Category -->
+    <record id="demo_rule_campus_property_care" model="education.school.rule">
+        <field name="name">Institutional Property &amp; Facilities Protection</field>
+        <field name="description">All institutional buildings, laboratory instruments, furniture, audio-visual equipment, and learning resources must be handled with utmost care. Willful damage, tampering, defacement, or unauthorized relocation of campus assets will incur financial restitution and disciplinary action.</field>
+        <field name="category">general</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Other Category -->
+    <record id="demo_rule_digital_acceptable_use" model="education.school.rule">
+        <field name="name">Campus IT Network &amp; Wi-Fi Acceptable Use Policy</field>
+        <field name="description">Institutional digital network and campus Wi-Fi infrastructure are provided strictly for academic research, learning management, and university administrative functions. Cyber-attacks, bandwidth hoarding, network sniffing, and accessing prohibited web content are strictly forbidden.</field>
+        <field name="category">other</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Additional Violation Types (education.violation.type)          -->
+    <!-- ================================================================= -->
+
+    <record id="violation_type_property_damage" model="education.violation.type">
+        <field name="name">Property Damage</field>
+        <field name="description">Willful or negligent damage, vandalism, or destruction of campus facilities, classroom furniture, or laboratory equipment.</field>
+    </record>
+
+    <record id="violation_type_device_misuse" model="education.violation.type">
+        <field name="name">Device Misuse</field>
+        <field name="description">Unauthorized operation of smartphones, recording devices, or unapproved electronics during examinations or lectures.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Additional Disciplinary Actions (education.disciplinary.action)-->
+    <!-- ================================================================= -->
+
+    <record id="action_community_service" model="education.disciplinary.action">
+        <field name="name">Community Service</field>
+        <field name="description">Mandatory supervised on-campus community service hours supporting campus maintenance, library organization, or green campus initiatives.</field>
+    </record>
+
+    <record id="action_library_duty" model="education.disciplinary.action">
+        <field name="name">Library Service</field>
+        <field name="description">Supervised after-hours academic study duty and learning resource cataloging under librarian supervision.</field>
+    </record>
+
+    <record id="action_exam_disqualification" model="education.disciplinary.action">
+        <field name="name">Assessment Disqualification</field>
+        <field name="description">Disqualification from the current academic examination paper or forfeiture of continuous assessment internal marks.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Disciplinary Cases (education.discipline.case)                 -->
+    <!-- States: draft, reported, under_review, action_taken, resolved     -->
+    <!-- Severities: minor, moderate, major, critical                      -->
+    <!-- Sequence: auto-generated DISC/%(year)s/xxx (name not hardcoded)   -->
+    <!-- ================================================================= -->
+
+    <!-- Case 1: Resolved — Minor Late Arrival (John Doe) -->
+    <record id="case_resolved_john_doe" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="violation_type_id" ref="violation_type_late"/>
+        <field name="severity">minor</field>
+        <field name="date">2026-08-10</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Frequent late arrival to morning lectures during the first two weeks of semester.</field>
+        <field name="action_id" ref="action_warning"/>
+        <field name="action_date">2026-08-14</field>
+        <field name="remarks">Student attended an advisory session with Faculty Advisor Dr. Alan Turing. Formal verbal warning issued; punctuality restored.</field>
+    </record>
+
+    <!-- Case 2: Resolved — Minor Uniform Violation (Carlos Santana) -->
+    <record id="case_resolved_carlos_santana" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="violation_type_id" ref="violation_type_uniform"/>
+        <field name="severity">minor</field>
+        <field name="date">2026-09-02</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Attending computer laboratory practical sessions without prescribed lab coat and standard safety footwear.</field>
+        <field name="action_id" ref="action_counseling"/>
+        <field name="action_date">2026-09-04</field>
+        <field name="remarks">Advised on institutional laboratory safety guidelines. Full attire compliance confirmed by Lab Assistant.</field>
+    </record>
+
+    <!-- Case 3: Action Taken — Moderate Absence Violation (David Miller) -->
+    <record id="case_action_taken_david_miller" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="violation_type_id" ref="violation_type_absence"/>
+        <field name="severity">moderate</field>
+        <field name="date">2026-09-12</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Unexcused absence from three consecutive MBA cohort case presentations and collaborative seminars.</field>
+        <field name="action_id" ref="action_parent_meeting"/>
+        <field name="action_date">2026-09-18</field>
+        <field name="remarks">Meeting conducted with student and academic mentor Prof. Peter Drucker. Compensatory seminar presentation assigned for October 5.</field>
+    </record>
+
+    <!-- Case 4: Action Taken — Major Property Damage (Carlos Santana) -->
+    <record id="case_action_taken_carlos_santana" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="violation_type_id" ref="violation_type_property_damage"/>
+        <field name="severity">major</field>
+        <field name="date">2026-09-19</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Accidental damage to network raceway casing and classroom ceiling projector mount during unsupervised recreation in Hall 102.</field>
+        <field name="action_id" ref="action_community_service"/>
+        <field name="action_date">2026-09-24</field>
+        <field name="remarks">Assigned 12 hours of supervised campus library and computer lab maintenance support. Campus facilities repair team has completed restoration.</field>
+    </record>
+
+    <!-- Case 5: Under Review — Major Academic Misconduct (John Doe) -->
+    <record id="case_under_review_john_doe" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="violation_type_id" ref="violation_type_academic"/>
+        <field name="severity">major</field>
+        <field name="date">2026-09-23</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Automated code similarity inspection identified identical algorithm code segments in DSA programming assignment submission.</field>
+        <field name="action_id" ref="action_counseling"/>
+        <field name="remarks">Departmental Academic Ethics Committee currently reviewing version control commit timestamps and student's explanatory defense.</field>
+    </record>
+
+    <!-- Case 6: Under Review — Critical Misbehavior (David Miller) -->
+    <record id="case_under_review_david_miller" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="violation_type_id" ref="violation_type_misbehavior"/>
+        <field name="severity">critical</field>
+        <field name="date">2026-09-26</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Disruptive verbal altercation and confrontational conduct toward guest lecturer in the Management Studies auditorium.</field>
+        <field name="remarks">Interim inquiry initiated by Dean of Student Affairs. Witness statements gathered from MBA cohort representatives.</field>
+    </record>
+
+    <!-- Case 7: Reported — Minor Late Arrival (Sophia Chen) -->
+    <record id="case_reported_sophia_chen" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="violation_type_id" ref="violation_type_late"/>
+        <field name="severity">minor</field>
+        <field name="date">2026-09-28</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Late entry to Operating Systems mid-term valuation review hall by over 20 minutes without prior gate pass.</field>
+    </record>
+
+    <!-- Case 8: Reported — Moderate Absence (Carlos Santana) -->
+    <record id="case_reported_carlos_santana" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="violation_type_id" ref="violation_type_absence"/>
+        <field name="severity">moderate</field>
+        <field name="date">2026-09-29</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Unannounced absence from morning tutorial practical session without submitting formal student leave application.</field>
+    </record>
+
+    <!-- Case 9: Draft — Minor Misbehavior (Jane Smith) -->
+    <record id="case_draft_jane_smith" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="violation_type_id" ref="violation_type_misbehavior"/>
+        <field name="severity">minor</field>
+        <field name="date">2026-09-30</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Leaving workstation logged in and unattended in MBA Business Analytics Lab past closing hours.</field>
+    </record>
+
+    <!-- Case 10: Draft — Minor Uniform Violation (John Doe) -->
+    <record id="case_draft_john_doe" model="education.discipline.case">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="violation_type_id" ref="violation_type_uniform"/>
+        <field name="severity">minor</field>
+        <field name="date">2026-09-30</field>
+        <field name="reported_by_id" ref="base.user_admin"/>
+        <field name="description">Failure to display student identification badge while accessing the central engineering library reference section.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. State Transitions via write()                                  -->
+    <!-- (create() forces initial state to draft; write() updates to       -->
+    <!-- target state: reported, under_review, action_taken, resolved)     -->
+    <!-- ================================================================= -->
+
+    <!-- Transition Cases to 'reported' -->
+    <function model="education.discipline.case" name="write">
+        <value eval="[
+            ref('case_reported_sophia_chen'),
+            ref('case_reported_carlos_santana')
+        ]"/>
+        <value eval="{'state': 'reported'}"/>
+    </function>
+
+    <!-- Transition Cases to 'under_review' -->
+    <function model="education.discipline.case" name="write">
+        <value eval="[
+            ref('case_under_review_john_doe'),
+            ref('case_under_review_david_miller')
+        ]"/>
+        <value eval="{'state': 'under_review'}"/>
+    </function>
+
+    <!-- Transition Cases to 'action_taken' -->
+    <function model="education.discipline.case" name="write">
+        <value eval="[
+            ref('case_action_taken_david_miller'),
+            ref('case_action_taken_carlos_santana')
+        ]"/>
+        <value eval="{'state': 'action_taken'}"/>
+    </function>
+
+    <!-- Transition Cases to 'resolved' -->
+    <function model="education.discipline.case" name="write">
+        <value eval="[
+            ref('case_resolved_john_doe'),
+            ref('case_resolved_carlos_santana')
+        ]"/>
+        <value eval="{'state': 'resolved'}"/>
+    </function>
+
+ </odoo>

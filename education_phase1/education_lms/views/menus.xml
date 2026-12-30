@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         LMS — Standalone Top-Level Menu
+         Independent of education_core menu hierarchy
+    ══════════════════════════════════════════════════════════════════════ -->
+
+    <!-- Top-level application menu -->
+    <menuitem
+        id="menu_education_lms_root"
+        name="LMS"
+        sequence="55"
+        web_icon="education_lms,static/description/icon.png"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <!-- Level 1: Main app menu -->
+    <menuitem
+        id="menu_lms_main"
+        name="LMS"
+        parent="menu_education_lms_root"
+        sequence="1"/>
+
+    <!-- Level 2: Sub-menus -->
+    <menuitem
+        id="menu_lms_courses"
+        name="Courses"
+        parent="menu_education_lms_root"
+        action="action_education_lms_course"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_lms_enrollments"
+        name="Enrollments"
+        parent="menu_lms_main"
+        action="action_edu_lms_enrollment"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_lms_quizzes"
+        name="Quizzes"
+        parent="menu_education_lms_root"
+        action="action_edu_lms_quiz"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_lms_categories"
+        name="Categories"
+        parent="menu_lms_main"
+        action="action_edu_lms_course_category"
+        sequence="40"/>
+
+</odoo>

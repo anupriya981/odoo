@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_owl_dashboard" model="ir.actions.client">
+        <field name="name">OWL Dashboard</field>
+        <field name="tag">owl.dashboard_action</field>
+    </record>
+
+    <menuitem id="menu_owl_dashboard_root"
+              name="OWL Demo"
+              sequence="100"/>
+
+    <menuitem id="menu_owl_dashboard"
+              name="Dashboard"
+              parent="menu_owl_dashboard_root"
+              action="action_owl_dashboard"
+              sequence="10"/>
+</odoo>

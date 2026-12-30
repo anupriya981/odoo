@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- education.enrollment form view inherit -->
+    <record id="education_enrollment_view_form_inherit_fee" model="ir.ui.view">
+        <field name="name">education.enrollment.view.form.inherit.fee</field>
+        <field name="model">education.enrollment</field>
+        <field name="inherit_id" ref="education_core.education_enrollment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='notes']" position="before">
+                <page string="Fees" name="fees">
+                    <field name="invoice_count" invisible="True"/>
+                    <group>
+                        <group>
+                            <field name="fee_plan_id"/>
+                            <field name="scholarship_amount" widget="monetary"/>
+                        </group>
+                        <group>
+                            <field name="fee_state"
+                                   widget="badge"
+                                   decoration-success="fee_state == 'paid'"
+                                   decoration-warning="fee_state in ('invoiced', 'partial')"
+                                   decoration-danger="fee_state == 'overdue'"
+                                   decoration-muted="fee_state == 'not_invoiced'"/>
+                            <field name="total_fee" readonly="True" widget="monetary"/>
+                            <field name="amount_paid" readonly="True" widget="monetary"/>
+                            <field name="amount_due" readonly="True" widget="monetary"/>
+                        </group>
+                    </group>
+                    <div class="o_row mb-3">
+                        <button name="action_generate_invoice"
+                                type="object"
+                                string="Generate Next Invoice"
+                                class="btn-primary"
+                                invisible="fee_state == 'paid' or not fee_plan_id"/>
+                        <button name="action_generate_all_invoices"
+                                type="object"
+                                string="Generate All Invoices"
+                                class="btn-secondary"
+                                invisible="fee_state == 'paid' or not fee_plan_id"/>
+                        <button name="action_view_invoices"
+                                type="object"
+                                string="View Invoices"
+                                class="btn-secondary"
+                                invisible="invoice_count == 0"/>
+                    </div>
+                    <separator string="Scheduled Fee Installments"/>
+                    <field name="installment_ids">
+                        <list string="Installments" editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="percentage"/>
+                            <field name="due_date"/>
+                            <field name="amount" readonly="True" widget="monetary"/>
+                            <field name="fee_state"
+                                   widget="badge"
+                                   decoration-success="fee_state == 'paid'"
+                                   decoration-warning="fee_state in ('invoiced', 'partial')"
+                                   decoration-danger="fee_state == 'overdue'"
+                                   decoration-muted="fee_state == 'draft'"/>
+                            <field name="invoice_id" readonly="True" optional="show"/>
+                            <button name="action_generate_invoice"
+                                    type="object"
+                                    string="Generate Invoice"
+                                    class="btn-sm btn-primary"
+                                    invisible="invoice_id or fee_state != 'draft'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+ </odoo>

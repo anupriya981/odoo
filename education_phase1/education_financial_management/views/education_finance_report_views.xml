@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         1. FEE INVOICE ANALYSIS  (education.finance.report.invoice)
+         Billed / collected / pending / overdue, ageing, fee category.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="finance_report_invoice_view_pivot" model="ir.ui.view">
+        <field name="name">education.finance.report.invoice.pivot</field>
+        <field name="model">education.finance.report.invoice</field>
+        <field name="arch" type="xml">
+            <pivot string="Fee Invoice Analysis" sample="1">
+                <field name="class_id" type="row"/>
+                <field name="amount_billed" type="measure"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+                <field name="amount_overdue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="finance_report_invoice_view_graph" model="ir.ui.view">
+        <field name="name">education.finance.report.invoice.graph</field>
+        <field name="model">education.finance.report.invoice</field>
+        <field name="arch" type="xml">
+            <graph string="Fee Invoice Analysis" type="bar" stacked="1" sample="1">
+                <field name="class_id"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="finance_report_invoice_view_list" model="ir.ui.view">
+        <field name="name">education.finance.report.invoice.list</field>
+        <field name="model">education.finance.report.invoice</field>
+        <field name="arch" type="xml">
+            <list string="Fee Invoice Analysis" create="false" edit="false" delete="false"
+                  decoration-danger="amount_overdue &gt; 0" decoration-success="payment_state == 'paid'">
+                <field name="move_id"/>
+                <field name="enrollment_id"/>
+                <field name="class_id" optional="show"/>
+                <field name="fee_category" optional="show"/>
+                <field name="invoice_date"/>
+                <field name="invoice_date_due"/>
+                <field name="amount_billed" sum="Total"/>
+                <field name="amount_collected" sum="Total"/>
+                <field name="amount_pending" sum="Total"/>
+                <field name="days_overdue" optional="show"/>
+                <field name="ageing" widget="badge" optional="show"
+                       decoration-success="ageing == '0_paid'"
+                       decoration-info="ageing == '1_current'"
+                       decoration-warning="ageing in ('2_1_30', '3_31_60')"
+                       decoration-danger="ageing in ('4_61_90', '5_90_plus')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="finance_report_invoice_view_search" model="ir.ui.view">
+        <field name="name">education.finance.report.invoice.search</field>
+        <field name="model">education.finance.report.invoice</field>
+        <field name="arch" type="xml">
+            <search string="Fee Invoice Analysis">
+                <field name="enrollment_id"/>
+                <field name="move_id"/>
+                <field name="class_id"/>
+                <field name="academic_year_id"/>
+                <filter name="unpaid" string="Unpaid" domain="[('amount_pending', '&gt;', 0)]"/>
+                <filter name="overdue" string="Overdue" domain="[('amount_overdue', '&gt;', 0)]"/>
+                <filter name="paid" string="Fully paid" domain="[('payment_state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="cat_tuition" string="Tuition &amp; General" domain="[('fee_category', '=', 'tuition')]"/>
+                <filter name="cat_hostel" string="Hostel" domain="[('fee_category', '=', 'hostel')]"/>
+                <filter name="cat_transport" string="Transport" domain="[('fee_category', '=', 'transport')]"/>
+                <filter name="cat_exam" string="Examination" domain="[('fee_category', '=', 'exam')]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_category" string="Fee Category" context="{'group_by': 'fee_category'}"/>
+                    <filter name="group_ageing" string="Ageing" context="{'group_by': 'ageing'}"/>
+                    <filter name="group_status" string="Payment Status" context="{'group_by': 'payment_state'}"/>
+                    <filter name="group_month" string="Invoice Month" context="{'group_by': 'invoice_date:month'}"/>
+                    <filter name="group_due_month" string="Due Month" context="{'group_by': 'invoice_date_due:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="finance_report_invoice_action" model="ir.actions.act_window">
+        <field name="name">Fee Invoice Analysis</field>
+        <field name="res_model">education.finance.report.invoice</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="finance_report_invoice_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No posted fee invoices yet</p>
+            <p>Billed, collected and overdue amounts, with ageing, appear here once fee invoices are posted.</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         2. FEE COMPONENT ANALYSIS  (education.finance.report.component)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="finance_report_component_view_pivot" model="ir.ui.view">
+        <field name="name">education.finance.report.component.pivot</field>
+        <field name="model">education.finance.report.component</field>
+        <field name="arch" type="xml">
+            <pivot string="Fee Component Analysis" sample="1">
+                <field name="fee_component_id" type="row"/>
+                <field name="amount_billed" type="measure"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="finance_report_component_view_graph" model="ir.ui.view">
+        <field name="name">education.finance.report.component.graph</field>
+        <field name="model">education.finance.report.component</field>
+        <field name="arch" type="xml">
+            <graph string="Fee Component Analysis" type="bar" stacked="1" sample="1">
+                <field name="fee_component_id"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="finance_report_component_view_list" model="ir.ui.view">
+        <field name="name">education.finance.report.component.list</field>
+        <field name="model">education.finance.report.component</field>
+        <field name="arch" type="xml">
+            <list string="Fee Component Analysis" create="false" edit="false" delete="false">
+                <field name="invoice_date"/>
+                <field name="move_id"/>
+                <field name="enrollment_id"/>
+                <field name="fee_component_id"/>
+                <field name="class_id" optional="show"/>
+                <field name="amount_billed" sum="Total"/>
+                <field name="amount_collected" sum="Total"/>
+                <field name="amount_pending" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="finance_report_component_view_search" model="ir.ui.view">
+        <field name="name">education.finance.report.component.search</field>
+        <field name="model">education.finance.report.component</field>
+        <field name="arch" type="xml">
+            <search string="Fee Component Analysis">
+                <field name="fee_component_id"/>
+                <field name="enrollment_id"/>
+                <field name="move_id"/>
+                <field name="class_id"/>
+                <filter name="deductions" string="Deductions / no component"
+                        domain="[('fee_component_id', '=', False)]"/>
+                <group>
+                    <filter name="group_component" string="Fee Component" context="{'group_by': 'fee_component_id'}"/>
+                    <filter name="group_type" string="Component Type" context="{'group_by': 'application_type'}"/>
+                    <filter name="group_category" string="Fee Category" context="{'group_by': 'fee_category'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_month" string="Invoice Month" context="{'group_by': 'invoice_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="finance_report_component_action" model="ir.actions.act_window">
+        <field name="name">Fee Component Analysis</field>
+        <field name="res_model">education.finance.report.component</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="finance_report_component_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No fee income to analyse yet</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         3. FEE PAYMENTS RECEIVED  (education.finance.report.payment)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="finance_report_payment_view_pivot" model="ir.ui.view">
+        <field name="name">education.finance.report.payment.pivot</field>
+        <field name="model">education.finance.report.payment</field>
+        <field name="arch" type="xml">
+            <pivot string="Fee Payments Received" sample="1">
+                <field name="date" interval="month" type="row"/>
+                <field name="journal_id" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="finance_report_payment_view_graph" model="ir.ui.view">
+        <field name="name">education.finance.report.payment.graph</field>
+        <field name="model">education.finance.report.payment</field>
+        <field name="arch" type="xml">
+            <graph string="Fee Payments Received" type="bar" sample="1">
+                <field name="date" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="finance_report_payment_view_list" model="ir.ui.view">
+        <field name="name">education.finance.report.payment.list</field>
+        <field name="model">education.finance.report.payment</field>
+        <field name="arch" type="xml">
+            <list string="Fee Payments Received" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="payment_id"/>
+                <field name="enrollment_id"/>
+                <field name="class_id" optional="show"/>
+                <field name="journal_id"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="finance_report_payment_view_search" model="ir.ui.view">
+        <field name="name">education.finance.report.payment.search</field>
+        <field name="model">education.finance.report.payment</field>
+        <field name="arch" type="xml">
+            <search string="Fee Payments Received">
+                <field name="enrollment_id"/>
+                <field name="partner_id"/>
+                <field name="payment_id"/>
+                <field name="class_id"/>
+                <field name="journal_id"/>
+                <group>
+                    <filter name="group_journal" string="Journal" context="{'group_by': 'journal_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_month" string="Payment Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_day" string="Payment Day" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="finance_report_payment_action" model="ir.actions.act_window">
+        <field name="name">Fee Payments Received</field>
+        <field name="res_model">education.finance.report.payment</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="finance_report_payment_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No fee payments yet</p>
+            <p>Payments registered against student invoices appear here.</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         4. INSTALMENT SCHEDULE  (education.finance.report.instalment)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="finance_report_instalment_view_pivot" model="ir.ui.view">
+        <field name="name">education.finance.report.instalment.pivot</field>
+        <field name="model">education.finance.report.instalment</field>
+        <field name="arch" type="xml">
+            <pivot string="Instalment Schedule" sample="1">
+                <field name="due_date" interval="month" type="row"/>
+                <field name="amount_expected" type="measure"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="finance_report_instalment_view_graph" model="ir.ui.view">
+        <field name="name">education.finance.report.instalment.graph</field>
+        <field name="model">education.finance.report.instalment</field>
+        <field name="arch" type="xml">
+            <graph string="Instalment Schedule" type="bar" stacked="1" sample="1">
+                <field name="due_date" interval="month"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="finance_report_instalment_view_list" model="ir.ui.view">
+        <field name="name">education.finance.report.instalment.list</field>
+        <field name="model">education.finance.report.instalment</field>
+        <field name="arch" type="xml">
+            <list string="Instalment Schedule" create="false" edit="false" delete="false"
+                  decoration-danger="fee_state == 'overdue'" decoration-success="fee_state == 'paid'">
+                <field name="due_date"/>
+                <field name="enrollment_id"/>
+                <field name="name"/>
+                <field name="class_id" optional="show"/>
+                <field name="amount_expected" sum="Total"/>
+                <field name="amount_collected" sum="Total"/>
+                <field name="amount_pending" sum="Total"/>
+                <field name="invoiced" optional="show"/>
+                <field name="fee_state" widget="badge"
+                       decoration-success="fee_state == 'paid'"
+                       decoration-warning="fee_state in ('partial', 'invoiced')"
+                       decoration-danger="fee_state == 'overdue'"
+                       decoration-info="fee_state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="finance_report_instalment_view_search" model="ir.ui.view">
+        <field name="name">education.finance.report.instalment.search</field>
+        <field name="model">education.finance.report.instalment</field>
+        <field name="arch" type="xml">
+            <search string="Instalment Schedule">
+                <field name="enrollment_id"/>
+                <field name="class_id"/>
+                <field name="academic_year_id"/>
+                <filter name="to_invoice" string="To invoice (due, not invoiced)"
+                        domain="[('invoiced', '=', 'no'), ('due_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="not_invoiced" string="Not invoiced yet" domain="[('invoiced', '=', 'no')]"/>
+                <filter name="overdue" string="Overdue" domain="[('fee_state', '=', 'overdue')]"/>
+                <filter name="pending" string="Pending amount" domain="[('amount_pending', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'fee_state'}"/>
+                    <filter name="group_due_month" string="Due Month" context="{'group_by': 'due_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="finance_report_instalment_action" model="ir.actions.act_window">
+        <field name="name">Instalment Schedule</field>
+        <field name="res_model">education.finance.report.instalment</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="finance_report_instalment_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No fee instalments yet</p>
+            <p>Instalments appear here once students are assigned a fee plan.</p>
+        </field>
+    </record>
+
+</odoo>

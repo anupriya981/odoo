@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="product_kit_normal_form_view" model="ir.ui.view">
+       <field name="name">product.product.form</field>
+       <field name="model">product.kit</field>
+       <field name="mode">primary</field>
+       <field eval="7" name="priority"/>
+       <field name="inherit_id" ref="product.product_template_form_view"/>
+       <field name="arch" type="xml">
+           <form position="attributes">
+               <attribute name="string">Product Kit</attribute>
+           </form>
+       </field>
+    </record>
+
+     <record id="action_product_kit" model="ir.actions.act_window">
+        <field name="name">Product Kits</field>
+        <field name="res_model">product.kit</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+    <menuitem id="menu_product_kit"
+              name="Product kit"
+              parent="sale.menu_product_template_action"
+              action="action_product_kit"/>
+
+
+
+</odoo>

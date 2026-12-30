@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+   <t t-name="orm_interaction_demo.sale_order_template">
+       <div class="container">
+           <t t-if="orders">
+               <div class="row">
+                   <!-- Loop through orders -->
+                   <t t-foreach="orders"
+                      t-as="order"
+                      t-key="order.id">
+                       <div class="col-4 mb-3">
+                           <div class="card border rounded h-100">
+                               <div class="card-body">
+
+
+                                   <h5 class="card-title">
+                                       <t t-esc="order.name"/>
+                                   </h5>
+
+
+                                   <p class="card-text mb-1">
+                                       <strong>ID:</strong>
+                                       <t t-esc="order.id"/>
+                                   </p>
+
+
+                                   <p class="card-text mb-1">
+                                       <strong>Status:</strong>
+                                       <t t-esc="order.state"/>
+                                   </p>
+
+
+                                   <p class="card-text">
+                                       <strong>Total:</strong>
+                                       <t t-esc="order.amount_total"/>
+                                   </p>
+                               </div>
+                           </div>
+                       </div>
+                   </t>
+               </div>
+           </t>
+
+
+           <t t-else="">
+               <p>No sale orders available.</p>
+           </t>
+       </div>
+   </t>
+</templates>

@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Document Type Form Inherit: Expiry Alert Days -->
+    <record id="education_document_type_view_form_inherit_expiry" model="ir.ui.view">
+        <field name="name">education.document.type.view.form.inherit.expiry</field>
+        <field name="model">education.document.type</field>
+        <field name="inherit_id" ref="education_core.education_document_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='main']" position="inside">
+                <group name="expiry" string="Expiry">
+                    <field name="expiry_alert_days"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Standalone Form View for education.document with expiry_state -->
+    <record id="education_document_view_form_expiry" model="ir.ui.view">
+        <field name="name">education.document.view.form.expiry</field>
+        <field name="model">education.document</field>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <form string="Document">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="document_type_id"/>
+                            <field name="enrollment_id"/>
+                            <field name="application_id"/>
+                        </group>
+                        <group>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'verified'"
+                                   decoration-warning="state == 'uploaded'"
+                                   decoration-danger="state == 'rejected'"/>
+                            <field name="expiry_state" widget="badge"
+                                   decoration-success="expiry_state == 'valid'"
+                                   decoration-warning="expiry_state == 'expiring_soon'"
+                                   decoration-danger="expiry_state == 'expired'"
+                                   decoration-muted="expiry_state == 'no_expiry'"
+                                   readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                        </group>
+                        <group>
+                            <field name="verified_by_id" readonly="1"/>
+                            <field name="verified_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="File">
+                        <field name="file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Remarks">
+                            <field name="remarks" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Expiring Documents List View -->
+    <record id="education_document_view_list_expiring" model="ir.ui.view">
+        <field name="name">education.document.view.list.expiring</field>
+        <field name="model">education.document</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <list string="Expiring / Expired Documents"
+                  create="false" delete="false"
+                  decoration-danger="expiry_state == 'expired'"
+                  decoration-warning="expiry_state == 'expiring_soon'">
+                <field name="name"/>
+                <field name="document_type_id"/>
+                <field name="enrollment_id" optional="show"/>
+                <field name="application_id" optional="hide"/>
+                <field name="issue_date"/>
+                <field name="expiry_date"/>
+                <field name="days_to_expiry" optional="show"/>
+                <field name="expiry_state" widget="badge"
+                       decoration-success="expiry_state == 'valid'"
+                       decoration-warning="expiry_state == 'expiring_soon'"
+                       decoration-danger="expiry_state == 'expired'"
+                       decoration-muted="expiry_state == 'no_expiry'"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'verified'"
+                       decoration-warning="state == 'uploaded'"
+                       decoration-danger="state == 'rejected'"/>
+                <field name="is_mandatory" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Expiring Documents Search View -->
+    <record id="education_document_view_search_expiring" model="ir.ui.view">
+        <field name="name">education.document.view.search.expiring</field>
+        <field name="model">education.document</field>
+        <field name="arch" type="xml">
+            <search string="Search Documents">
+                <field name="student_name"/>
+                <field name="academic_year_id"/>
+                <field name="name"/>
+                <field name="document_type_id"/>
+                <separator/>
+
+                <filter string="Expired"
+                        name="expired"
+                        domain="[('expiry_state', '=', 'expired')]"/>
+                <filter string="Expiring Soon"
+                        name="expiring_soon"
+                        domain="[('expiry_state', '=', 'expiring_soon')]"/>
+                <filter string="Valid"
+                        name="valid"
+                        domain="[('expiry_state', '=', 'valid')]"/>
+                <separator/>
+                <filter string="Verified"
+                        name="verified"
+                        domain="[('state', '=', 'verified')]"/>
+                <filter string="Pending Upload" name="pending"
+                        domain="[('state', '=', 'pending')]"/>
+                <filter string="Pending Review" name="uploaded"
+                        domain="[('state', '=', 'uploaded')]"/>
+                <filter string="Rejected" name="rejected"
+                        domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter string="Mandatory" name="mandatory"
+                        domain="[('is_mandatory', '=', True)]"/>
+                <filter string="Expiry Date" name="expiry_date" date="expiry_date"/>
+                <group>
+                    <filter string="Document Type" name="group_type"
+                            context="{'group_by': 'document_type_id'}"/>
+                    <filter string="Expiry Status" name="group_expiry"
+                            context="{'group_by': 'expiry_state'}"/>
+                    <filter string="Expiry Month" name="group_month"
+                            context="{'group_by': 'expiry_date:month'}"/>
+                    <filter string="Student" name="group_student"
+                            context="{'group_by': 'enrollment_id'}"/>
+                    <filter string="Document Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         EXPIRY REPORT — reporting views
+         Line chart (default) · kanban by expiry status · pivot · list
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Line chart (default): documents expiring per month, one line per
+         expiry status. Clicking a point opens the matching documents. -->
+    <record id="education_document_view_graph_expiry" model="ir.ui.view">
+        <field name="name">education.document.view.graph.expiry</field>
+        <field name="model">education.document</field>
+        <field name="arch" type="xml">
+            <graph string="Expiry Report" type="line" sample="1">
+                <field name="expiry_date" interval="month"/>
+                <field name="expiry_state"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Kanban: grouped by expiry status, colour-coded by status -->
+    <record id="education_document_view_kanban_expiry" model="ir.ui.view">
+        <field name="name">education.document.view.kanban.expiry</field>
+        <field name="model">education.document</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="expiry_state" class="o_kanban_small_column"
+                    create="false" quick_create="false" records_draggable="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    sample="1">
+                <field name="expiry_state"/>
+                <field name="days_to_expiry"/>
+                <field name="expiry_date"/>
+                <field name="state"/>
+                <field name="is_mandatory"/>
+                <field name="student_name"/>
+                <templates>
+                    <t t-name="card">
+                        <t t-set="tone" t-value="{'expired': 'danger', 'expiring_soon': 'warning', 'valid': 'success', 'no_expiry': 'secondary'}[record.expiry_state.raw_value]"/>
+                        <div t-attf-class="rounded p-2 bg-#{tone}-subtle h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <strong class="fs-6"><field name="document_type_id"/></strong>
+                                <span t-attf-class="badge text-bg-#{tone}">
+                                    <t t-if="record.days_to_expiry.raw_value &lt; 0">Expired</t>
+                                    <t t-elif="record.days_to_expiry.raw_value == 0">Expires today</t>
+                                    <t t-else=""><t t-out="record.days_to_expiry.raw_value"/> d left</t>
+                                </span>
+                            </div>
+                            <div class="mb-1">
+                                <i class="fa fa-user-o me-1 text-muted" title="Application"/>
+                                <t t-if="record.student_name.value"><field name="student_name"/></t>
+                                <t t-else=""><field name="application_id"/></t>
+                            </div>
+                            <div class="small">
+                                <i class="fa fa-calendar me-1 text-muted" title="Expiry"/>
+                                <t t-if="record.days_to_expiry.raw_value &lt; 0">
+                                    Expired <t t-out="-record.days_to_expiry.raw_value"/> day(s) ago ·
+                                </t>
+                                <field name="expiry_date"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2 small">
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'verified'"
+                                       decoration-warning="state == 'uploaded'"
+                                       decoration-danger="state == 'rejected'"/>
+                                <span t-if="record.is_mandatory.raw_value" class="text-danger" title="Mandatory document">
+                                    <i class="fa fa-asterisk me-1"/>Mandatory
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Pivot -->
+    <record id="education_document_view_pivot_expiry" model="ir.ui.view">
+        <field name="name">education.document.view.pivot.expiry</field>
+        <field name="model">education.document</field>
+        <field name="arch" type="xml">
+            <pivot string="Expiry Report" sample="1">
+                <field name="expiry_state" type="row"/>
+                <field name="document_type_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Window Action: Expiry Report (graph is the default view) -->
+    <record id="education_document_action_expiring" model="ir.actions.act_window">
+        <field name="name">Expiry Report</field>
+        <field name="res_model">education.document</field>
+        <field name="view_mode">graph,kanban,pivot,list,form</field>
+        <field name="search_view_id" ref="education_document_view_search_expiring"/>
+        <field name="domain">[('expiry_date', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No documents with expiry dates</p>
+            <p>Documents with expiry dates will appear here with their status.</p>
+        </field>
+    </record>
+
+    <record id="education_document_action_expiring_view_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="education_document_view_graph_expiry"/>
+        <field name="act_window_id" ref="education_document_action_expiring"/>
+    </record>
+    <record id="education_document_action_expiring_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="education_document_view_kanban_expiry"/>
+        <field name="act_window_id" ref="education_document_action_expiring"/>
+    </record>
+    <record id="education_document_action_expiring_view_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="education_document_view_pivot_expiry"/>
+        <field name="act_window_id" ref="education_document_action_expiring"/>
+    </record>
+    <record id="education_document_action_expiring_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="4"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="education_document_view_list_expiring"/>
+        <field name="act_window_id" ref="education_document_action_expiring"/>
+    </record>
+    <record id="education_document_action_expiring_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="5"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="education_document_view_form_expiry"/>
+        <field name="act_window_id" ref="education_document_action_expiring"/>
+    </record>
+
+</odoo>

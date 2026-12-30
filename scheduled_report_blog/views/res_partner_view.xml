@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="view_res_partner_form_inherit_education_role" model="ir.ui.view">
+        <field name="name">res.partner.form.education.role</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='category_id']" position="after">
+                <field name="education_role"/>
+                 <field name="outstanding_amount" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

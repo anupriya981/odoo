@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        education_core — Menu structure
+        Hangs all academic management menus under the root app menu
+        defined in education_config.
+    -->
+
+    <!-- ── Academics submenu ──────────────────────────────────────────── -->
+<!--    <menuitem-->
+<!--        id="menu_education_academics"-->
+<!--        name="Academics"-->
+<!--        parent="education_config.menu_education_root"-->
+<!--        sequence="10"-->
+<!--        groups="education_security.group_education_admin,education_security.group_education_admission_officer,education_security.group_education_teacher"/>-->
+    <!-- ── Configuration (extends education_config submenu) ─────────── -->
+    <menuitem
+        id="menu_education_academics"
+        name="Academics"
+        parent="education_config.menu_education_config"
+        sequence="20"
+        groups="education_security.group_education_admin"/>
+    <!-- Academic Years -->
+    <menuitem
+        id="menu_academic_year"
+        name="Academic Years"
+        parent="menu_education_academics"
+        action="education_academic_year_action"
+        sequence="10"
+        groups="education_security.group_education_admin"/>
+
+    <!-- Departments -->
+    <menuitem
+        id="menu_education_department"
+        name="Departments"
+        parent="menu_education_academics"
+        action="education_department_action"
+        sequence="20"
+        groups="education_security.group_education_admin"/>
+
+    <!-- Programs -->
+    <menuitem
+        id="menu_education_program"
+        name="Programs"
+        parent="menu_education_academics"
+        action="education_program_action"
+        sequence="30"
+        groups="education_security.group_education_admin"/>
+
+    <!-- Classes -->
+    <menuitem
+        id="menu_education_class"
+        name="Classes / Sections"
+        parent="menu_education_academics"
+        action="education_class_action"
+        sequence="40"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <!-- ── Admissions submenu (Sprint 2) ─────────────────────────────── -->
+    <menuitem
+        id="menu_education_admissions"
+        name="Admissions"
+        parent="education_config.menu_education_student"
+        sequence="20"
+        groups="education_security.group_education_admin,education_security.group_education_admission_officer"/>
+
+        <!-- Synchronized action reference for Applications under Admissions -->
+    <menuitem
+        id="menu_education_application"
+        name="Applications"
+        parent="menu_education_admissions"
+        action="education_application_action"
+        sequence="10"
+        groups="education_security.group_education_admin,education_security.group_education_admission_officer"/>
+
+    <menuitem
+        id="menu_education_enrollment"
+        name="Enrollments"
+        parent="menu_education_admissions"
+        action="education_enrollment_action"
+        sequence="20"
+        groups="education_security.group_education_admin,education_security.group_education_admission_officer"/>
+
+    <!-- ── Attendance submenu (Sprint 3) ────────────────────────────── -->
+    <menuitem
+        id="menu_education_attendance_root"
+        name="Attendance"
+        parent="education_config.menu_education_student"
+        sequence="30"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem
+        id="menu_education_attendance"
+        name="Daily Attendance"
+        parent="menu_education_attendance_root"
+        action="education_class_action_2_education_attendance"
+        sequence="10"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem
+        id="menu_education_leave"
+        name="Leave Requests"
+        parent="menu_education_attendance_root"
+        action="education_leave_request_action"
+        sequence="20"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem
+        id="menu_attendance_summary"
+        name="Attendance Summary Report"
+        parent="menu_education_attendance_root"
+        action="education_attendance_summary_action"
+        sequence="30"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem
+        id="menu_education_timetable"
+        name="Timetables"
+        parent="menu_education_academics"
+        action="education_timetable_action"
+        sequence="50"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <!-- Weekly Schedule — slot kanban grid by weekday (S3-T10) -->
+    <menuitem
+        id="menu_education_timetable_slot"
+        name="Weekly Schedule"
+        parent="menu_education_academics"
+        action="education_timetable_slot_action"
+        sequence="55"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <!-- Subjects (linked to Programs) -->
+    <menuitem
+        id="menu_education_subject"
+        name="Subjects"
+        parent="menu_education_academics"
+        action="education_subject_action"
+        sequence="35"
+        groups="education_security.group_education_admin"/>
+
+    <!-- Classrooms / Exam Halls (S4-T12) -->
+    <menuitem
+        id="menu_edu_classroom"
+        name="Classrooms &amp; Halls"
+        parent="menu_education_academics"
+        action="education_classroom_action"
+        sequence="60"
+        groups="education_security.group_education_admin"/>
+
+    <!-- ── Faculty submenu ──────────────────────────────────────────── -->
+<!--    <menuitem-->
+<!--        id="menu_education_faculty_root"-->
+<!--        name="Faculty"-->
+<!--        parent="education_config.menu_education_root"-->
+<!--        sequence="15"-->
+<!--        groups="education_security.group_education_admin,education_security.group_education_teacher"/>-->
+
+    <menuitem
+        id="menu_hr_faculty"
+        name="Faculty"
+        parent="education_config.menu_education_root"
+        action="hr_employee_action_faculty"
+        sequence="10"
+        groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+
+<!--    <menuitem-->
+<!--        id="menu_academic_year_config"-->
+<!--        name="Academic Years"-->
+<!--        parent="menu_education_core_config"-->
+<!--        action="education_academic_year_action"-->
+<!--        sequence="10"-->
+<!--        groups="education_security.group_education_admin"/>-->
+
+<!--    <menuitem-->
+<!--        id="menu_department_config"-->
+<!--        name="Departments"-->
+<!--        parent="menu_education_core_config"-->
+<!--        action="education_department_action"-->
+<!--        sequence="20"-->
+<!--        groups="education_security.group_education_admin"/>-->
+
+<!--    <menuitem-->
+<!--        id="menu_program_config"-->
+<!--        name="Programs"-->
+<!--        parent="menu_education_core_config"-->
+<!--        action="education_program_action"-->
+<!--        sequence="30"-->
+<!--        groups="education_security.group_education_admin"/>-->
+
+    <menuitem
+        id="menu_document_type_config"
+        name="Document Types"
+        parent="menu_education_academics"
+        action="education_document_type_action"
+        sequence="40"
+        groups="education_security.group_education_admin"/>
+
+ </odoo>

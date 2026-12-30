@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SCHOLARSHIP SUMMARY REPORT (printable, one page per programme)
+         Appears under Print ▸ Scholarship Summary on the scholarship form.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="action_report_scholarship_summary" model="ir.actions.report">
+        <field name="name">Scholarship Summary</field>
+        <field name="model">education.scholarship</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">education_scholarship.scholarship_summary</field>
+        <field name="report_file">education_scholarship.scholarship_summary</field>
+        <field name="print_report_name">'Scholarship Summary - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_education_scholarship"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="scholarship_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="sch">
+                <t t-set="s" t-value="summary[sch.id]"/>
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 12.5px; color: #334155; line-height: 1.45;">
+
+                        <div class="pb-2 mb-3" style="border-bottom: 2px solid #cbd5e1;">
+                            <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #0284c7; font-weight: 700;">
+                                Scholarship Summary Report
+                            </div>
+                            <h2 style="margin: 2px 0; font-weight: 800; color: #0f172a;"><t t-out="sch.name"/></h2>
+                            <div style="color: #475569;">
+                                <strong>Type:</strong> <t t-out="s['type']"/> &#160;·&#160;
+                                <strong>Status:</strong> <t t-out="s['state']"/> &#160;·&#160;
+                                <strong>Academic Year:</strong> <t t-out="sch.academic_year_id.name or '—'"/> &#160;·&#160;
+                                <strong>Applications:</strong>
+                                <t t-out="sch.start_date or '—'"/> to <t t-out="sch.end_date or '—'"/>
+                            </div>
+                        </div>
+
+                        <!-- ── Programme cards ─────────────────────────── -->
+                        <table class="table table-sm mb-3" style="border: 1px solid #e2e8f0;">
+                            <tr class="text-center" style="background: #f1f5f9;">
+                                <td><div style="font-size: 20px; font-weight: 700;"><t t-out="s['total']"/></div>Applications</td>
+                                <td><div style="font-size: 20px; font-weight: 700; color: #b45309;"><t t-out="s['submitted'] + s['review']"/></div>Awaiting decision</td>
+                                <td><div style="font-size: 20px; font-weight: 700; color: #15803d;"><t t-out="s['approved']"/></div>Approved</td>
+                                <td><div style="font-size: 20px; font-weight: 700; color: #b91c1c;"><t t-out="s['rejected']"/></div>Rejected</td>
+                                <td><div style="font-size: 20px; font-weight: 700;"><t t-out="s['approval_rate']"/>%</div>Approval rate</td>
+                                <td>
+                                    <div style="font-size: 20px; font-weight: 700;">
+                                        <t t-if="s['seats']"><t t-out="s['approved']"/> / <t t-out="s['seats']"/></t>
+                                        <t t-else="">—</t>
+                                    </div>Awards used
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-sm table-bordered" style="font-size: 12px; width: 60%;">
+                            <tr><td>Award amount (per student)</td><td class="text-end"><t t-out="sch.amount" t-options="{'widget': 'float', 'precision': 2}"/></td></tr>
+                            <tr><td>Total approved</td><td class="text-end"><t t-out="s['approved_amount']" t-options="{'widget': 'float', 'precision': 2}"/></td></tr>
+                            <tr><td>Disbursed (paid bills)</td><td class="text-end"><t t-out="s['disbursed']" t-options="{'widget': 'float', 'precision': 2}"/></td></tr>
+                            <tr t-if="s['seats']"><td>Awards left</td><td class="text-end"><t t-out="s['seats_left']"/> (<t t-out="s['utilisation']"/>% used)</td></tr>
+                            <tr><td>Average family income of applicants</td><td class="text-end"><t t-out="s['avg_income']" t-options="{'widget': 'float', 'precision': 2}"/></td></tr>
+                        </table>
+
+                        <!-- ── Awardees ────────────────────────────────── -->
+                        <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">Approved Students</h5>
+                        <table class="table table-sm table-bordered" style="font-size: 12px;">
+                            <thead style="background: #f1f5f9;">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Application</th>
+                                    <th>Student</th>
+                                    <th>Class</th>
+                                    <th>Applied on</th>
+                                    <th class="text-end">Family income</th>
+                                    <th class="text-end">Amount</th>
+                                    <th>Bill</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="s['awardees']" t-as="row">
+                                    <td><t t-out="row_index + 1"/></td>
+                                    <td><t t-out="row['number']"/></td>
+                                    <td><t t-out="row['student']"/></td>
+                                    <td><t t-out="row['class']"/></td>
+                                    <td><t t-out="row['date']"/></td>
+                                    <td class="text-end"><t t-out="row['income']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                    <td class="text-end"><t t-out="row['amount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                    <td><t t-out="row['bill']"/></td>
+                                </tr>
+                                <tr t-if="not s['awardees']">
+                                    <td colspan="8" class="text-center text-muted">No application has been approved yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

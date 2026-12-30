@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="props_state_blog.ProductItem">
+      <div class="card h-100 shadow-sm">
+          <div class="card-body text-center">
+              <div class="mb-3">
+                  <i class="fa fa-cube fa-3x text-primary"/>
+              </div>
+              <h5 class="card-title">
+                  <t t-esc="props.name"/>
+              </h5>
+              <p class="card-text text-muted">Premium quality product</p>
+              <h4 class="text-success mb-3">
+                  ₹ <t t-esc="props.price"/>
+              </h4>
+              <div class="quantity-control">
+                  <button t-on-click="decreaseQty" class="m-2 btn btn-primary">
+                      -
+                  </button>
+                  <span t-esc="state.qty"/>
+                  <button t-on-click="increaseQty" class="m-2 btn btn-primary">
+                      +
+                  </button>
+              </div>
+          </div>
+      </div>
+  </t>
+</templates>

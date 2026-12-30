@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="component_composition.TaskList">
+        <div class="task-list" style="padding: 20px;">
+            <h3>My Tasks</h3>
+
+            <div style="margin-bottom: 15px;">
+                <input
+                    type="text"
+                    t-att-value="state.newTaskName"
+                    t-on-input="onInputChange"
+                    placeholder="Enter task name"
+                    style="padding: 5px; margin-right: 5px;"
+                />
+                <button t-on-click="addTask">Add Task</button>
+            </div>
+
+            <div class="tasks-container">
+                <t t-foreach="state.tasks" t-as="task" t-key="task.id">
+                    <TaskItem
+                        task="task"
+                        onDelete.bind="deleteTask"
+                    />
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

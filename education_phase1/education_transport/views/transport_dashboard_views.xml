@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Transport Dashboard — client action (OWL, see static/src/dashboard) -->
+    <record id="action_education_transport_dashboard" model="ir.actions.client">
+        <field name="name">Transport Dashboard</field>
+        <field name="tag">education_transport.dashboard</field>
+    </record>
+
+</odoo>

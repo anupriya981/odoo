@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- education.fee.plan form view -->
+    <record id="education_fee_plan_view_form" model="ir.ui.view">
+        <field name="name">education.fee.plan.form</field>
+        <field name="model">education.fee.plan</field>
+        <field name="arch" type="xml">
+            <form string="Fee Plan">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Standard High School Plan 2025-26"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Academic Target">
+                            <field name="academic_year_id" options="{'no_create': True}"/>
+                            <field name="program_id" options="{'no_create': True}"/>
+                            <field name="class_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Fee Summary &amp; Status">
+                            <field name="total_amount"
+                                   readonly="True"
+                                   widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="Schedule Configuration">
+                        <group>
+                            <field name="schedule_type"/>
+                            <field name="auto_generate_invoices" string="Auto Generate Invoices"/>
+                        </group>
+                        <group>
+                            <button name="action_generate_installments"
+                                    type="object"
+                                    string="⚡ Auto-populate Installments"
+                                    class="btn-secondary"
+                                    help="Generate installment lines based on schedule type and academic year dates."/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fee Components" name="components">
+                            <field name="line_ids">
+                                <list string="Fee Components" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="component" string="Fee Name"/>
+                                    <field name="fee_type_id" string="Fee Type"/>
+                                    <field name="amount"/>
+                                    <field name="due_date"/>
+                                    <field name="account_id" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payment Schedule / Installments" name="schedule">
+                            <field name="installment_ids">
+                                <list string="Installments" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="percentage"/>
+                                    <field name="due_date"/>
+                                    <field name="amount"
+                                           readonly="True"
+                                           widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_installment_percentage" string="Total Allocation (%)" readonly="True"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1" placeholder="Internal remarks or payment guidelines..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- education.fee.plan list view -->
+    <record id="education_fee_plan_view_list" model="ir.ui.view">
+        <field name="name">education.fee.plan.list</field>
+        <field name="model">education.fee.plan</field>
+        <field name="arch" type="xml">
+            <list string="Fee Plans">
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="program_id" optional="show"/>
+                <field name="schedule_type" optional="show"/>
+                <field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- education.fee.plan search view -->
+    <record id="education_fee_plan_view_search" model="ir.ui.view">
+        <field name="name">education.fee.plan.search</field>
+        <field name="model">education.fee.plan</field>
+        <field name="arch" type="xml">
+            <search string="Search Fee Plans">
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="program_id"/>
+                <field name="schedule_type"/>
+                <separator/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Academic Year"
+                            name="group_year"
+                            context="{'group_by': 'academic_year_id'}"/>
+                    <filter string="Programme"
+                            name="group_program"
+                            context="{'group_by': 'program_id'}"/>
+                    <filter string="Schedule Type"
+                            name="group_schedule"
+                            context="{'group_by': 'schedule_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- education.fee.plan action -->
+    <record id="action_education_fee_plan" model="ir.actions.act_window">
+        <field name="name">Fee Plans</field>
+        <field name="res_model">education.fee.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="education_fee_plan_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No fee plans yet
+            </p>
+            <p>
+                Create a fee plan with components, configurable schedules, and due dates.
+            </p>
+        </field>
+    </record>
+ </odoo>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="education_hostel.Dashboard">
+        <div class="o_hostel_dashboard o_action">
+            <div class="o_hostel_dashboard_body">
+
+                <!-- ── Header ─────────────────────────────────────── -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div>
+                        <h2 class="mb-0">Hostel Dashboard</h2>
+                        <span class="text-muted">Today's occupancy, allocations and fee collection</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <select class="form-select" t-on-change="onPropertyChange" t-att-disabled="state.loading">
+                            <option value="">All Hostels</option>
+                            <t t-if="state.data">
+                                <t t-foreach="state.data.properties" t-as="prop" t-key="prop.id">
+                                    <option t-att-value="prop.id" t-att-selected="prop.id === state.propertyId">
+                                        <t t-esc="prop.name"/>
+                                    </option>
+                                </t>
+                            </t>
+                        </select>
+                        <button class="btn btn-light border" t-on-click="load" title="Refresh">
+                            <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/>
+                        </button>
+                        <button class="btn btn-primary text-nowrap" t-on-click="newAllocation">
+                            <i class="fa fa-plus me-1"/>New Allocation
+                        </button>
+                    </div>
+                </div>
+
+                <t t-if="state.data">
+                    <t t-set="rooms" t-value="state.data.rooms"/>
+                    <t t-set="alloc" t-value="state.data.allocations"/>
+                    <t t-set="fees" t-value="state.data.fees"/>
+
+                    <!-- ── Needs attention ─────────────────────────── -->
+                    <div class="o_hd_attention mb-3">
+                        <t t-if="attention.length">
+                            <span class="fw-semibold me-1"><i class="fa fa-bell-o me-1"/>Needs attention</span>
+                            <t t-foreach="attention" t-as="item" t-key="item_index">
+                                <button type="button" t-attf-class="btn btn-sm o_hd_chip o_hd_chip_#{item.cls}" t-on-click="item.click">
+                                    <i t-attf-class="fa #{item.icon} me-1"/><t t-esc="item.text"/>
+                                </button>
+                            </t>
+                        </t>
+                        <span t-else="" class="text-success fw-semibold">
+                            <i class="fa fa-check-circle me-1"/>Everything is on track — nothing needs attention.
+                        </span>
+                    </div>
+
+                    <!-- ── KPI cards ───────────────────────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-xl-3">
+                            <div class="o_hd_card o_hd_clickable" t-on-click="() => this.openAllocations('confirmed', 'Current Residents')">
+                                <div class="o_hd_icon bg-success text-white"><i class="fa fa-users"/></div>
+                                <div>
+                                    <div class="o_hd_value"><t t-esc="alloc.confirmed"/></div>
+                                    <div class="o_hd_label">Students staying</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="o_hd_card o_hd_clickable" t-on-click="() => this.openRooms('available')">
+                                <div class="o_hd_icon bg-info text-white"><i class="fa fa-bed"/></div>
+                                <div>
+                                    <div class="o_hd_value"><t t-esc="rooms.available_beds"/> <small class="text-muted fw-normal">of <t t-esc="rooms.total_beds"/></small></div>
+                                    <div class="o_hd_label">Beds free · <t t-esc="rooms.total_rooms"/> rooms</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="o_hd_card o_hd_clickable" t-on-click="() => this.openInvoices('unpaid')">
+                                <div class="o_hd_icon bg-primary text-white"><i class="fa fa-file-text-o"/></div>
+                                <div>
+                                    <div class="o_hd_value"><t t-esc="money(fees.outstanding)"/></div>
+                                    <div class="o_hd_label">Fees to collect · <t t-esc="fees.unpaid_count"/> invoices</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <div class="o_hd_card">
+                                <div class="o_hd_icon bg-success text-white"><i class="fa fa-check"/></div>
+                                <div>
+                                    <div class="o_hd_value"><t t-esc="money(fees.collected_month)"/></div>
+                                    <div class="o_hd_label">Collected this month · <t t-esc="fees.collection_rate"/>% of billed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Occupancy + fee trend ───────────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-lg-5">
+                            <div class="o_hd_panel h-100">
+                                <h5 class="o_hd_title">Occupancy</h5>
+                                <div class="d-flex align-items-center justify-content-around gap-3 flex-wrap">
+                                    <div class="o_hd_donut">
+                                        <svg viewBox="0 0 36 36">
+                                            <circle class="o_hd_seg_track" cx="18" cy="18" r="15.9155" fill="none" stroke-width="4"/>
+                                            <t t-foreach="donutSegments" t-as="seg" t-key="seg_index">
+                                                <circle t-attf-class="o_hd_seg_#{seg.cls}" cx="18" cy="18" r="15.9155" fill="none" stroke-width="4"
+                                                        t-att-stroke-dasharray="seg.dash" t-att-stroke-dashoffset="seg.offset"/>
+                                            </t>
+                                        </svg>
+                                        <div class="o_hd_donut_center">
+                                            <div class="o_hd_value"><t t-esc="rooms.occupancy"/>%</div>
+                                            <small class="text-muted">beds filled</small>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="small text-muted mb-1">Rooms by status</div>
+                                        <t t-foreach="roomStates" t-as="s" t-key="s.key">
+                                            <div class="o_hd_clickable py-1" t-on-click="() => this.openRooms(s.key)">
+                                                <span t-attf-class="o_hd_dot bg-#{s.cls}"/>
+                                                <t t-esc="s.label"/>
+                                                <strong class="ms-1"><t t-esc="s.count"/></strong>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-7">
+                            <div class="o_hd_panel h-100">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="o_hd_title">Fees billed vs collected</h5>
+                                    <div class="small">
+                                        <span class="me-3"><span class="o_hd_dot bg-primary"/>Billed</span>
+                                        <span><span class="o_hd_dot bg-success"/>Collected</span>
+                                    </div>
+                                </div>
+                                <div class="o_hd_bars">
+                                    <t t-foreach="fees.trend" t-as="t" t-key="t_index">
+                                        <div class="o_hd_bar_group">
+                                            <div class="o_hd_bar_pair">
+                                                <div class="o_hd_bar_col">
+                                                    <small class="o_hd_bar_val"><t t-esc="compact(t.billed)"/></small>
+                                                    <div class="o_hd_bar bg-primary" t-attf-style="height: #{barHeight(t.billed)}%" t-att-title="'Billed: ' + money(t.billed)"/>
+                                                </div>
+                                                <div class="o_hd_bar_col">
+                                                    <small class="o_hd_bar_val"><t t-esc="compact(t.collected)"/></small>
+                                                    <div class="o_hd_bar bg-success" t-attf-style="height: #{barHeight(t.collected)}%" t-att-title="'Collected: ' + money(t.collected)"/>
+                                                </div>
+                                            </div>
+                                            <small class="text-muted"><t t-esc="t.label"/></small>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Room map ────────────────────────────────── -->
+                    <div class="o_hd_panel mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <h5 class="o_hd_title mb-0">Room Map <small class="text-muted fw-normal">· click a room to open it</small></h5>
+                            <div class="small">
+                                <t t-foreach="roomStates" t-as="s" t-key="s.key">
+                                    <span class="me-3"><span t-attf-class="o_hd_dot bg-#{s.cls}"/><t t-esc="s.label"/></span>
+                                </t>
+                            </div>
+                        </div>
+                        <t t-foreach="rooms.properties" t-as="p" t-key="p.id">
+                            <div class="o_hd_property">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div class="o_hd_clickable" t-on-click="() => this.openProperty(p.id)">
+                                        <strong class="fs-5"><t t-esc="p.name"/></strong>
+                                        <span t-if="p.block" class="text-muted ms-1">· <t t-esc="p.block"/></span>
+                                        <div class="small text-muted"><i class="fa fa-user-o me-1"/>Warden: <t t-esc="p.warden or 'Not assigned'"/></div>
+                                    </div>
+                                    <div class="o_hd_prop_stats">
+                                        <div class="small text-muted text-end">
+                                            <strong><t t-esc="p.occupied"/></strong> / <t t-esc="p.usable_beds"/> beds filled ·
+                                            <strong><t t-esc="p.available"/></strong> free
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress" style="height: 8px; width: 180px">
+                                                <div class="progress-bar" t-att-class="occupancyClass(p.occupancy)" t-attf-style="width: #{p.occupancy}%"/>
+                                            </div>
+                                            <strong><t t-esc="p.occupancy"/>%</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_hd_tiles">
+                                    <t t-foreach="p.tiles" t-as="tile" t-key="tile.id">
+                                        <div t-attf-class="o_hd_tile o_hd_tile_#{tileClass(tile.state)}" t-att-title="tileTitle(tile)" t-on-click="() => this.openRoom(tile.id)">
+                                            <div class="o_hd_tile_no"><t t-esc="tile.room_no"/></div>
+                                            <div class="o_hd_tile_beds">
+                                                <t t-foreach="beds(tile)" t-as="filled" t-key="filled_index">
+                                                    <i t-attf-class="fa #{filled ? 'fa-user' : 'fa-user-o'}"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <span t-if="!p.tiles.length" class="text-muted small">No rooms added yet.</span>
+                                </div>
+                            </div>
+                        </t>
+                        <div t-if="!rooms.properties.length" class="text-center text-muted py-4">No hostel properties yet.</div>
+                    </div>
+
+                    <!-- ── Lists ───────────────────────────────────── -->
+                    <div class="row g-3">
+                        <div class="col-12 col-xl-6">
+                            <div class="o_hd_panel h-100">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_hd_title">Recent Allocations</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.openAllocations()">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Room</th><th>From</th><th>Status</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="alloc.recent" t-as="a" t-key="a.id">
+                                                <tr class="o_hd_clickable" t-on-click="() => this.openAllocation(a.id)">
+                                                    <td><t t-esc="a.student"/><div class="small text-muted"><t t-esc="a.code"/></div></td>
+                                                    <td><t t-esc="a.room"/><div class="small text-muted"><t t-esc="a.property"/></div></td>
+                                                    <td><t t-esc="a.date_from"/></td>
+                                                    <td><span class="badge" t-att-class="stateBadge(a.state)"><t t-esc="stateLabel(a.state)"/></span></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!alloc.recent.length"><td colspan="4" class="text-center text-muted py-4">No allocations yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-xl-6">
+                            <div class="o_hd_panel mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_hd_title text-danger">Overdue Fees</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.openInvoices('overdue')">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Room</th><th>Overdue</th><th class="text-end">Amount</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="fees.overdue" t-as="o" t-key="o.id">
+                                                <tr class="o_hd_clickable" t-on-click="() => this.openInvoice(o.id)">
+                                                    <td><t t-esc="o.student"/></td>
+                                                    <td><t t-esc="o.room"/></td>
+                                                    <td><span class="text-danger"><t t-esc="o.days_overdue"/> days</span></td>
+                                                    <td class="text-end"><t t-esc="money(o.amount)"/></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!fees.overdue.length"><td colspan="4" class="text-center text-muted py-3">No overdue fees 🎉</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="o_hd_panel">
+                                <h5 class="o_hd_title">Stays Ending Soon</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Room</th><th>Ends</th><th class="text-end">Days left</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="alloc.ending_soon" t-as="e" t-key="e.id">
+                                                <tr class="o_hd_clickable" t-on-click="() => this.openAllocation(e.id)">
+                                                    <td><t t-esc="e.student"/></td>
+                                                    <td><t t-esc="e.room"/></td>
+                                                    <td><t t-esc="e.date_to"/></td>
+                                                    <td class="text-end"><t t-esc="e.days_left"/></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!alloc.ending_soon.length"><td colspan="4" class="text-center text-muted py-3">No stays ending in the next 30 days.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

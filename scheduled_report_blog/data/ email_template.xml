@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<!--   <record id="email_template_teacher_performance_report" model="mail.template">-->
+<!--       <field name="name">Weekly Student Performance Report</field>-->
+<!--       <field name="model_id" ref="base.model_res_partner"/>-->
+<!--       <field name="subject">Weekly Student Performance Report</field>-->
+<!--       <field name="email_from">noreply@example.com</field>-->
+<!--       <field name="email_to">{{object.email}}</field>-->
+<!--       <field name="body_html" type="html">-->
+<!--           <p>Hi <t t-out="object.name"/>,</p>-->
+<!--           <p>Please find attached the weekly student performance report.</p>-->
+<!--           <p>This report provides an overview of student progress for the past week.</p>-->
+<!--           <br/>-->
+<!--           <p>Regards,<br/>School Management System</p>-->
+<!--       </field>-->
+<!--   </record>-->
+
+    <record id="email_template_student_homework" model="mail.template">
+       <field name="name">Student Homework Reminder</field>
+       <field name="model_id" ref="base.model_res_partner"/>
+       <field name="subject">Homework Reminder</field>
+       <field name="email_from">noreply@example.com</field>
+       <field name="email_to">{{object.email}}</field>
+       <field name="body_html" type="html">
+               <p>Hi <t t-out="object.name"/>,</p>
+               <p>This is a reminder to complete your homework today.</p>
+               <p><strong>Please make sure you finish it on time.</strong></p>
+               <br/>
+               <p>Best regards,<br/>School Team</p>
+       </field>
+   </record>
+
+</odoo>

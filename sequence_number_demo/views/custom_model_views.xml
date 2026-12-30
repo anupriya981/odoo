@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ==================== SEARCH VIEW ==================== -->
+    <record id="view_custom_model_search" model="ir.ui.view">
+        <field name="name">custom.model.search</field>
+        <field name="model">custom.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ==================== LIST VIEW ==================== -->
+    <record id="view_custom_model_list" model="ir.ui.view">
+        <field name="name">custom.model.list</field>
+        <field name="model">custom.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== FORM VIEW ==================== -->
+    <record id="view_custom_model_form" model="ir.ui.view">
+        <field name="name">custom.model.form</field>
+        <field name="model">custom.model</field>
+        <field name="arch" type="xml">
+            <form string="Custom Record">
+                <header>
+                    <button name="action_confirm" string="Confirm"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object"
+                            invisible="state == 'cancelled'"/>
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Reference"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="description" placeholder="Enter a description…"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==================== ACTION ==================== -->
+    <record id="action_custom_model" model="ir.actions.act_window">
+        <field name="name">Custom Records</field>
+        <field name="res_model">custom.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_custom_model_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Custom Record!
+            </p>
+            <p>
+                Each new record will automatically receive a unique sequence number
+                in the format <strong>CUST/YYYY/NNNNN</strong> (e.g. CUST/2026/00001).
+            </p>
+        </field>
+    </record>
+
+    <!-- ==================== MENU ITEMS ==================== -->
+    <menuitem id="menu_sequence_demo_root"
+              name="Sequence Demo"
+              sequence="80"
+              web_icon="sequence_number_demo,static/description/icon.png"/>
+
+    <menuitem id="menu_sequence_demo_custom_records"
+              name="Custom Records"
+              parent="menu_sequence_demo_root"
+              action="action_custom_model"
+              sequence="10"/>
+
+</odoo>

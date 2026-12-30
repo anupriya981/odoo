@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- education_core shows a "contact the developers" placeholder for this
+         feature until the module is installed. Now that education_financial_management
+         is installed, hide it: the menus below take over. -->
+    <menuitem id="education_core.menu_education_finance_placeholder"
+              name="Finance Management"
+              parent="education_core.menu_education_root"
+              sequence="3"
+              active="0"/>
+
+    <!-- Finance Management Menu -->
+    <menuitem
+        id="menu_education_finance_management"
+        name="Finance Management"
+        sequence="30"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <!-- Fee Plans -->
+    <menuitem
+        id="menu_education_fee_plans"
+        name="Fee Plans"
+        parent="menu_education_finance_management"
+        action="education_financial_management.action_education_fee_plan"
+        sequence="10"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <!-- Fee Components -->
+    <menuitem
+        id="menu_education_fee_components"
+        name="Fee Components"
+        parent="menu_education_finance_management"
+        action="education_financial_management.action_education_fee_component_type"
+        sequence="15"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <!-- Fee Invoices -->
+    <menuitem
+        id="menu_education_fee_invoices"
+        name="Fee Invoices"
+        parent="menu_education_finance_management"
+        action="education_financial_management.action_edu_fee_invoices"
+        sequence="20"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <!-- Outstanding Fees Report -->
+    <menuitem
+        id="menu_education_fee_outstanding"
+        name="Outstanding Fees"
+        parent="menu_education_finance_management"
+        action="education_financial_management.action_education_fee_outstanding"
+        sequence="30"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <!-- Fee Collection Analytics -->
+    <menuitem
+        id="menu_analytics_fees"
+        name="Fee Collection"
+        parent="education_core.menu_education_analytics_root"
+        action="action_education_analytics_fee_collection"
+        sequence="20"/>
+ 
+    <!-- Dashboard (first item, opens by default) -->
+    <menuitem
+        id="menu_education_finance_dashboard"
+        name="Dashboard"
+        parent="menu_education_finance_management"
+        action="action_education_finance_dashboard"
+        sequence="1"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <!-- Reporting -->
+    <menuitem
+        id="menu_education_finance_reports"
+        name="Reporting"
+        parent="menu_education_finance_management"
+        sequence="40"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <menuitem
+        id="menu_education_finance_report_invoice"
+        name="Fee Invoice Analysis"
+        parent="menu_education_finance_reports"
+        action="finance_report_invoice_action"
+        sequence="10"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <menuitem
+        id="menu_education_finance_report_component"
+        name="Fee Component Analysis"
+        parent="menu_education_finance_reports"
+        action="finance_report_component_action"
+        sequence="20"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <menuitem
+        id="menu_education_finance_report_payment"
+        name="Fee Payments Received"
+        parent="menu_education_finance_reports"
+        action="finance_report_payment_action"
+        sequence="30"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+
+    <menuitem
+        id="menu_education_finance_report_instalment"
+        name="Instalment Schedule"
+        parent="menu_education_finance_reports"
+        action="finance_report_instalment_action"
+        sequence="40"
+        groups="education_core.group_education_admin,account.group_account_user"/>
+</odoo>

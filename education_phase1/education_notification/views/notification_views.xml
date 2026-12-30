@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="notification_tree_view" model="ir.ui.view">
+        <field name="name">edu.notification.tree</field>
+        <field name="model">edu.notification</field>
+        <field name="arch" type="xml">
+            <list string="Notifications">
+                <field name="name"/>
+                <field name="subject_id"/>
+                <field name="schedule_date"/>
+                <field name="time" widget="float_time"/>
+                <field name="sent_date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="notification_form_view" model="ir.ui.view">
+        <field name="name">edu.notification.form</field>
+        <field name="model">edu.notification</field>
+        <field name="arch" type="xml">
+            <form string="Notification">
+                <field name="res_company_id" invisible="1"/>
+                <header>
+                    <!-- Send immediately -->
+                    <button name="action_send_notification"
+                            string="Send Now"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <!-- Schedule -->
+                    <button name="action_schedule_notification"
+                            string="Schedule"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'draft'"/>
+                    <!-- Status -->
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,scheduled,sent"/>
+                </header>
+                <sheet>
+                    <!-- Title -->
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Notification Name"/>
+                        </h1>
+                    </div>
+                    <group string="Recipients">
+                        <group>
+                            <field name="to_partner_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create_edit': True}"
+                                   invisible="to_class_ids"/>
+
+                            <field name="to_class_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create_edit': True}"
+                                   invisible="to_partner_ids"/>
+                        </group>
+                        <group>
+                            <field name="to_cc_partner_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                    <group string="Notification Content">
+                        <field name="subject_id"
+                               placeholder="Notification subject"/>
+                        <field name="template_id"/>
+                    </group>
+                    <group string="Scheduling">
+                        <group>
+                            <field name="schedule_date"
+                                   invisible="not is_scheduled"/>
+                            <field name="time"
+                                   widget="float_time"
+                                   invisible="not is_scheduled"/>
+                        </group>
+                        <group>
+                            <field name="sent_date"
+                                   readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="body">
+                            <field name="body"
+                                   widget="html"
+                                   placeholder="Write your notification here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_edu_notification_view" model="ir.actions.act_window">
+        <field name="name">Notification</field>
+        <field name="res_model">edu.notification</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_personal_details_list" model="ir.ui.view">
+        <field name="name">personal.details.list</field>
+        <field name="model">personal.details</field>
+        <field name="arch" type="xml">
+            <list string="Personal Details">
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_personal_details_form" model="ir.ui.view">
+        <field name="name">personal.details.form</field>
+        <field name="model">personal.details</field>
+        <field name="arch" type="xml">
+            <form string="Personal Details">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="status"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <!-- Reference Fields -->
+                        <page string="Reference">
+                            <group>
+                                <field name="reference"/>
+                                <field name="document_reference"/>
+                            </group>
+                        </page>
+
+                        <!-- Dynamic Reference -->
+                        <page string="Dynamic Reference">
+                            <group>
+                                <field name="m2o_reference_model"
+                                       placeholder="example: sale.order"/>
+                                <field name="m2o_reference_id"/>
+                            </group>
+                        </page>
+
+                        <!-- Notes -->
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_personal_details" model="ir.actions.act_window">
+        <field name="name">Personal Details</field>
+        <field name="res_model">personal.details</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_personal_details_root"
+              name="Personal Details"
+              sequence="10"/>
+
+    <menuitem id="menu_personal_details"
+              name="Records"
+              parent="menu_personal_details_root"
+              action="action_personal_details"
+              sequence="10"/>
+
+</odoo>

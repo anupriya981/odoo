@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Account Move Form Inherit ───────────────────────────────────────── -->
+    <record id="account_move_view_form_inherit_transport" model="ir.ui.view">
+        <field name="name">account.move.view.form.inherit.transport</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <field name="assignment_id"
+                       readonly="1"
+                       invisible="not assignment_id and invoice_type != 'transportation_fee'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── Account Move List Inherit ───────────────────────────────────────── -->
+    <record id="account_move_view_list_inherit_transport" model="ir.ui.view">
+        <field name="name">account.move.view.list.inherit.transport</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="assignment_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── Transportation Fee Invoices Window Action ────────────────────────── -->
+    <record id="account_move_action_transport_fee" model="ir.actions.act_window">
+        <field name="name">Transportation Fee</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('invoice_type', '=', 'transportation_fee')]</field>
+        <field name="context">{
+            'default_invoice_type': 'transportation_fee',
+            'default_move_type': 'out_invoice',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No transportation fee invoices found
+            </p>
+            <p>
+                Invoices generated for student transport assignments will appear here.
+            </p>
+        </field>
+    </record>
+
+ </odoo>

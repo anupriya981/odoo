@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            ============================================================
+            Demo Data File
+            ============================================================
+            Records defined here are loaded ONLY when "Load demonstration
+            data" is checked during database creation, or when using
+            the --with-demo flag on the command line.
+
+            These records are ideal for testing and showcasing modules.
+        -->
+
+        <!-- Demo Tags -->
+        <record id="tag_demo_test" model="xml.data.demo.tag">
+            <field name="name">Demo Test</field>
+            <field name="color">5</field>
+        </record>
+
+        <record id="tag_demo_sample" model="xml.data.demo.tag">
+            <field name="name">Sample Data</field>
+            <field name="color">7</field>
+        </record>
+
+        <!-- Demo Partner -->
+        <record id="partner_demo_wayne" model="res.partner">
+            <field name="name">Wayne Enterprises</field>
+            <field name="email">info@wayne.com</field>
+            <field name="child_ids"
+                   eval="[
+                       Command.create({'name': 'Bruce Wayne', 'type': 'contact', 'email': 'bruce@wayne.com'}),
+                       Command.create({'name': 'Alfred Pennyworth', 'type': 'contact', 'email': 'alfred@wayne.com'}),
+                   ]"/>
+        </record>
+
+        <!-- Demo Record with all features combined -->
+        <record id="demo_record_full" model="xml.data.demo">
+            <field name="name">Full Demo Record</field>
+            <field name="description">This demo record combines all XML data file features: noupdate, Command.link() for Many2many, and Command.create() for One2many.</field>
+            <field name="category">demo</field>
+            <field name="value">250.75</field>
+            <field name="partner_id" ref="partner_demo_wayne"/>
+            <field name="tag_ids"
+                   eval="[
+                       Command.link(ref('tag_demo_test')),
+                       Command.link(ref('tag_demo_sample')),
+                   ]"/>
+            <field name="line_ids"
+                   eval="[
+                       Command.create({'name': 'Demo Line 1', 'sequence': 1, 'quantity': 3.0, 'note': 'Demo data line'}),
+                       Command.create({'name': 'Demo Line 2', 'sequence': 2, 'quantity': 7.0, 'note': 'Another demo line'}),
+                   ]"/>
+        </record>
+
+        <!--
+            Additional demo record showing a simpler case
+            without Commands - just basic field values.
+        -->
+        <record id="demo_record_simple" model="xml.data.demo">
+            <field name="name">Simple Demo Record</field>
+            <field name="description">A basic record with just scalar fields - no Commands used.</field>
+            <field name="category">demo</field>
+            <field name="value">50.0</field>
+            <field name="is_active" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+    <t t-name="my_widget_module.MyWidget">
+        <div class="p-4">
+            <h3>OWL Widget Test</h3>
+            <p> Button clicked:
+                <strong><t t-esc="state.count"/></strong>
+                times
+            </p>
+            <button
+                type="button"
+                class="btn btn-primary"
+                t-on-click="increment">
+                Click Me
+            </button>
+        </div>
+    </t>
+</templates>

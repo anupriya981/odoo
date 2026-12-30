@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+     <!-- ══════════════════════════════════════════════════════════════════
+         edu.lms.quiz — Quiz Views
+    ══════════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_edu_lms_quiz_form" model="ir.ui.view">
+        <field name="name">edu.lms.quiz.form</field>
+        <field name="model">edu.lms.quiz</field>
+        <field name="arch" type="xml">
+            <form string="Quiz">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" placeholder="Quiz Title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="course_id"/>
+                            <field name="pass_marks"/>
+                            <field name="time_limit_mins"/>
+                        </group>
+                        <group>
+                            <field name="max_attempts"/>
+                            <field name="question_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Questions" name="questions">
+                            <field name="question_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="question_text"/>
+                                    <field name="question_type"/>
+<!--                                    <field name="correct_answer"-->
+<!--                                           invisible="question_type == 'mcq'"/>-->
+<!--                                    <field name="marks"/>-->
+                                </list>
+                                <form string="Question">
+                                    <group>
+                                        <group>
+                                            <field name="sequence"/>
+                                            <field name="question_text"/>
+                                            <field name="question_type"/>
+                                            <field name="marks"/>
+                                        </group>
+<!--                                        <group>-->
+<!--                                            <field name="correct_answer"-->
+<!--                                                   invisible="question_type == 'mcq'"-->
+<!--                                                   placeholder="e.g. 'true', 'false', or expected text"/>-->
+<!--                                        </group>-->
+                                    </group>
+                                    <notebook>
+                                        <page string="Options (MCQ)"
+                                              invisible="question_type != 'mcq'">
+<!--                                            <field name="option_ids">-->
+<!--                                                <list editable="bottom">-->
+<!--                                                    <field name="option_text"/>-->
+<!--                                                    <field name="is_correct"/>-->
+<!--                                                </list>-->
+<!--                                            </field>-->
+                                        </page>
+                                    </notebook>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_edu_lms_quiz_list" model="ir.ui.view">
+        <field name="name">edu.lms.quiz.list</field>
+        <field name="model">edu.lms.quiz</field>
+        <field name="arch" type="xml">
+            <list string="Quizzes">
+                <field name="title"/>
+                <field name="course_id"/>
+                <field name="question_count"/>
+                <field name="pass_marks"/>
+                <field name="time_limit_mins"/>
+                <field name="max_attempts"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edu_lms_quiz_search" model="ir.ui.view">
+        <field name="name">edu.lms.quiz.search</field>
+        <field name="model">edu.lms.quiz</field>
+        <field name="arch" type="xml">
+            <search string="Search Quizzes">
+                <field name="title" string="Quiz Name"/>
+                <field name="course_id" string="Course"/>
+                <group>
+                    <filter string="Course" name="group_by_course" context="{'group_by': 'course_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         edu.lms.quiz — Kanban View
+    ══════════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_edu_lms_quiz_kanban" model="ir.ui.view">
+        <field name="name">edu.lms.quiz.kanban</field>
+        <field name="model">edu.lms.quiz</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="course_id" class="o_kanban_small_column"
+                    quick_create="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    sample="1">
+                <field name="title"/>
+                <field name="course_id"/>
+                <field name="pass_marks"/>
+                <field name="time_limit_mins"/>
+                <field name="max_attempts"/>
+                <field name="question_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="ps-2 border-start border-3 border-info">
+                            <!-- Quiz Title -->
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <strong class="o_kanban_record_title fs-6">
+                                    <field name="title"/>
+                                </strong>
+                                <span class="badge text-bg-info">
+                                    <i class="fa fa-question-circle me-1"/>
+                                    <t t-out="record.question_count.raw_value"/> Qs
+                                </span>
+                            </div>
+                            <!-- Course -->
+                            <div class="text-muted small mb-2">
+                                <i class="fa fa-book me-1"/>
+                                <field name="course_id"/>
+                            </div>
+                            <!-- Stats row -->
+                            <div class="d-flex flex-wrap gap-3 small mt-2">
+                                <span title="Pass Marks">
+                                    <i class="fa fa-check-circle me-1 text-success"/>
+                                    <field name="pass_marks"/>%
+                                </span>
+                                <span title="Time Limit">
+                                    <i class="fa fa-clock-o me-1 text-warning"/>
+                                    <field name="time_limit_mins"/> min
+                                </span>
+                                <span title="Max Attempts">
+                                    <i class="fa fa-repeat me-1 text-primary"/>
+                                    <field name="max_attempts"/> attempts
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_edu_lms_quiz" model="ir.actions.act_window">
+        <field name="name">Quizzes</field>
+        <field name="res_model">edu.lms.quiz</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_edu_lms_quiz_search"/>
+    </record>
+
+</odoo>

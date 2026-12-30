@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── 1. Form View ─────────────────────────────────────────────────── -->
+    <record id="education_exam_result_view_form" model="ir.ui.view">
+        <field name="name">education.exam.result.form</field>
+        <field name="model">education.exam.result</field>
+        <field name="arch" type="xml">
+            <form string="Exam Result" duplicate="0">
+                <header>
+                    <button name="action_request_reevaluation"
+                            type="object" string="Request Re-evaluation"
+                            invisible="state != 'published' or has_approved_reevaluation"
+                            class="btn-secondary"/>
+                    <button name="action_revaluate"
+                            type="object" string="Revaluate Marks"
+                            class="oe_highlight"
+                            invisible="state != 'draft' or not has_approved_reevaluation"/>
+                    <button name="action_publish"
+                            type="object" string="Publish Result"
+                            class="btn-primary"
+                            invisible="state != 'draft' or not has_approved_reevaluation"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,published"/>
+                </header>
+                <sheet>
+                    <field name="has_approved_reevaluation" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-refresh"
+                                name="action_view_reevaluations" type="object"
+                                invisible="reevaluation_count == 0">
+                            <field name="reevaluation_count" widget="statinfo" string="Revaluations"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="exam_id" readonly="state == 'published'"/>
+                            <field name="enrollment_id" readonly="state == 'published'"/>
+                            <field name="student_name" readonly="1"/>
+                            <field name="class_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="subject_id" readonly="state == 'published'"/>
+                            <field name="marks_obtained"
+                                   readonly="state == 'published' and not has_approved_reevaluation"/>
+                            <field name="max_marks" readonly="state == 'published'"/>
+                            <field name="pass_marks" readonly="state == 'published'"/>
+                            <field name="absent" readonly="state == 'published'"/>
+                            <field name="published_at" invisible="not published_at"/>
+                        </group>
+                    </group>
+                    <group string="Computed Results" readonly="1">
+                        <group>
+                            <field name="percentage"/>
+                            <field name="grade"/>
+                            <field name="grade_point"/>
+                        </group>
+                        <group>
+                            <field name="pass_fail" widget="badge"
+                                   decoration-success="pass_fail == 'pass'"
+                                   decoration-danger="pass_fail == 'fail'"/>
+                            <field name="rank"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Revaluation Requests" name="reevaluations">
+                            <field name="reevaluation_ids" readonly="1">
+                                <list string="Revaluation Requests">
+                                    <field name="name"/>
+                                    <field name="request_date"/>
+                                    <field name="reason"/>
+                                    <field name="reviewed_by_id"/>
+                                    <field name="review_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-warning="state == 'pending'"
+                                           decoration-info="state == 'approved'"
+                                           decoration-success="state == 'revaluated'"
+                                           decoration-danger="state == 'rejected'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Change History" name="history">
+                            <field name="history_ids">
+                                <list string="History" create="false" delete="false">
+                                    <field name="change_date"/>
+                                    <field name="old_marks"/>
+                                    <field name="new_marks"/>
+                                    <field name="delta"/>
+                                    <field name="changed_by_id"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── 2. List View ─────────────────────────────────────────────────── -->
+    <record id="education_exam_result_view_list" model="ir.ui.view">
+        <field name="name">education.exam.result.list</field>
+        <field name="model">education.exam.result</field>
+        <field name="arch" type="xml">
+            <list string="Exam Results" duplicate="0"
+                  decoration-success="pass_fail == 'pass'"
+                  decoration-danger="pass_fail == 'fail'"
+                  decoration-muted="pass_fail == 'absent'">
+                <field name="exam_id" optional="hide"/>
+                <field name="student_name"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="marks_obtained"/>
+                <field name="max_marks"/>
+                <field name="percentage" string="Percentage (%)"/>
+                <field name="grade"/>
+                <field name="grade_point" optional="show"/>
+                <field name="pass_fail" widget="badge"
+                       decoration-success="pass_fail == 'pass'"
+                       decoration-danger="pass_fail == 'fail'"
+                       decoration-warning="pass_fail == 'absent'"/>
+                <field name="rank"/>
+                <field name="published_at" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'published'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── 3. Search View ───────────────────────────────────────────────── -->
+    <record id="education_exam_result_view_search" model="ir.ui.view">
+        <field name="name">education.exam.result.search</field>
+        <field name="model">education.exam.result</field>
+        <field name="arch" type="xml">
+            <search string="Search Results">
+                <field name="student_name"/>
+                <field name="subject_id"/>
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <separator/>
+                <filter string="Pass" name="pass" domain="[('pass_fail', '=', 'pass')]"/>
+                <filter string="Fail" name="fail" domain="[('pass_fail', '=', 'fail')]"/>
+                <filter string="Absent" name="absent" domain="[('pass_fail', '=', 'absent')]"/>
+                <separator/>
+                <filter string="Published" name="published"
+                        domain="[('state', '=', 'published')]"/>
+                <group>
+                    <filter string="Exam" name="groupby_exam"
+                            context="{'group_by': 'exam_id'}"/>
+                    <filter string="Class" name="groupby_class"
+                            context="{'group_by': 'class_id'}"/>
+                    <filter string="Subject" name="groupby_subject"
+                            context="{'group_by': 'subject_id'}"/>
+                    <filter string="Grade" name="groupby_grade"
+                            context="{'group_by': 'grade'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── 4. Action ────────────────────────────────────────────────────── -->
+    <record id="education_exam_result_action" model="ir.actions.act_window">
+        <field name="name">Exam Results</field>
+        <field name="res_model">education.exam.result</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="education_exam_result_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No results yet</p>
+        </field>
+    </record>
+
+ </odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Hostel root menu under the Education ERP root -->
+    <menuitem
+        id="menu_education_hostel_root"
+        name="Hostel"
+        sequence="15"
+        groups="education_security.group_education_admin,education_security.group_education_accountant,education_security.group_education_hostel_warden"/>
+
+    <menuitem
+        id="menu_hostel_dashboard"
+        name="Dashboard"
+        parent="menu_education_hostel_root"
+        action="action_education_hostel_dashboard"
+        sequence="1"/>
+
+    <menuitem
+        id="menu_hostel_config"
+        name="Configuration"
+        parent="menu_education_hostel_root"
+        sequence="100"/>
+
+    <menuitem
+        id="menu_hostel_properties"
+        name="Properties"
+        parent="menu_hostel_config"
+        action="education_hostel_property_action"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_hostel_room_types"
+        name="Room Types"
+        parent="menu_hostel_config"
+        action="action_education_hostel_room_types"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_hostel_room_amenities"
+        name="Amenities"
+        parent="menu_hostel_config"
+        action="action_education_hostel_room_amenities"
+        sequence="25"/>
+    <menuitem
+        id="menu_hostel_rooms"
+        name="Rooms"
+        parent="menu_education_hostel_root"
+        action="action_education_hostel_room"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_hostel_allocations"
+        name="Allocations"
+        parent="menu_education_hostel_root"
+        action="action_education_hostel_allocation"
+        sequence="40"/>
+    <menuitem
+        id="menu_hostel_invoices"
+        name="Hostel Fees"
+        parent="menu_education_hostel_root"
+        action="account_move_action_hostel_invoices"
+        sequence="50"/>
+ </odoo>

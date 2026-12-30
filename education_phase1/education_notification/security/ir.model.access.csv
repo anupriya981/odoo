@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+education_notification.access_edu_notification,access_edu_notification,education_notification.model_edu_notification,education_core.group_education_admin,1,1,1,1
+education_notification.access_edu_notification_scheduler,access_edu_notification_scheduler,education_notification.model_edu_notification_scheduler,education_core.group_education_admin,1,1,1,1

@@ -1,0 +1,67 @@
+/* Shared by the Faculty and Admin dashboards. Add to your dashboard stylesheet (adjust colours to match your theme) */
+.o_edu_faculty_dashboard,
+.o_edu_admin_minimal {
+    .o_edu_header_actions {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    .o_edu_global_filters {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+
+        .o_edu_filter_field {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 0;
+            > span {
+                font-size: 11px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: .04em;
+                color: #64748b;
+            }
+            input, select {
+                height: 34px;
+                padding: 0 10px;
+                border: 1px solid #dbe1ee;
+                border-radius: 8px;
+                background: #fff;
+                font-size: 13px;
+                min-width: 130px;
+            }
+        }
+        .o_edu_filter_clear {
+            height: 34px;
+            width: 34px;
+            border: 1px solid #dbe1ee;
+            border-radius: 8px;
+            background: #fff;
+            color: #ef4444;
+            cursor: pointer;
+        }
+    }
+    .o_edu_range_filter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        input {
+            height: 30px;
+            padding: 0 8px;
+            border: 1px solid #dbe1ee;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        button {
+            border: 0;
+            background: transparent;
+            color: #ef4444;
+            cursor: pointer;
+        }
+    }
+}

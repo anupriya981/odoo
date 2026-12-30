@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- education.scholarship list view -->
+    <record id="education_scholarship_view_list" model="ir.ui.view">
+        <field name="name">education.scholarship.view.list</field>
+        <field name="model">education.scholarship</field>
+        <field name="arch" type="xml">
+            <list string="Scholarships">
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="scholarship_type"/>
+                <field name="amount"/>
+                <field name="available_scholarships"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'active'"
+                       decoration-danger="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- education.scholarship kanban view
+         One column per status. The scholarship name is coloured by type:
+         merit = amber, need = blue, sports = green, other = grey.
+         Status changes through the Open / Close buttons on the form, so
+         cards cannot be dragged between columns. -->
+    <record id="education_scholarship_view_kanban" model="ir.ui.view">
+        <field name="name">education.scholarship.view.kanban</field>
+        <field name="model">education.scholarship</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    records_draggable="false" quick_create="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    sample="1">
+                <field name="state"/>
+                <field name="scholarship_type"/>
+                <field name="amount"/>
+                <field name="available_scholarships"/>
+                <field name="application_count"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <templates>
+                    <t t-name="card">
+                        <t t-set="tone" t-value="{'merit': 'warning', 'need': 'info', 'sports': 'success', 'other': 'secondary'}[record.scholarship_type.raw_value]"/>
+                        <div t-attf-class="ps-2 border-start border-3 border-#{tone}">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <strong t-attf-class="fs-5 text-#{tone}"><field name="name"/></strong>
+                                <span t-attf-class="badge text-bg-#{tone}"><field name="scholarship_type"/></span>
+                            </div>
+                            <div class="text-muted small mb-1">
+                                <field name="academic_year_id"/>
+                            </div>
+                            <div class="mb-1">
+                                <i class="fa fa-money me-1 text-muted" title="Scholarship amount"/>
+                                <strong><field name="amount"/></strong>
+                                <span class="text-muted small ms-2" t-if="record.available_scholarships.raw_value">
+                                    <i class="fa fa-graduation-cap me-1" title="Number of available scholarships"/><t t-out="record.available_scholarships.raw_value"/> awards
+                                </span>
+                            </div>
+                            <div class="small mb-1" t-if="record.start_date.raw_value or record.end_date.raw_value">
+                                <i class="fa fa-calendar me-1 text-muted" title="Application window"/>
+                                <field name="start_date"/> → <field name="end_date"/>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <button name="action_view_applications" type="object" class="btn btn-sm btn-light border">
+                                    <i class="fa fa-file-text-o me-1" title="View Application"/><t t-out="record.application_count.raw_value"/> Applications
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- education.scholarship form view -->
+    <record id="education_scholarship_view_form" model="ir.ui.view">
+        <field name="name">education.scholarship.view.form</field>
+        <field name="model">education.scholarship</field>
+        <field name="arch" type="xml">
+            <form string="Scholarship">
+                <header>
+                    <button name="action_open_scholarship"
+                            string="Open Scholarship"
+                            type="object"
+                            class="oe_highlight"
+                            groups="education_core.group_education_admin"
+                            invisible="state != 'draft'"/>
+                    <button name="action_close_scholarship"
+                            string="Close Scholarship"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state != 'active'"
+                            groups="education_core.group_education_admin"
+                            confirm="Are you sure you want to close this scholarship? This action cannot be undone."/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,active,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_applications"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o"
+                                groups="education_core.group_education_admin,education_core.group_education_teacher">
+                            <field name="application_count" widget="statinfo" string="Applications"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Scholarship Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="academic_year_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="scholarship_type" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="available_scholarships" readonly="state != 'draft'"/>
+                            <field name="start_date" readonly="state != 'draft'"/>
+                            <field name="end_date"
+                                   invisible="state == 'draft'"
+                                   readonly="state != 'active'"
+                                   required="state == 'active'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"
+                                   placeholder="Enter details about this scholarship..."
+                                   readonly="state == 'closed'"/>
+                        </page>
+                        <page string="Eligibility Criteria" name="eligibility_criteria">
+                            <field name="eligibility_ids">
+                                <list string="Eligibility Criteria">
+                                    <field name="criteria_id"/>
+                                    <field name="operator"/>
+                                    <field name="value"/>
+                                    <field name="is_require_document" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- education.scholarship search view -->
+    <record id="education_scholarship_view_search" model="ir.ui.view">
+        <field name="name">education.scholarship.view.search</field>
+        <field name="model">education.scholarship</field>
+        <field name="arch" type="xml">
+            <search string="Search Scholarships">
+                <field name="name" string="Scholarship"/>
+                <field name="academic_year_id"/>
+                <field name="scholarship_type"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="filter_merit" string="Merit-based" domain="[('scholarship_type', '=', 'merit')]"/>
+                <filter name="filter_need" string="Need-based" domain="[('scholarship_type', '=', 'need')]"/>
+                <filter name="filter_sports" string="Sports" domain="[('scholarship_type', '=', 'sports')]"/>
+                <group>
+                    <filter name="group_by_academic_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_by_scholarship_type" string="Scholarship Type" context="{'group_by': 'scholarship_type'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- education.scholarship action -->
+    <record id="action_education_scholarship" model="ir.actions.act_window">
+        <field name="name">Scholarships</field>
+        <field name="res_model">education.scholarship</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="education_scholarship_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Scholarship Program
+            </p>
+        </field>
+    </record>
+
+ </odoo>

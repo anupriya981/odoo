@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+    <t t-name="my_widget_module.MyTextField">
+        <div class="o_my_text_field">
+            <label>Custom OWL Phone Widget</label>
+
+            <input
+                type="text"
+                class="form-control"
+                t-att-value="props.record.data[props.name] || ''"
+                t-on-input="onInput"
+            />
+        </div>
+    </t>
+</templates>

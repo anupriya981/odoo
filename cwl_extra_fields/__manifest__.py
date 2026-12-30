@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "CWL Product Extra Fields",
+    "version": "19.0.1.0",
+    "category": "Inventory/Product",
+    "summary": "Adds extra product fields like default pricelist, size, location, and timestamps",
+    "depends": ["product", "sale_management", "purchase", "product_expiry", "stock", "hr", "point_of_sale"],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/res_country.xml",
+        "views/product_template_views.xml",
+        "views/product_pricelist_views.xml",
+        "views/pricelist_rule_views.xml",
+        "views/stock_location_views.xml",
+        "views/stock_picking_views.xml",
+        "views/sale_order_views.xml",
+        "views/res_partner_views.xml",
+        "views/hr_employee_views.xml",
+        "wizard/pos_sync_wizard_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+    "license": "LGPL-3",
+}

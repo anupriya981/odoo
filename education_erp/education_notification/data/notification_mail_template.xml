@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="notification_mail_template"
+            model="mail.template">
+ 
+        <field name="name">Institution - General Notification</field>
+        <field name="model_id" ref="education_notification.model_edu_notification"/>
+        <field name="subject">{{ object.subject_id }}</field>
+        <field name="email_to">{{ ','.join(object.to_partner_ids.mapped('email')) }}</field>
+        <field name="email_cc">{{ ','.join(object.to_cc_partner_ids.mapped('email')) }}</field>
+        <field name="email_from">
+            {{ user.email_formatted or user.login }}
+        </field>
+        <field name="body_html"><![CDATA[
+            <t t-set="institution"
+               t-value="object.env.company.id"/>
+            <t t-out="object.body"/>
+            <div height="25px">
+            <hr/>
+            <t t-if="institution">
+                <p>
+                    <t t-if="institution.name">
+                        <t t-esc="institution.name"/>
+                    </t>
+                    <t t-if="institution.address">
+                        <br/><t t-esc="institution.address"/>
+                    </t>
+                    <t t-if="institution.city">
+                        <br/><t t-esc="institution.city"/>
+                    </t>
+                    <t t-if="institution.state_id">
+                        <t t-if="institution.city">, </t>
+                        <t t-esc="institution.state_id.name"/>
+                    </t>
+                    <t t-if="institution.phone">
+                        <br/>Phone: <t t-esc="institution.phone"/>
+                    </t>
+                    <t t-if="institution.email">
+                        <br/>Email: <t t-esc="institution.email"/>
+                    </t>
+                    <t t-if="institution.website">
+                        <br/>Website: <t t-esc="institution.website"/>
+                    </t>
+                </p>
+            </t>
+        ]]></field>
+        <field name="lang">{{ object.env.user.lang }}</field>
+        <field name="auto_delete" eval="False"/>
+    </record>
+ </odoo>

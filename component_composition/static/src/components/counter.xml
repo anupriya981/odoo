@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template>
+    <t t-name="my_module.Counter">
+    <div class="border p-2">
+        <p>Count: <t t-esc="state.count"/></p>
+        <button t-on-click="increment">
+            Increment
+        </button>
+    </div>
+</t>
+
+</template>

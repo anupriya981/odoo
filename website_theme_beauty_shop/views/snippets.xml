@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Snippet Header / Category in Editor -->
+    <template id="snippets" inherit_id="website.snippets" name="Beauty Snippets">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="website_theme_beauty_shop.s_beauty_hero" t-thumbnail="/website_theme_beauty_shop/static/src/img/fav.png" string="Beauty Hero" group="intro"/>
+        </xpath>
+    </template>
+
+    <!-- Snippet Template -->
+    <template id="s_beauty_hero" name="Beauty Hero Snippet">
+        <section class="hero s_beauty_hero pt80 pb80">
+            <div class="container-xl">
+                <div class="hero-grid">
+                    <!-- Left: Headline -->
+                    <div class="hero-cell cell-text">
+                        <span class="mini-eyebrow">— The Essentials</span>
+                        <h1 class="hero-title">
+                            <span>Beauty</span>
+                            <span>inspired by</span>
+                            <span>Real Life.</span>
+                        </h1>
+                        <p class="hero-sub">Made using clean, non-toxic ingredients, our products are designed for everyone.</p>
+                        <a href="/shop" class="btn-routine">
+                            <span>Shop the Collection</span>
+                            <span class="arrow-chip"><i class="bi bi-arrow-up-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

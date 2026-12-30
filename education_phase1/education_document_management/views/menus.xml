@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- education_core shows a "contact the developers" placeholder for this
+         feature until the module is installed. Now that education_document_management
+         is installed, hide it: the menus below take over. -->
+    <menuitem id="education_core.menu_education_documents_placeholder"
+              name="Documents"
+              parent="education_core.menu_education_student"
+              sequence="40"
+              active="0"/>
+
+
+    <!-- Expiry Report — lives in Enrollments ▸ Reporting (menu defined in
+         education_core). The old "Documents" parent menu was removed. -->
+    <menuitem
+        id="education_document_menu_expiring"
+        name="Expiry Report"
+        parent="education_core.menu_education_student_reporting"
+        action="education_document_management.education_document_action_expiring"
+        sequence="30"
+        groups="education_core.group_education_admin,education_core.group_education_admission_officer"/>
+
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level "Documents" parent -->
+    <menuitem
+        id="menu_education_documents_root"
+        name="Documents"
+        parent="education_config.menu_education_student"
+        sequence="60"
+        groups="education_security.group_education_admin,education_security.group_education_admission_officer"/>
+
+    <!-- Document Expiry Dashboard -->
+    <menuitem
+        id="education_document_menu_expiring"
+        name="Expiry Dashboard"
+        parent="menu_education_documents_root"
+        action="education_document_management.education_document_action_expiring"
+        sequence="10"
+        groups="education_security.group_education_admin,education_security.group_education_admission_officer"/>
+
+ </odoo>

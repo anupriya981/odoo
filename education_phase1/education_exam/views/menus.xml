@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- education_core shows a "contact the developers" placeholder for this
+         feature until the module is installed. Now that education_exam
+         is installed, hide it: the menus below take over. -->
+    <menuitem id="education_core.menu_education_exam_placeholder"
+              name="Examinations"
+              parent="education_core.menu_education_root"
+              sequence="4"
+              active="0"/>
+
+    <!--
+        education_exam — Menu structure
+        Hangs under the root Education menu defined in education_core.
+    -->
+
+    <!-- ── Examinations top-level submenu ─────────────────────────────── -->
+    <menuitem
+        id="menu_education_exam_root"
+        name="Examinations"
+        sequence="25"
+        groups="education_core.group_education_admin,education_core.group_education_admission_officer,education_core.group_education_teacher,education_core.group_education_accountant,education_core.group_education_hostel_warden"/>
+
+    <!-- Exam Schedule -->
+    <menuitem
+        id="menu_education_exam"
+        name="Exam Schedule"
+        parent="menu_education_exam_root"
+        action="education_exam_action"
+        sequence="10"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <!-- Results -->
+    <menuitem
+        id="menu_education_exam_result"
+        name="Results"
+        parent="menu_education_exam_root"
+        action="education_exam_result_action"
+        sequence="20"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <!-- Revaluation Requests (Replaces Enter Marks) -->
+    <menuitem
+        id="menu_education_exam_reevaluation"
+        name="Revaluation Requests"
+        parent="menu_education_exam_root"
+        action="education_exam_reevaluation_request_action"
+        sequence="30"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+    <menuitem
+        id="menu_education_exam_invoices"
+        name="Exam Fees"
+        parent="menu_education_exam_root"
+        action="account_move_action_exam_fee"
+        sequence="30"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <!-- ── Configuration ─────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_education_exam_config"
+        name="Configuration"
+        parent="menu_education_exam_root"
+        sequence="90"
+        groups="education_core.group_education_admin"/>
+
+    <!-- Grading Systems -->
+    <menuitem
+        id="menu_education_exam_grade_system"
+        name="Grading Systems"
+        parent="menu_education_exam_config"
+        action="education_exam_grade_system_action"
+        sequence="10"
+        groups="education_core.group_education_admin"/>
+
+    <!-- ── Reporting ─────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_education_exam_reports"
+        name="Reporting"
+        parent="menu_education_exam_root"
+        sequence="80"
+        groups="education_core.group_education_admin,education_core.group_education_teacher,education_core.group_education_accountant"/>
+
+    <menuitem
+        id="menu_education_exam_report_result"
+        name="Result Analysis"
+        parent="menu_education_exam_reports"
+        action="education_exam_report_result_action"
+        sequence="10"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <menuitem
+        id="menu_education_exam_report_student"
+        name="Student Performance"
+        parent="menu_education_exam_reports"
+        action="education_exam_report_student_action"
+        sequence="20"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <menuitem
+        id="menu_education_exam_report_reevaluation"
+        name="Re-evaluation Analysis"
+        parent="menu_education_exam_reports"
+        action="education_exam_reevaluation_analysis_action"
+        sequence="30"
+        groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+
+    <menuitem
+        id="menu_education_exam_report_fee"
+        name="Exam Fee Collection"
+        parent="menu_education_exam_reports"
+        action="education_exam_report_fee_action"
+        sequence="40"
+        groups="education_core.group_education_admin,education_core.group_education_accountant"/>
+
+<!--    Reporting view-->
+    <menuitem
+        id="menu_analytics_exam"
+        name="Exam Pass Rate"
+        parent="education_core.menu_education_analytics_root"
+        action="education_analytics_exam_pass_rate_action"
+        sequence="40"
+    />
+
+ </odoo>

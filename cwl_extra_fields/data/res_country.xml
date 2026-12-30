@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_country_rodrigues" model="res.country">
+        <field name="name">Rodrigues</field>
+        <field name="code">RD</field>
+    </record>
+</odoo>

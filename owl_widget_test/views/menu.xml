@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_owl_widget_test" model="ir.actions.client">
+        <field name="name">OWL Widget Test Action</field>
+        <field name="tag">owl_widget_test.dashboard</field>
+    </record>
+
+    <menuitem id="menu_owl_widget_test_root" name="OWL Widgets Test" sequence="10"/>
+
+    <menuitem id="menu_owl_widget_test_dashboard" name="Dashboard" parent="menu_owl_widget_test_root" action="action_owl_widget_test" sequence="1"/>
+</odoo>

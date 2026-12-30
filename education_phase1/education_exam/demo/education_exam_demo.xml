@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Exam 1: Closed Unit Test (August 2026) -->
+    <record id="exam_closed_unit_test_1" model="education.exam">
+        <field name="name">First Continuous Assessment (Unit Test 1) 2026-2027</field>
+        <field name="exam_type">unit_test</field>
+        <field name="state">closed</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="grade_system_id" ref="grade_system_standard_letter"/>
+        <field name="date_from">2026-08-18</field>
+        <field name="date_to">2026-08-22</field>
+        <field name="published_at">2026-08-28 10:00:00</field>
+        <field name="class_ids" eval="[(6, 0, [
+            ref('education_core.class_btech_cse_a_2025'),
+            ref('education_core.class_bca_a_2025')
+        ])]"/>
+        <field name="notes">Continuous Assessment 1 covering Units I and II syllabus. Duration: 2 hours per paper.</field>
+        <field name="subject_line_ids" eval="[
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dsa'),
+                'exam_date': '2026-08-18',
+                'exam_time': 9.5,
+                'duration_hours': 2.0,
+                'max_marks': 50.0,
+                'pass_marks': 25.0,
+                'classroom_id': ref('education_core.classroom_101')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dbms'),
+                'exam_date': '2026-08-20',
+                'exam_time': 9.5,
+                'duration_hours': 2.0,
+                'max_marks': 50.0,
+                'pass_marks': 25.0,
+                'classroom_id': ref('education_core.classroom_102')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_c_prog'),
+                'exam_date': '2026-08-22',
+                'exam_time': 9.5,
+                'duration_hours': 2.0,
+                'max_marks': 50.0,
+                'pass_marks': 25.0,
+                'classroom_id': ref('education_core.classroom_101')
+            })
+        ]"/>
+    </record>
+
+    <!-- Exam 2: Results Published MBA Mid-Term (Mid-September 2026, 10-Point Scale) -->
+    <record id="exam_published_mba_midterm" model="education.exam">
+        <field name="name">MBA Professional Mid-Term Examination 2026-2027</field>
+        <field name="exam_type">mid_term</field>
+        <field name="state">result_published</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="grade_system_id" ref="grade_system_10_point"/>
+        <field name="date_from">2026-09-10</field>
+        <field name="date_to">2026-09-16</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+        <field name="class_ids" eval="[(6, 0, [
+            ref('education_core.class_mba_a_2025')
+        ])]"/>
+        <field name="notes">Mid-Term evaluation for MBA Semester 1 cohorts. Grading based on 10-Point University Scale.</field>
+        <field name="subject_line_ids" eval="[
+            (0, 0, {
+                'subject_id': ref('education_core.subject_fin_acct'),
+                'exam_date': '2026-09-10',
+                'exam_time': 10.0,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 40.0,
+                'classroom_id': ref('education_core.classroom_201')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_marketing'),
+                'exam_date': '2026-09-12',
+                'exam_time': 10.0,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 40.0,
+                'classroom_id': ref('education_core.classroom_201')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_org_behavior'),
+                'exam_date': '2026-09-15',
+                'exam_time': 10.0,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 40.0,
+                'classroom_id': ref('education_core.classroom_202')
+            })
+        ]"/>
+    </record>
+
+    <!-- Exam 3: Valuation State B.Tech Mid-Term (Late September 2026) -->
+    <record id="exam_valuation_btech_midterm" model="education.exam">
+        <field name="name">B.Tech CSE Mid-Semester Examination 2026-2027</field>
+        <field name="exam_type">mid_term</field>
+        <field name="state">valuation</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="grade_system_id" ref="grade_system_standard_letter"/>
+        <field name="date_from">2026-09-22</field>
+        <field name="date_to">2026-09-28</field>
+        <field name="class_ids" eval="[(6, 0, [
+            ref('education_core.class_btech_cse_a_2025')
+        ])]"/>
+        <field name="notes">Mid-Semester theory exams completed; answer papers currently under departmental valuation.</field>
+        <field name="subject_line_ids" eval="[
+            (0, 0, {
+                'subject_id': ref('education_core.subject_os'),
+                'exam_date': '2026-09-22',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_101')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_cn'),
+                'exam_date': '2026-09-25',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_101')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_se'),
+                'exam_date': '2026-09-28',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_102')
+            })
+        ]"/>
+    </record>
+
+    <!-- Exam 4: Ongoing Examination (Late September - Early October 2026) -->
+    <record id="exam_ongoing_practical" model="education.exam">
+        <field name="name">Autumn Practical Laboratory Assessment 2026</field>
+        <field name="exam_type">practical</field>
+        <field name="state">ongoing</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="grade_system_id" ref="grade_system_standard_letter"/>
+        <field name="date_from">2026-09-29</field>
+        <field name="date_to">2026-10-04</field>
+        <field name="class_ids" eval="[(6, 0, [
+            ref('education_core.class_btech_cse_a_2025'),
+            ref('education_core.class_bca_a_2025')
+        ])]"/>
+        <field name="notes">Hands-on lab examination in progress. External examiners assigned to CS Lab 1 and 2.</field>
+        <field name="subject_line_ids" eval="[
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dsa'),
+                'exam_date': '2026-09-29',
+                'exam_time': 13.5,
+                'duration_hours': 3.0,
+                'max_marks': 50.0,
+                'pass_marks': 25.0,
+                'classroom_id': ref('education_core.classroom_lab_cs1')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dbms'),
+                'exam_date': '2026-10-01',
+                'exam_time': 13.5,
+                'duration_hours': 3.0,
+                'max_marks': 50.0,
+                'pass_marks': 25.0,
+                'classroom_id': ref('education_core.classroom_lab_cs2')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_web_tech'),
+                'exam_date': '2026-10-03',
+                'exam_time': 13.5,
+                'duration_hours': 3.0,
+                'max_marks': 50.0,
+                'pass_marks': 25.0,
+                'classroom_id': ref('education_core.classroom_lab_cs1')
+            })
+        ]"/>
+    </record>
+
+    <!-- Exam 5: Scheduled Examination (Paid Exam with Fee & Hall Ticket, November 2026) -->
+    <record id="exam_scheduled_paid_supplementary" model="education.exam">
+        <field name="name">University Supplementary &amp; Improvement Examination November 2026</field>
+        <field name="exam_type">supplementary</field>
+        <field name="state">scheduled</field>
+        <field name="is_paid_exam" eval="True"/>
+        <field name="exam_fee">750.0</field>
+        <field name="hall_ticket" eval="True"/>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="grade_system_id" ref="grade_system_standard_letter"/>
+        <field name="date_from">2026-11-15</field>
+        <field name="date_to">2026-11-20</field>
+        <field name="class_ids" eval="[(6, 0, [
+            ref('education_core.class_btech_cse_a_2025'),
+            ref('education_core.class_mba_a_2025'),
+            ref('education_core.class_bca_a_2025')
+        ])]"/>
+        <field name="registered_enrollment_ids" eval="[(6, 0, [
+            ref('education_core.enrollment_carlos_santana'),
+            ref('education_core.enrollment_david_miller')
+        ])]"/>
+        <field name="notes">Special re-sit and score improvement session. Hall tickets issued upon fee clearance.</field>
+        <field name="subject_line_ids" eval="[
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dsa'),
+                'exam_date': '2026-11-15',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_seminar_1')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_fin_acct'),
+                'exam_date': '2026-11-17',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_seminar_1')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_c_prog'),
+                'exam_date': '2026-11-19',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_seminar_1')
+            })
+        ]"/>
+    </record>
+
+    <!-- Exam 6: Draft Examination (Upcoming Winter End-Semester, December 2026) -->
+    <record id="exam_draft_winter_final" model="education.exam">
+        <field name="name">Winter End-Semester Final Examination 2026-2027</field>
+        <field name="exam_type">final</field>
+        <field name="state">draft</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="grade_system_id" ref="grade_system_standard_letter"/>
+        <field name="date_from">2026-12-10</field>
+        <field name="date_to">2026-12-22</field>
+        <field name="class_ids" eval="[(6, 0, [
+            ref('education_core.class_btech_cse_a_2025'),
+            ref('education_core.class_mba_a_2025'),
+            ref('education_core.class_bca_a_2025')
+        ])]"/>
+        <field name="notes">End-Semester Final Examination. Students must report 30 minutes before exam time. Electronic devices are strictly forbidden.</field>
+        <field name="subject_line_ids" eval="[
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dsa'),
+                'exam_date': '2026-12-10',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_101')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_os'),
+                'exam_date': '2026-12-12',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_101')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_dbms'),
+                'exam_date': '2026-12-15',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_102')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_fin_acct'),
+                'exam_date': '2026-12-17',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_201')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_marketing'),
+                'exam_date': '2026-12-19',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_201')
+            }),
+            (0, 0, {
+                'subject_id': ref('education_core.subject_se'),
+                'exam_date': '2026-12-22',
+                'exam_time': 9.5,
+                'duration_hours': 3.0,
+                'max_marks': 100.0,
+                'pass_marks': 50.0,
+                'classroom_id': ref('education_core.classroom_102')
+            })
+        ]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Exam Seating Plans (education.exam.seating)                    -->
+    <!-- ================================================================= -->
+
+    <!-- Seating: Closed Unit Test 1 -->
+    <record id="seating_ut1_john_doe" model="education.exam.seating">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="seat_no">1</field>
+    </record>
+
+    <record id="seating_ut1_sophia_chen" model="education.exam.seating">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="seat_no">2</field>
+    </record>
+
+    <record id="seating_ut1_carlos_santana" model="education.exam.seating">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="classroom_id" ref="education_core.classroom_102"/>
+        <field name="seat_no">1</field>
+    </record>
+
+    <!-- Seating: MBA Mid-Term Examination -->
+    <record id="seating_mba_jane_smith" model="education.exam.seating">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="classroom_id" ref="education_core.classroom_201"/>
+        <field name="seat_no">1</field>
+    </record>
+
+    <record id="seating_mba_david_miller" model="education.exam.seating">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="classroom_id" ref="education_core.classroom_201"/>
+        <field name="seat_no">2</field>
+    </record>
+
+    <!-- Seating: B.Tech Mid-Term Valuation Exam -->
+    <record id="seating_val_john_doe" model="education.exam.seating">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="seat_no">11</field>
+    </record>
+
+    <record id="seating_val_sophia_chen" model="education.exam.seating">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="seat_no">12</field>
+    </record>
+
+    <!-- Seating: Ongoing Practical Exam -->
+    <record id="seating_ong_john_doe" model="education.exam.seating">
+        <field name="exam_id" ref="exam_ongoing_practical"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="classroom_id" ref="education_core.classroom_lab_cs1"/>
+        <field name="seat_no">1</field>
+    </record>
+
+    <record id="seating_ong_sophia_chen" model="education.exam.seating">
+        <field name="exam_id" ref="exam_ongoing_practical"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="classroom_id" ref="education_core.classroom_lab_cs1"/>
+        <field name="seat_no">2</field>
+    </record>
+
+    <record id="seating_ong_carlos_santana" model="education.exam.seating">
+        <field name="exam_id" ref="exam_ongoing_practical"/>
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="classroom_id" ref="education_core.classroom_lab_cs1"/>
+        <field name="seat_no">3</field>
+    </record>
+
+    <!-- Seating: Scheduled Paid Supplementary Exam -->
+    <record id="seating_supp_carlos_santana" model="education.exam.seating">
+        <field name="exam_id" ref="exam_scheduled_paid_supplementary"/>
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="classroom_id" ref="education_core.classroom_seminar_1"/>
+        <field name="seat_no">5</field>
+    </record>
+
+    <record id="seating_supp_david_miller" model="education.exam.seating">
+        <field name="exam_id" ref="exam_scheduled_paid_supplementary"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="classroom_id" ref="education_core.classroom_seminar_1"/>
+        <field name="seat_no">6</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Invigilator Assignments (education.exam.invigilator)           -->
+    <!-- Dates must fall strictly between date_from and date_to of exam    -->
+    <!-- ================================================================= -->
+
+    <!-- Invigilators: Closed Unit Test 1 -->
+    <record id="invig_ut1_alan_turing" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="faculty_id" ref="education_core.faculty_alan_turing"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="date">2026-08-18</field>
+        <field name="subject">Data Structures &amp; Algorithms</field>
+        <field name="notes">Chief Hall Invigilator</field>
+    </record>
+
+    <record id="invig_ut1_ada_lovelace" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="faculty_id" ref="education_core.faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="education_core.classroom_102"/>
+        <field name="date">2026-08-20</field>
+        <field name="subject">Database Management Systems</field>
+        <field name="notes">Invigilator</field>
+    </record>
+
+    <record id="invig_ut1_james_watt" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="faculty_id" ref="education_core.faculty_james_watt"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="date">2026-08-22</field>
+        <field name="subject">C Programming</field>
+        <field name="notes">Invigilator</field>
+    </record>
+
+    <!-- Invigilators: MBA Mid-Term Examination -->
+    <record id="invig_mba_peter_drucker" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="faculty_id" ref="education_core.faculty_peter_drucker"/>
+        <field name="classroom_id" ref="education_core.classroom_201"/>
+        <field name="date">2026-09-10</field>
+        <field name="subject">Financial Accounting</field>
+        <field name="notes">Lead Invigilator</field>
+    </record>
+
+    <record id="invig_mba_philip_kotler" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="faculty_id" ref="education_core.faculty_philip_kotler"/>
+        <field name="classroom_id" ref="education_core.classroom_201"/>
+        <field name="date">2026-09-12</field>
+        <field name="subject">Marketing Management</field>
+        <field name="notes">Invigilator</field>
+    </record>
+
+    <record id="invig_mba_peter_drucker_ob" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="faculty_id" ref="education_core.faculty_peter_drucker"/>
+        <field name="classroom_id" ref="education_core.classroom_202"/>
+        <field name="date">2026-09-15</field>
+        <field name="subject">Organizational Behavior</field>
+        <field name="notes">Invigilator</field>
+    </record>
+
+    <!-- Invigilators: Valuation State B.Tech Mid-Term -->
+    <record id="invig_val_alan_turing" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="faculty_id" ref="education_core.faculty_alan_turing"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="date">2026-09-22</field>
+        <field name="subject">Operating Systems</field>
+    </record>
+
+    <record id="invig_val_ada_lovelace" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="faculty_id" ref="education_core.faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="education_core.classroom_101"/>
+        <field name="date">2026-09-25</field>
+        <field name="subject">Computer Networks</field>
+    </record>
+
+    <!-- Invigilators: Ongoing Practical Exam -->
+    <record id="invig_ong_alan_turing" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_ongoing_practical"/>
+        <field name="faculty_id" ref="education_core.faculty_alan_turing"/>
+        <field name="classroom_id" ref="education_core.classroom_lab_cs1"/>
+        <field name="date">2026-09-29</field>
+        <field name="subject">DSA Lab Examination</field>
+        <field name="notes">Lab Superintendent</field>
+    </record>
+
+    <record id="invig_ong_ada_lovelace" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_ongoing_practical"/>
+        <field name="faculty_id" ref="education_core.faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="education_core.classroom_lab_cs2"/>
+        <field name="date">2026-10-01</field>
+        <field name="subject">DBMS Lab Examination</field>
+        <field name="notes">Lab Invigilator</field>
+    </record>
+
+    <!-- Invigilators: Scheduled Supplementary Exam -->
+    <record id="invig_supp_james_watt" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_scheduled_paid_supplementary"/>
+        <field name="faculty_id" ref="education_core.faculty_james_watt"/>
+        <field name="classroom_id" ref="education_core.classroom_seminar_1"/>
+        <field name="date">2026-11-15</field>
+        <field name="subject">Data Structures Supplementary</field>
+    </record>
+
+    <record id="invig_supp_peter_drucker" model="education.exam.invigilator">
+        <field name="exam_id" ref="exam_scheduled_paid_supplementary"/>
+        <field name="faculty_id" ref="education_core.faculty_peter_drucker"/>
+        <field name="classroom_id" ref="education_core.classroom_seminar_1"/>
+        <field name="date">2026-11-17</field>
+        <field name="subject">Financial Accounting Supplementary</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Exam Fee Invoices (account.move) for Paid Examination          -->
+    <!-- ================================================================= -->
+
+    <!-- Carlos Santana: Supplementary Exam Fee (Posted) -->
+    <record id="invoice_exam_carlos_santana" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_carlos_santana"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">exam_fee</field>
+        <field name="exam_id" ref="exam_scheduled_paid_supplementary"/>
+        <field name="invoice_date">2026-09-25</field>
+        <field name="invoice_date_due">2026-10-10</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'name': 'Supplementary Examination Fee — November 2026',
+            'quantity': 1,
+            'price_unit': 750.0
+        })]"/>
+    </record>
+
+    <!-- David Miller: Supplementary Exam Fee (Draft) -->
+    <record id="invoice_exam_david_miller" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_david_miller"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">exam_fee</field>
+        <field name="exam_id" ref="exam_scheduled_paid_supplementary"/>
+        <field name="invoice_date">2026-09-28</field>
+        <field name="invoice_date_due">2026-10-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'name': 'Supplementary Examination Fee — November 2026',
+            'quantity': 1,
+            'price_unit': 750.0
+        })]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. Post Selected Exam Fee Invoices via action_post                 -->
+    <!-- ================================================================= -->
+    <function model="account.move" name="action_post">
+        <value eval="[
+            ref('invoice_exam_carlos_santana')
+        ]"/>
+    </function>
+
+    <!-- ================================================================= -->
+    <!-- 6. Exam Results (education.exam.result)                           -->
+    <!-- Computed fields: percentage, grade, grade_point, grade_remarks,   -->
+    <!--                  pass_fail, rank, display_name                    -->
+    <!-- ================================================================= -->
+
+    <!-- Results: Closed Unit Test 1 (Standard Letter Grade Scale) -->
+    <record id="result_ut1_john_doe_dsa" model="education.exam.result">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="subject_id" ref="education_core.subject_dsa"/>
+        <field name="marks_obtained">44.0</field>
+        <field name="max_marks">50.0</field>
+        <field name="pass_marks">25.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-08-28 10:00:00</field>
+    </record>
+
+    <record id="result_ut1_sophia_chen_dsa" model="education.exam.result">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="subject_id" ref="education_core.subject_dsa"/>
+        <field name="marks_obtained">48.0</field>
+        <field name="max_marks">50.0</field>
+        <field name="pass_marks">25.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-08-28 10:00:00</field>
+    </record>
+
+    <record id="result_ut1_john_doe_dbms" model="education.exam.result">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="subject_id" ref="education_core.subject_dbms"/>
+        <field name="marks_obtained">42.0</field>
+        <field name="max_marks">50.0</field>
+        <field name="pass_marks">25.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-08-28 10:00:00</field>
+    </record>
+
+    <record id="result_ut1_sophia_chen_dbms" model="education.exam.result">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="subject_id" ref="education_core.subject_dbms"/>
+        <field name="marks_obtained">47.0</field>
+        <field name="max_marks">50.0</field>
+        <field name="pass_marks">25.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-08-28 10:00:00</field>
+    </record>
+
+    <record id="result_ut1_carlos_santana_c_prog" model="education.exam.result">
+        <field name="exam_id" ref="exam_closed_unit_test_1"/>
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="subject_id" ref="education_core.subject_c_prog"/>
+        <field name="marks_obtained">38.0</field>
+        <field name="max_marks">50.0</field>
+        <field name="pass_marks">25.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-08-28 10:00:00</field>
+    </record>
+
+    <!-- Results: MBA Mid-Term Examination (10-Point CGPA Scale) -->
+    <record id="result_mba_jane_smith_fin" model="education.exam.result">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="subject_id" ref="education_core.subject_fin_acct"/>
+        <field name="marks_obtained">92.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">40.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+    </record>
+
+    <record id="result_mba_david_miller_fin" model="education.exam.result">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="subject_id" ref="education_core.subject_fin_acct"/>
+        <field name="marks_obtained">84.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">40.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+    </record>
+
+    <record id="result_mba_jane_smith_mktg" model="education.exam.result">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="subject_id" ref="education_core.subject_marketing"/>
+        <field name="marks_obtained">88.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">40.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+    </record>
+
+    <record id="result_mba_david_miller_mktg" model="education.exam.result">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="subject_id" ref="education_core.subject_marketing"/>
+        <field name="marks_obtained">78.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">40.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+    </record>
+
+    <record id="result_mba_jane_smith_ob" model="education.exam.result">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="subject_id" ref="education_core.subject_org_behavior"/>
+        <field name="marks_obtained">91.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">40.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+    </record>
+
+    <record id="result_mba_david_miller_ob" model="education.exam.result">
+        <field name="exam_id" ref="exam_published_mba_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="subject_id" ref="education_core.subject_org_behavior"/>
+        <field name="marks_obtained">68.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">40.0</field>
+        <field name="state">published</field>
+        <field name="published_at">2026-09-25 15:00:00</field>
+    </record>
+
+    <!-- Results: Valuation State B.Tech Mid-Term (Draft Results being evaluated) -->
+    <record id="result_val_john_doe_os" model="education.exam.result">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="subject_id" ref="education_core.subject_os"/>
+        <field name="marks_obtained">78.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">50.0</field>
+        <field name="state">draft</field>
+    </record>
+
+    <record id="result_val_sophia_chen_os" model="education.exam.result">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="subject_id" ref="education_core.subject_os"/>
+        <field name="marks_obtained">95.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">50.0</field>
+        <field name="state">draft</field>
+    </record>
+
+    <record id="result_val_john_doe_cn" model="education.exam.result">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="subject_id" ref="education_core.subject_cn"/>
+        <field name="marks_obtained">72.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">50.0</field>
+        <field name="state">draft</field>
+    </record>
+
+    <record id="result_val_sophia_chen_cn" model="education.exam.result">
+        <field name="exam_id" ref="exam_valuation_btech_midterm"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="subject_id" ref="education_core.subject_cn"/>
+        <field name="marks_obtained">91.0</field>
+        <field name="max_marks">100.0</field>
+        <field name="pass_marks">50.0</field>
+        <field name="state">draft</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 7. Result Change History Log (education.exam.result.history)      -->
+    <!-- Demonstrates audit trail tracking for mark modifications          -->
+    <!-- ================================================================= -->
+    <record id="history_mba_david_miller_ob" model="education.exam.result.history">
+        <field name="result_id" ref="result_mba_david_miller_ob"/>
+        <field name="old_marks">64.0</field>
+        <field name="new_marks">68.0</field>
+        <field name="change_date">2026-09-26 11:30:00</field>
+        <field name="changed_by_id" ref="base.user_admin"/>
+        <field name="reason">Mark revision after re-totaling verification for Section B question 4.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 8. Student Revaluation Requests (education.exam.reevaluation.request) -->
+    <!-- Sequence-generated name; must not reference closed exams         -->
+    <!-- ================================================================= -->
+
+    <!-- Pending Revaluation Request -->
+    <record id="reeval_request_david_miller_mktg" model="education.exam.reevaluation.request">
+        <field name="result_id" ref="result_mba_david_miller_mktg"/>
+        <field name="state">pending</field>
+        <field name="request_date">2026-09-27 14:00:00</field>
+        <field name="reason">Requesting re-check of Case Study valuation in question 3 as key strategic recommendations were thoroughly addressed.</field>
+    </record>
+
+    <!-- Approved & Re-evaluated Request -->
+    <record id="reeval_request_david_miller_ob" model="education.exam.reevaluation.request">
+        <field name="result_id" ref="result_mba_david_miller_ob"/>
+        <field name="state">revaluated</field>
+        <field name="request_date">2026-09-25 16:30:00</field>
+        <field name="review_date">2026-09-26 11:00:00</field>
+        <field name="reviewed_by_id" ref="base.user_admin"/>
+        <field name="reason">Discrepancy observed between marks tally on answer booklet cover sheet and question breakdown inside.</field>
+        <field name="admin_notes">Approved for re-checking by Subject Expert Prof. Peter Drucker. Re-totaling verified: 4 additional marks credited.</field>
+    </record>
+
+ </odoo>

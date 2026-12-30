@@ -1,0 +1,1414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="base.main_company" model="res.company">
+        <field name="name">My Institution</field>
+        <field name="short_name">EDU</field>
+        <field name="institution_type">university</field>
+        <field name="timezone">UTC</field>
+        <field name="branding_color">#1F3864</field>
+        <field name="branding_color_secondary">#2E75B6</field>
+        <field name="academic_year_start_month">7</field>
+        <field name="working_days">5</field>
+        <field name="max_periods_per_day">8</field>
+        <field name="currency_id" ref="base.USD"/>
+    </record>
+    <!-- ── Academic Year 2024-2025 (Previous Year) ───────────────────── -->
+    <record id="academic_year_2024_2025" model="education.academic.year">
+        <field name="name">2024-2025</field>
+        <field name="code">AY2425</field>
+        <field name="date_start">2024-06-01</field>
+        <field name="date_end">2025-05-31</field>
+        <field name="sequence">10</field>
+        <field name="is_current" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="notes">Academic Year 2024-2025 (Previous Academic Year).</field>
+    </record>
+
+    <!-- ── Academic Year 2025-2026 (Previous Year) ───────────────────── -->
+    <record id="academic_year_2025_2026" model="education.academic.year">
+        <field name="name">2025-2026</field>
+        <field name="code">AY2526</field>
+        <field name="date_start">2025-06-01</field>
+        <field name="date_end">2026-05-31</field>
+        <field name="sequence">20</field>
+        <field name="is_current" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="notes">Academic Year 2025-2026 (Previous Academic Year).</field>
+    </record>
+
+    <!-- ── Academic Year 2026-2027 (Current Active Year) ─────────────── -->
+    <record id="academic_year_2026_2027" model="education.academic.year">
+        <field name="name">2026-2027</field>
+        <field name="code">AY2627</field>
+        <field name="date_start">2026-06-01</field>
+        <field name="date_end">2027-03-31</field>
+        <field name="sequence">30</field>
+        <field name="is_current" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="notes">Academic Year 2026-2027 (Current Active Academic Year).</field>
+    </record>
+
+    <!-- ── Academic Year 2027-2028 (Upcoming Year) ───────────────────── -->
+    <record id="academic_year_2027_2028" model="education.academic.year">
+        <field name="name">2027-2028</field>
+        <field name="code">AY2728</field>
+        <field name="date_start">2027-06-01</field>
+        <field name="date_end">2028-03-31</field>
+        <field name="sequence">40</field>
+        <field name="is_current" eval="False"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="notes">Academic Year 2027-2028 (Upcoming Academic Year / Future Admissions).</field>
+    </record>
+    <!-- ================================================================= -->
+    <!-- 1. Physical Facilities / Classrooms & Labs (education.classroom)   -->
+    <!-- ================================================================= -->
+    <record id="classroom_101" model="education.classroom">
+        <field name="room_no">101</field>
+        <field name="block">Block A</field>
+        <field name="floor">1st Floor</field>
+        <field name="capacity">60</field>
+        <field name="room_type" ref="type_classroom"/>
+    </record>
+
+    <record id="classroom_102" model="education.classroom">
+        <field name="room_no">102</field>
+        <field name="block">Block A</field>
+        <field name="floor">1st Floor</field>
+        <field name="capacity">60</field>
+        <field name="room_type" ref="type_classroom"/>
+    </record>
+
+    <record id="classroom_103" model="education.classroom">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="room_no">103</field>
+        <field name="block">Block A</field>
+        <field name="floor">1st Floor</field>
+        <field name="capacity">60</field>
+        <field name="room_type" ref="type_classroom"/>
+    </record>
+
+    <record id="classroom_201" model="education.classroom">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="room_no">201</field>
+        <field name="block">Block B</field>
+        <field name="floor">2nd Floor</field>
+        <field name="capacity">50</field>
+        <field name="room_type" ref="type_classroom"/>
+
+    </record>
+
+    <record id="classroom_202" model="education.classroom">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="room_no">202</field>
+        <field name="block">Block B</field>
+        <field name="floor">2nd Floor</field>
+        <field name="capacity">50</field>
+        <field name="room_type" ref="type_classroom"/>
+    </record>
+
+    <record id="classroom_lab_cs1" model="education.classroom">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="room_no">CS-LAB-1</field>
+        <field name="block">Block B</field>
+        <field name="floor">Ground Floor</field>
+        <field name="capacity">40</field>
+        <field name="room_type" ref="type_lab"/>
+    </record>
+
+    <record id="classroom_lab_cs2" model="education.classroom">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="room_no">CS-LAB-2</field>
+        <field name="block">Block B</field>
+        <field name="floor">Ground Floor</field>
+        <field name="capacity">40</field>
+        <field name="room_type" ref="type_lab"/>
+    </record>
+
+    <record id="classroom_seminar_1" model="education.classroom">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="room_no">SEM-HALL-1</field>
+        <field name="block">Block C</field>
+        <field name="floor">2nd Floor</field>
+        <field name="capacity">120</field>
+        <field name="room_type" ref="type_seminar"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Academic Departments (education.department)                    -->
+    <!-- ================================================================= -->
+    <record id="dept_cse" model="education.department">
+        <field name="name">Computer Science &amp; Engineering</field>
+        <field name="code">CSE</field>
+        <field name="sequence">10</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="description">Department of Computer Science and Engineering offering undergraduate and postgraduate
+            programs.
+        </field>
+    </record>
+
+    <record id="dept_mbs" model="education.department">
+        <field name="name">Management &amp; Business Studies</field>
+        <field name="code">MBS</field>
+        <field name="sequence">20</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="description">Department of Management offering business administration, finance, and leadership
+            programs.
+        </field>
+    </record>
+
+    <record id="dept_me" model="education.department">
+        <field name="name">Mechanical Engineering</field>
+        <field name="code">ME</field>
+        <field name="sequence">30</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="description">Department of Mechanical Engineering specializing in robotics, thermodynamics, and
+            manufacturing.
+        </field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Faculty Members & Qualifications (hr.employee)                  -->
+    <!-- Note: faculty_id is omitted so it is auto-generated via sequence  -->
+    <!-- ================================================================= -->
+    <record id="faculty_alan_turing" model="hr.employee">
+        <field name="name">Dr. Alan Turing</field>
+        <field name="is_faculty" eval="True"/>
+        <field name="designation">Professor &amp; Head</field>
+        <field name="edu_department_id" ref="dept_cse"/>
+        <field name="specialization">Algorithms &amp; Artificial Intelligence</field>
+        <field name="edu_employment_type">permanent</field>
+        <field name="blood_group">o+</field>
+        <field name="work_email">alan.turing@education.example.com</field>
+        <field name="work_phone">+1 555-0101</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="qual_turing_phd" model="education.faculty.qualification">
+        <field name="faculty_id" ref="faculty_alan_turing"/>
+        <field name="degree">phd</field>
+        <field name="field_of_study">Computer Science</field>
+        <field name="institution">Cambridge University</field>
+        <field name="year_obtained">2010</field>
+        <field name="grade">Distinction</field>
+    </record>
+
+    <record id="faculty_ada_lovelace" model="hr.employee">
+        <field name="name">Prof. Ada Lovelace</field>
+        <field name="is_faculty" eval="True"/>
+        <field name="designation">Associate Professor</field>
+        <field name="edu_department_id" ref="dept_cse"/>
+        <field name="specialization">Database Systems &amp; Software Architecture</field>
+        <field name="edu_employment_type">permanent</field>
+        <field name="blood_group">a+</field>
+        <field name="work_email">ada.lovelace@education.example.com</field>
+        <field name="work_phone">+1 555-0102</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="qual_lovelace_master" model="education.faculty.qualification">
+        <field name="faculty_id" ref="faculty_ada_lovelace"/>
+        <field name="degree">master</field>
+        <field name="field_of_study">Information Systems</field>
+        <field name="institution">Oxford University</field>
+        <field name="year_obtained">2014</field>
+        <field name="grade">First Class</field>
+    </record>
+
+    <record id="faculty_peter_drucker" model="hr.employee">
+        <field name="name">Dr. Peter Drucker</field>
+        <field name="is_faculty" eval="True"/>
+        <field name="designation">Professor &amp; Head</field>
+        <field name="edu_department_id" ref="dept_mbs"/>
+        <field name="specialization">Strategic Management &amp; Organizational Behavior</field>
+        <field name="edu_employment_type">permanent</field>
+        <field name="blood_group">b+</field>
+        <field name="work_email">peter.drucker@education.example.com</field>
+        <field name="work_phone">+1 555-0103</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="qual_drucker_phd" model="education.faculty.qualification">
+        <field name="faculty_id" ref="faculty_peter_drucker"/>
+        <field name="degree">phd</field>
+        <field name="field_of_study">Business Economics</field>
+        <field name="institution">Harvard Business School</field>
+        <field name="year_obtained">2008</field>
+        <field name="grade">Distinction</field>
+    </record>
+
+    <record id="faculty_philip_kotler" model="hr.employee">
+        <field name="name">Prof. Philip Kotler</field>
+        <field name="is_faculty" eval="True"/>
+        <field name="designation">Professor</field>
+        <field name="edu_department_id" ref="dept_mbs"/>
+        <field name="specialization">Marketing Management &amp; Financial Planning</field>
+        <field name="edu_employment_type">permanent</field>
+        <field name="blood_group">ab+</field>
+        <field name="work_email">philip.kotler@education.example.com</field>
+        <field name="work_phone">+1 555-0104</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="qual_kotler_master" model="education.faculty.qualification">
+        <field name="faculty_id" ref="faculty_philip_kotler"/>
+        <field name="degree">master</field>
+        <field name="field_of_study">Marketing &amp; Finance</field>
+        <field name="institution">University of Chicago</field>
+        <field name="year_obtained">2012</field>
+        <field name="grade">Distinction</field>
+    </record>
+
+    <record id="faculty_james_watt" model="hr.employee">
+        <field name="name">Dr. James Watt</field>
+        <field name="is_faculty" eval="True"/>
+        <field name="designation">Professor &amp; Head</field>
+        <field name="edu_department_id" ref="dept_me"/>
+        <field name="specialization">Thermodynamics &amp; Machine Design</field>
+        <field name="edu_employment_type">permanent</field>
+        <field name="blood_group">o-</field>
+        <field name="work_email">james.watt@education.example.com</field>
+        <field name="work_phone">+1 555-0105</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="qual_watt_phd" model="education.faculty.qualification">
+        <field name="faculty_id" ref="faculty_james_watt"/>
+        <field name="degree">phd</field>
+        <field name="field_of_study">Mechanical Engineering</field>
+        <field name="institution">Imperial College London</field>
+        <field name="year_obtained">2011</field>
+        <field name="grade">Distinction</field>
+    </record>
+
+    <!-- Set Department Heads now that Faculty records exist -->
+    <record id="dept_cse" model="education.department">
+        <field name="head_id" ref="faculty_alan_turing"/>
+    </record>
+    <record id="dept_mbs" model="education.department">
+        <field name="head_id" ref="faculty_peter_drucker"/>
+    </record>
+    <record id="dept_me" model="education.department">
+        <field name="head_id" ref="faculty_james_watt"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Academic Programs (education.program)                          -->
+    <!-- ================================================================= -->
+    <record id="program_btech_cse" model="education.program">
+        <field name="name">Bachelor of Technology in Computer Science &amp; Engineering</field>
+        <field name="code">BTECH-CSE</field>
+        <field name="degree_type">bachelor</field>
+        <field name="duration_years">4</field>
+        <field name="semesters_per_year">2</field>
+        <field name="sequence">10</field>
+        <field name="department_id" ref="dept_cse"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="eligibility">Higher Secondary (10+2) with Physics, Chemistry, and Mathematics (min. 60%
+            aggregate).
+        </field>
+    </record>
+
+    <record id="program_mtech_cse" model="education.program">
+        <field name="name">Master of Technology in Computer Science &amp; Engineering</field>
+        <field name="code">MTECH-CSE</field>
+        <field name="degree_type">master</field>
+        <field name="duration_years">2</field>
+        <field name="semesters_per_year">2</field>
+        <field name="sequence">15</field>
+        <field name="department_id" ref="dept_cse"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="eligibility">B.Tech / B.E. in CSE / IT with minimum 60% marks and valid GATE score.</field>
+    </record>
+
+    <record id="program_bca" model="education.program">
+        <field name="name">Bachelor of Computer Applications</field>
+        <field name="code">BCA</field>
+        <field name="degree_type">bachelor</field>
+        <field name="duration_years">3</field>
+        <field name="semesters_per_year">2</field>
+        <field name="sequence">18</field>
+        <field name="department_id" ref="dept_cse"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="eligibility">Higher Secondary (10+2) in any stream with Mathematics / Computer Application (min.
+            50%).
+        </field>
+    </record>
+
+    <record id="program_mba" model="education.program">
+        <field name="name">Master of Business Administration</field>
+        <field name="code">MBA</field>
+        <field name="degree_type">master</field>
+        <field name="duration_years">2</field>
+        <field name="semesters_per_year">2</field>
+        <field name="sequence">20</field>
+        <field name="department_id" ref="dept_mbs"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="eligibility">Bachelor's degree in any discipline with minimum 55% aggregate and valid entrance
+            score.
+        </field>
+    </record>
+
+    <record id="program_bba" model="education.program">
+        <field name="name">Bachelor of Business Administration</field>
+        <field name="code">BBA</field>
+        <field name="degree_type">bachelor</field>
+        <field name="duration_years">3</field>
+        <field name="semesters_per_year">2</field>
+        <field name="sequence">25</field>
+        <field name="department_id" ref="dept_mbs"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="eligibility">Higher Secondary (10+2) in any stream with minimum 50% aggregate.</field>
+    </record>
+
+    <record id="program_btech_me" model="education.program">
+        <field name="name">Bachelor of Technology in Mechanical Engineering</field>
+        <field name="code">BTECH-ME</field>
+        <field name="degree_type">bachelor</field>
+        <field name="duration_years">4</field>
+        <field name="semesters_per_year">2</field>
+        <field name="sequence">30</field>
+        <field name="department_id" ref="dept_me"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="eligibility">Higher Secondary (10+2) with Mathematics and Physics.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. Subjects / Courses (education.subject)                         -->
+    <!-- ================================================================= -->
+
+    <!-- B.Tech CSE Subjects -->
+    <record id="subject_dsa" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Data Structures &amp; Algorithms</field>
+        <field name="code">CS201</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="subject_os" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Operating Systems</field>
+        <field name="code">CS202</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="subject_dbms" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Database Management Systems</field>
+        <field name="code">CS203</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="subject_cn" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Computer Networks</field>
+        <field name="code">CS204</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="subject_se" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Software Engineering</field>
+        <field name="code">CS205</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- BCA Subjects -->
+    <record id="subject_c_prog" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Programming in C &amp; C++</field>
+        <field name="code">BCA101</field>
+        <field name="program_id" ref="program_bca"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="subject_web_tech" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Web Technologies &amp; JavaScript</field>
+        <field name="code">BCA102</field>
+        <field name="program_id" ref="program_bca"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- MBA Subjects -->
+    <record id="subject_mgmt_econ" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Managerial Economics</field>
+        <field name="code">MB101</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="subject_org_behavior" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Organizational Behavior</field>
+        <field name="code">MB102</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="subject_fin_acct" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Financial Accounting &amp; Reporting</field>
+        <field name="code">MB103</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="subject_marketing" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Marketing Management</field>
+        <field name="code">MB104</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- BBA Subjects -->
+    <record id="subject_principles_mgmt" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Principles of Management</field>
+        <field name="code">BBA101</field>
+        <field name="program_id" ref="program_bba"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="subject_biz_comm" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Business Communication</field>
+        <field name="code">BBA102</field>
+        <field name="program_id" ref="program_bba"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- B.Tech ME Subjects -->
+    <record id="subject_thermo" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Engineering Thermodynamics</field>
+        <field name="code">ME201</field>
+        <field name="program_id" ref="program_btech_me"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="subject_fluid_mech" model="education.subject">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="name">Fluid Mechanics</field>
+        <field name="code">ME202</field>
+        <field name="program_id" ref="program_btech_me"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 6. Classes / Sections (education.class)                           -->
+    <!-- ================================================================= -->
+    <record id="class_btech_cse_a_2025" model="education.class">
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="section">A</field>
+        <field name="capacity">60</field>
+        <field name="class_teacher_id" ref="faculty_alan_turing"/>
+        <field name="notes">B.Tech Computer Science 2026-2027 — Section A</field>
+    </record>
+
+    <record id="class_btech_cse_b_2025" model="education.class">
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="section">B</field>
+        <field name="capacity">60</field>
+        <field name="class_teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="notes">B.Tech Computer Science 2026-2027 — Section B</field>
+    </record>
+
+    <record id="class_bca_a_2025" model="education.class">
+        <field name="program_id" ref="program_bca"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="section">A</field>
+        <field name="capacity">50</field>
+        <field name="class_teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="notes">BCA 2026-2027 — Section A</field>
+    </record>
+
+    <record id="class_mba_a_2025" model="education.class">
+        <field name="program_id" ref="program_mba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="section">A</field>
+        <field name="capacity">50</field>
+        <field name="class_teacher_id" ref="faculty_peter_drucker"/>
+        <field name="notes">MBA Cohort 2026-2027 — Section A</field>
+    </record>
+
+    <record id="class_bba_a_2025" model="education.class">
+        <field name="program_id" ref="program_bba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="section">A</field>
+        <field name="capacity">50</field>
+        <field name="class_teacher_id" ref="faculty_philip_kotler"/>
+        <field name="notes">BBA Cohort 2026-2027 — Section A</field>
+    </record>
+
+    <record id="class_btech_me_a_2025" model="education.class">
+        <field name="program_id" ref="program_btech_me"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="section">A</field>
+        <field name="capacity">60</field>
+        <field name="class_teacher_id" ref="faculty_james_watt"/>
+        <field name="notes">B.Tech Mechanical Engineering 2026-2027 — Section A</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 7. Timetables & Period Slots (education.timetable)                 -->
+    <!-- ================================================================= -->
+
+    <!-- ── Timetable 1: B.Tech CSE Section A ──────────────────────────── -->
+    <record id="timetable_btech_cse_a" model="education.timetable">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="class_id" ref="class_btech_cse_a_2025"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="state">published</field>
+        <field name="effective_from">2026-06-01</field>
+        <field name="effective_to">2027-03-31</field>
+        <field name="notes">Regular Weekly Timetable for B.Tech CSE Section A (2026-2027).</field>
+    </record>
+
+    <!-- Monday Slots -->
+    <record id="slot_mon_p1_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_dsa"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_mon_p2_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_os"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_mon_p3_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">3</field>
+        <field name="start_time">11.0</field>
+        <field name="end_time">11.75</field>
+        <field name="subject_id" ref="subject_dbms"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_lab_cs1"/>
+    </record>
+
+    <record id="slot_mon_p4_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">4</field>
+        <field name="start_time">12.0</field>
+        <field name="end_time">12.75</field>
+        <field name="subject_id" ref="subject_cn"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <!-- Tuesday Slots -->
+    <record id="slot_tue_p1_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">1</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_os"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_tue_p2_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">1</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_dsa"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_tue_p3_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">1</field>
+        <field name="period_no">3</field>
+        <field name="start_time">11.0</field>
+        <field name="end_time">11.75</field>
+        <field name="subject_id" ref="subject_se"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <!-- Wednesday Slots -->
+    <record id="slot_wed_p1_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">2</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_cn"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_wed_p2_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">2</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_dbms"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <!-- Thursday Slots -->
+    <record id="slot_thu_p1_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">3</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_dsa"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_thu_p2_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">3</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_se"/>
+        <field name="teacher_id" ref="faculty_alan_turing"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <!-- Friday Slots -->
+    <record id="slot_fri_p1_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">4</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_os"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_101"/>
+    </record>
+
+    <record id="slot_fri_p2_cse_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_btech_cse_a"/>
+        <field name="weekday">4</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_dbms"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_lab_cs1"/>
+    </record>
+
+    <!-- ── Timetable 2: MBA Section A ─────────────────────────────────── -->
+    <record id="timetable_mba_a" model="education.timetable">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="class_id" ref="class_mba_a_2025"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="state">published</field>
+        <field name="effective_from">2026-06-01</field>
+        <field name="effective_to">2027-03-31</field>
+        <field name="notes">Weekly Timetable for MBA Section A (2026-2027).</field>
+    </record>
+
+    <!-- MBA Monday Slots -->
+    <record id="slot_mon_p1_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_mgmt_econ"/>
+        <field name="teacher_id" ref="faculty_peter_drucker"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <record id="slot_mon_p2_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_org_behavior"/>
+        <field name="teacher_id" ref="faculty_peter_drucker"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <record id="slot_mon_p3_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">3</field>
+        <field name="start_time">11.0</field>
+        <field name="end_time">11.75</field>
+        <field name="subject_id" ref="subject_marketing"/>
+        <field name="teacher_id" ref="faculty_philip_kotler"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <!-- MBA Tuesday Slots -->
+    <record id="slot_tue_p1_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">1</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_fin_acct"/>
+        <field name="teacher_id" ref="faculty_philip_kotler"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <record id="slot_tue_p2_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">1</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_mgmt_econ"/>
+        <field name="teacher_id" ref="faculty_peter_drucker"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <!-- MBA Wednesday Slots -->
+    <record id="slot_wed_p1_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">2</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_marketing"/>
+        <field name="teacher_id" ref="faculty_philip_kotler"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <record id="slot_wed_p2_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">2</field>
+        <field name="period_no">2</field>
+        <field name="start_time">10.0</field>
+        <field name="end_time">10.75</field>
+        <field name="subject_id" ref="subject_org_behavior"/>
+        <field name="teacher_id" ref="faculty_peter_drucker"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <!-- MBA Thursday Slots -->
+    <record id="slot_thu_p1_mba_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_mba_a"/>
+        <field name="weekday">3</field>
+        <field name="period_no">1</field>
+        <field name="start_time">9.0</field>
+        <field name="end_time">9.75</field>
+        <field name="subject_id" ref="subject_fin_acct"/>
+        <field name="teacher_id" ref="faculty_philip_kotler"/>
+        <field name="classroom_id" ref="classroom_102"/>
+    </record>
+
+    <!-- ── Timetable 3: BCA Section A ─────────────────────────────────── -->
+    <record id="timetable_bca_a" model="education.timetable">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="class_id" ref="class_bca_a_2025"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="state">published</field>
+        <field name="effective_from">2026-06-01</field>
+        <field name="effective_to">2027-03-31</field>
+        <field name="notes">Weekly Timetable for BCA Section A (2026-2027).</field>
+    </record>
+
+    <!-- BCA Monday Slots (Uses Ada Lovelace at P4 / Room 103 without clash) -->
+    <record id="slot_mon_p4_bca_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_bca_a"/>
+        <field name="weekday">0</field>
+        <field name="period_no">4</field>
+        <field name="start_time">12.0</field>
+        <field name="end_time">12.75</field>
+        <field name="subject_id" ref="subject_c_prog"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_103"/>
+    </record>
+
+    <!-- BCA Tuesday Slots -->
+    <record id="slot_tue_p3_bca_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_bca_a"/>
+        <field name="weekday">1</field>
+        <field name="period_no">3</field>
+        <field name="start_time">11.0</field>
+        <field name="end_time">11.75</field>
+        <field name="subject_id" ref="subject_web_tech"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_lab_cs2"/>
+    </record>
+
+    <!-- BCA Wednesday Slots -->
+    <record id="slot_wed_p3_bca_a" model="education.timetable.slot">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="timetable_id" ref="timetable_bca_a"/>
+        <field name="weekday">2</field>
+        <field name="period_no">3</field>
+        <field name="start_time">11.0</field>
+        <field name="end_time">11.75</field>
+        <field name="subject_id" ref="subject_c_prog"/>
+        <field name="teacher_id" ref="faculty_ada_lovelace"/>
+        <field name="classroom_id" ref="classroom_lab_cs2"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 8. Student Admission Applications (education.application)         -->
+    <!-- Note: admission_no is omitted so it is auto-generated via sequence-->
+    <!-- ================================================================= -->
+
+    <!-- Application 1: John Doe (B.Tech CSE - To be approved & enrolled) -->
+    <record id="application_john_doe" model="education.application">
+        <field name="first_name">John</field>
+        <field name="last_name">Doe</field>
+        <field name="date_of_birth">2006-03-15</field>
+        <field name="gender">male</field>
+        <field name="blood_group">b+</field>
+        <field name="email">john.doe@example.com</field>
+        <field name="phone">+1 555-0201</field>
+        <field name="address">123 Campus Avenue</field>
+        <field name="city">Boston</field>
+        <field name="zip_code">02115</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">St. Xavier Senior Secondary School</field>
+        <field name="last_qualification">12th Standard Science</field>
+        <field name="last_percentage">88.50</field>
+        <field name="guardian_name">Robert Doe</field>
+        <field name="guardian_relation">father</field>
+        <field name="guardian_phone">+1 555-0202</field>
+        <field name="guardian_occupation">Civil Engineer</field>
+    </record>
+
+    <!-- Application 2: Sophia Chen (B.Tech CSE - To be approved & enrolled) -->
+    <record id="application_sophia_chen" model="education.application">
+        <field name="first_name">Sophia</field>
+        <field name="last_name">Chen</field>
+        <field name="date_of_birth">2006-07-20</field>
+        <field name="gender">female</field>
+        <field name="blood_group">a+</field>
+        <field name="email">sophia.chen@example.com</field>
+        <field name="phone">+1 555-0203</field>
+        <field name="address">88 Tech Ridge Way</field>
+        <field name="city">San Jose</field>
+        <field name="zip_code">95112</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">Cupertino STEM Academy</field>
+        <field name="last_qualification">High School Diploma (Physics &amp; Math)</field>
+        <field name="last_percentage">92.00</field>
+        <field name="guardian_name">Wei Chen</field>
+        <field name="guardian_relation">father</field>
+        <field name="guardian_phone">+1 555-0204</field>
+        <field name="guardian_occupation">Software Architect</field>
+    </record>
+
+    <!-- Application 3: Alex Ray (B.Tech CSE - Draft) -->
+    <record id="application_alex_ray" model="education.application">
+        <field name="first_name">Alex</field>
+        <field name="last_name">Ray</field>
+        <field name="date_of_birth">2006-11-05</field>
+        <field name="gender">other</field>
+        <field name="blood_group">o+</field>
+        <field name="email">alex.ray@example.com</field>
+        <field name="phone">+1 555-0205</field>
+        <field name="address">789 Park Street</field>
+        <field name="city">Seattle</field>
+        <field name="zip_code">98101</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">draft</field>
+        <field name="last_school">Westlake High School</field>
+        <field name="last_qualification">High School Diploma</field>
+        <field name="last_percentage">79.50</field>
+    </record>
+
+    <!-- Application 4: Liam Gallagher (B.Tech CSE - Submitted) -->
+    <record id="application_liam_gallagher" model="education.application">
+        <field name="first_name">Liam</field>
+        <field name="last_name">Gallagher</field>
+        <field name="date_of_birth">2006-05-12</field>
+        <field name="gender">male</field>
+        <field name="blood_group">ab+</field>
+        <field name="email">liam.gallagher@example.com</field>
+        <field name="phone">+1 555-0206</field>
+        <field name="address">42 Manchester Road</field>
+        <field name="city">Austin</field>
+        <field name="zip_code">78701</field>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">Austin Senior High</field>
+        <field name="last_qualification">12th Standard Science</field>
+        <field name="last_percentage">84.20</field>
+        <field name="guardian_name">Thomas Gallagher</field>
+        <field name="guardian_relation">father</field>
+        <field name="guardian_phone">+1 555-0207</field>
+    </record>
+
+    <!-- Application 5: Jane Smith (MBA - To be approved & enrolled) -->
+    <record id="application_jane_smith" model="education.application">
+        <field name="first_name">Jane</field>
+        <field name="last_name">Smith</field>
+        <field name="date_of_birth">2005-08-22</field>
+        <field name="gender">female</field>
+        <field name="blood_group">a+</field>
+        <field name="email">jane.smith@example.com</field>
+        <field name="phone">+1 555-0208</field>
+        <field name="address">456 University Boulevard</field>
+        <field name="city">Chicago</field>
+        <field name="zip_code">60601</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">Northwestern University</field>
+        <field name="last_qualification">Bachelor of Commerce (Honours)</field>
+        <field name="last_percentage">82.00</field>
+        <field name="guardian_name">Helen Smith</field>
+        <field name="guardian_relation">mother</field>
+        <field name="guardian_phone">+1 555-0209</field>
+        <field name="guardian_occupation">Chartered Accountant</field>
+    </record>
+
+    <!-- Application 6: David Miller (MBA - To be approved & enrolled) -->
+    <record id="application_david_miller" model="education.application">
+        <field name="first_name">David</field>
+        <field name="last_name">Miller</field>
+        <field name="date_of_birth">2004-12-10</field>
+        <field name="gender">male</field>
+        <field name="blood_group">b-</field>
+        <field name="email">david.miller@example.com</field>
+        <field name="phone">+1 555-0210</field>
+        <field name="address">10 Michigan Avenue</field>
+        <field name="city">Chicago</field>
+        <field name="zip_code">60611</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">University of Illinois</field>
+        <field name="last_qualification">B.A. Economics</field>
+        <field name="last_percentage">86.40</field>
+        <field name="guardian_name">Arthur Miller</field>
+        <field name="guardian_relation">father</field>
+        <field name="guardian_phone">+1 555-0211</field>
+    </record>
+
+    <!-- Application 7: Emily Watson (MBA - Submitted) -->
+    <record id="application_emily_watson" model="education.application">
+        <field name="first_name">Emily</field>
+        <field name="last_name">Watson</field>
+        <field name="date_of_birth">2005-04-18</field>
+        <field name="gender">female</field>
+        <field name="blood_group">o+</field>
+        <field name="email">emily.watson@example.com</field>
+        <field name="phone">+1 555-0212</field>
+        <field name="address">210 Madison Avenue</field>
+        <field name="city">New York</field>
+        <field name="zip_code">10016</field>
+        <field name="program_id" ref="program_mba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">NYU Stern</field>
+        <field name="last_qualification">Bachelor of Business Studies</field>
+        <field name="last_percentage">85.00</field>
+    </record>
+
+    <!-- Application 8: Carlos Santana (BCA - To be approved & enrolled) -->
+    <record id="application_carlos_santana" model="education.application">
+        <field name="first_name">Carlos</field>
+        <field name="last_name">Santana</field>
+        <field name="date_of_birth">2006-09-30</field>
+        <field name="gender">male</field>
+        <field name="blood_group">a-</field>
+        <field name="email">carlos.santana@example.com</field>
+        <field name="phone">+1 555-0213</field>
+        <field name="address">55 Mission District</field>
+        <field name="city">San Francisco</field>
+        <field name="zip_code">94110</field>
+        <field name="program_id" ref="program_bca"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">Mission High School</field>
+        <field name="last_qualification">High School Diploma</field>
+        <field name="last_percentage">81.00</field>
+        <field name="guardian_name">Maria Santana</field>
+        <field name="guardian_relation">mother</field>
+        <field name="guardian_phone">+1 555-0214</field>
+    </record>
+
+    <!-- Application 9: Priya Sharma (BCA - Submitted) -->
+    <record id="application_priya_sharma" model="education.application">
+        <field name="first_name">Priya</field>
+        <field name="last_name">Sharma</field>
+        <field name="date_of_birth">2006-02-14</field>
+        <field name="gender">female</field>
+        <field name="blood_group">b+</field>
+        <field name="email">priya.sharma@example.com</field>
+        <field name="phone">+1 555-0215</field>
+        <field name="address">340 Sunnyvale Avenue</field>
+        <field name="city">Sunnyvale</field>
+        <field name="zip_code">94086</field>
+        <field name="program_id" ref="program_bca"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">submitted</field>
+        <field name="last_school">Fremont Senior Secondary</field>
+        <field name="last_qualification">12th Standard</field>
+        <field name="last_percentage">89.00</field>
+    </record>
+
+    <!-- Application 10: Lucas Silva (BBA - Draft) -->
+    <record id="application_lucas_silva" model="education.application">
+        <field name="first_name">Lucas</field>
+        <field name="last_name">Silva</field>
+        <field name="date_of_birth">2006-06-25</field>
+        <field name="gender">male</field>
+        <field name="blood_group">o+</field>
+        <field name="email">lucas.silva@example.com</field>
+        <field name="phone">+1 555-0216</field>
+        <field name="address">77 practical Ocean Drive</field>
+        <field name="city">Miami</field>
+        <field name="zip_code">33139</field>
+        <field name="program_id" ref="program_bba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="state">draft</field>
+        <field name="last_school">Miami Beach High</field>
+        <field name="last_qualification">High School Diploma</field>
+        <field name="last_percentage">77.00</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 8b. Student Partners (res.partner) for Portal & Disbursals        -->
+    <!-- ================================================================= -->
+    <record id="partner_student_john_doe" model="res.partner">
+        <field name="name">John Doe</field>
+        <field name="email">john.doe@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_sophia_chen" model="res.partner">
+        <field name="name">Sophia Chen</field>
+        <field name="email">sophia.chen@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_jane_smith" model="res.partner">
+        <field name="name">Jane Smith</field>
+        <field name="email">jane.smith@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_david_miller" model="res.partner">
+        <field name="name">David Miller</field>
+        <field name="email">david.miller@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_carlos_santana" model="res.partner">
+        <field name="name">Carlos Santana</field>
+        <field name="email">carlos.santana@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 9. Student Enrollments (education.enrollment)                     -->
+    <!-- Note: enrollment_no is omitted so it is auto-generated via seq   -->
+    <!-- ================================================================= -->
+
+    <!-- Enrollment 1: John Doe in B.Tech CSE Section A -->
+    <record id="enrollment_john_doe" model="education.enrollment">
+        <field name="application_id" ref="application_john_doe"/>
+        <field name="student_partner_id" ref="partner_student_john_doe"/>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="class_id" ref="class_btech_cse_a_2025"/>
+        <field name="state">active</field>
+        <field name="enrollment_date">2026-06-01</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Enrollment 2: Sophia Chen in B.Tech CSE Section A -->
+    <record id="enrollment_sophia_chen" model="education.enrollment">
+        <field name="application_id" ref="application_sophia_chen"/>
+        <field name="student_partner_id" ref="partner_student_sophia_chen"/>
+        <field name="program_id" ref="program_btech_cse"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="class_id" ref="class_btech_cse_a_2025"/>
+        <field name="state">active</field>
+        <field name="enrollment_date">2026-06-01</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Enrollment 3: Jane Smith in MBA Section A -->
+    <record id="enrollment_jane_smith" model="education.enrollment">
+        <field name="application_id" ref="application_jane_smith"/>
+        <field name="student_partner_id" ref="partner_student_jane_smith"/>
+        <field name="program_id" ref="program_mba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="class_id" ref="class_mba_a_2025"/>
+        <field name="state">active</field>
+        <field name="enrollment_date">2026-06-01</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Enrollment 4: David Miller in MBA Section A -->
+    <record id="enrollment_david_miller" model="education.enrollment">
+        <field name="application_id" ref="application_david_miller"/>
+        <field name="student_partner_id" ref="partner_student_david_miller"/>
+        <field name="program_id" ref="program_mba"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="class_id" ref="class_mba_a_2025"/>
+        <field name="state">active</field>
+        <field name="enrollment_date">2026-06-01</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Enrollment 5: Carlos Santana in BCA Section A -->
+    <record id="enrollment_carlos_santana" model="education.enrollment">
+        <field name="application_id" ref="application_carlos_santana"/>
+        <field name="student_partner_id" ref="partner_student_carlos_santana"/>
+        <field name="program_id" ref="program_bca"/>
+        <field name="academic_year_id" ref="academic_year_2026_2027"/>
+        <field name="class_id" ref="class_bca_a_2025"/>
+        <field name="state">active</field>
+        <field name="enrollment_date">2026-06-01</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 10. Update Enrolled Applications to Approved State                -->
+    <!-- ================================================================= -->
+    <record id="application_john_doe" model="education.application">
+        <field name="state">approved</field>
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+    </record>
+
+    <record id="application_sophia_chen" model="education.application">
+        <field name="state">approved</field>
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+    </record>
+
+    <record id="application_jane_smith" model="education.application">
+        <field name="state">approved</field>
+        <field name="enrollment_id" ref="enrollment_jane_smith"/>
+    </record>
+
+    <record id="application_david_miller" model="education.application">
+        <field name="state">approved</field>
+        <field name="enrollment_id" ref="enrollment_david_miller"/>
+    </record>
+
+    <record id="application_carlos_santana" model="education.application">
+        <field name="state">approved</field>
+        <field name="enrollment_id" ref="enrollment_carlos_santana"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 11. Student Leave Requests (education.leave.request)               -->
+    <!-- Stages: draft, submitted, approved, rejected                      -->
+    <!-- Note: reference is omitted so it is auto-generated via sequence   -->
+    <!-- ================================================================= -->
+
+    <!-- Leave 1: Approved Medical Leave for John Doe -->
+    <record id="leave_john_doe_medical" model="education.leave.request">
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+        <field name="leave_type">medical</field>
+        <field name="date_from">2026-09-08</field>
+        <field name="date_to">2026-09-09</field>
+        <field name="reason">Severe viral fever; prescribed medical rest for 2 days by family physician.</field>
+        <field name="state">approved</field>
+        <field name="approval_date">2026-09-07</field>
+    </record>
+
+    <!-- Leave 2: Submitted Event Leave for Sophia Chen -->
+    <record id="leave_sophia_chen_event" model="education.leave.request">
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+        <field name="leave_type">event</field>
+        <field name="date_from">2026-09-15</field>
+        <field name="date_to">2026-09-16</field>
+        <field name="reason">Selected to represent the university coding team at the National Collegiate Hackathon.
+        </field>
+        <field name="state">submitted</field>
+    </record>
+
+    <!-- Leave 3: Draft Personal Leave for Jane Smith -->
+    <record id="leave_jane_smith_personal" model="education.leave.request">
+        <field name="enrollment_id" ref="enrollment_jane_smith"/>
+        <field name="leave_type">personal</field>
+        <field name="date_from">2026-09-22</field>
+        <field name="date_to">2026-09-22</field>
+        <field name="reason">Attending immediate family wedding ceremony.</field>
+        <field name="state">draft</field>
+    </record>
+
+    <!-- Leave 4: Rejected Leave for Carlos Santana -->
+    <record id="leave_carlos_santana_rejected" model="education.leave.request">
+        <field name="enrollment_id" ref="enrollment_carlos_santana"/>
+        <field name="leave_type">other</field>
+        <field name="date_from">2026-09-10</field>
+        <field name="date_to">2026-09-12</field>
+        <field name="reason">Extended weekend road trip with friends.</field>
+        <field name="state">rejected</field>
+        <field name="rejection_reason">Personal leisure trips cannot be approved as excused academic leave during
+            session.
+        </field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 12. Student Attendance Records (education.attendance)              -->
+    <!-- Daily attendance per student (unique per enrollment and date)      -->
+    <!-- Stages: present, absent, late, excused, holiday                   -->
+    <!-- ================================================================= -->
+
+    <!-- Present Attendances -->
+    <record id="att_john_doe_sep1_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+        <field name="date">2026-09-01</field>
+        <field name="state">present</field>
+    </record>
+
+    <record id="att_john_doe_sep1_p2" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+        <field name="date">2026-09-02</field>
+        <field name="state">present</field>
+    </record>
+
+    <record id="att_sophia_chen_sep1_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+        <field name="date">2026-09-01</field>
+        <field name="state">present</field>
+    </record>
+
+    <record id="att_sophia_chen_sep1_p2" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+        <field name="date">2026-09-04</field>
+        <field name="state">present</field>
+    </record>
+
+    <record id="att_jane_smith_sep1_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_jane_smith"/>
+        <field name="date">2026-09-01</field>
+        <field name="state">present</field>
+    </record>
+
+    <record id="att_david_miller_sep1_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_david_miller"/>
+        <field name="date">2026-09-01</field>
+        <field name="state">present</field>
+    </record>
+
+    <!-- Late Attendances -->
+    <record id="att_sophia_chen_sep2_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+        <field name="date">2026-09-02</field>
+        <field name="state">late</field>
+        <field name="notes">Arrived 15 minutes late due to metro transit delay.</field>
+    </record>
+
+    <record id="att_david_miller_sep2_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_david_miller"/>
+        <field name="date">2026-09-02</field>
+        <field name="state">late</field>
+        <field name="notes">Heavy traffic on morning commute.</field>
+    </record>
+
+    <!-- Absent Attendances -->
+    <record id="att_sophia_chen_sep3_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+        <field name="date">2026-09-03</field>
+        <field name="state">absent</field>
+        <field name="notes">Absent without prior notice.</field>
+    </record>
+
+    <record id="att_carlos_santana_sep1_p4" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_carlos_santana"/>
+        <field name="date">2026-09-01</field>
+        <field name="state">absent</field>
+        <field name="notes">Unexcused absence for afternoon session.</field>
+    </record>
+
+    <!-- Excused Attendances (Covered by Approved Medical Leave) -->
+    <record id="att_john_doe_sep8_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+        <field name="date">2026-09-08</field>
+        <field name="state">excused</field>
+        <field name="notes">Excused absence on approved medical leave.</field>
+    </record>
+
+    <record id="att_john_doe_sep8_p2" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+        <field name="date">2026-09-09</field>
+        <field name="state">excused</field>
+        <field name="notes">Excused absence on approved medical leave.</field>
+    </record>
+
+    <!-- Holiday Attendances -->
+    <record id="att_john_doe_sep5_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_john_doe"/>
+        <field name="date">2026-09-05</field>
+        <field name="state">holiday</field>
+        <field name="notes">Teachers' Day celebration — No regular lectures.</field>
+    </record>
+
+    <record id="att_sophia_chen_sep5_p1" model="education.attendance">
+        <field name="enrollment_id" ref="enrollment_sophia_chen"/>
+        <field name="date">2026-09-05</field>
+        <field name="state">holiday</field>
+        <field name="notes">Teachers' Day celebration — No regular lectures.</field>
+    </record>
+
+ </odoo>

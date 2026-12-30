@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_debug_log_demo_form" model="ir.ui.view">
+        <field name="name">debug.log.demo.form</field>
+        <field name="model">debug.log.demo</field>
+        <field name="arch" type="xml">
+            <form string="Debug Log Demo">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <p class="text-muted">
+                            Click the buttons below to trigger different log levels.
+                            Check your Odoo server terminal or log file to see the output.
+                        </p>
+                    </group>
+                    <footer>
+                        <div class="mb-3">
+                            <strong>Log Levels:</strong><br/>
+                            <button name="trigger_info_log" string="Trigger INFO Log" type="object" class="btn-primary"/>
+                            <button name="trigger_debug_log" string="Trigger DEBUG Log" type="object" class="btn-secondary"/>
+                            <button name="trigger_warning_log" string="Trigger WARNING Log" type="object" class="btn-warning"/>
+                            <button name="trigger_error_log" string="Trigger ERROR Log" type="object" class="btn-danger"/>
+                            <button name="trigger_critical_log" string="Trigger CRITICAL Log" type="object" class="btn-dark"/>
+                            <button name="trigger_sql_log" string="Trigger SQL/DB Log" type="object" class="btn-info"/>
+                        </div>
+                        <div>
+                            <strong>Exceptions (Tracebacks):</strong><br/>
+                            <button name="trigger_user_error" string="Raise UserError" type="object" class="btn-outline-danger"/>
+                            <button name="trigger_validation_error" string="Raise ValidationError" type="object" class="btn-outline-danger"/>
+                            <button name="trigger_access_error" string="Raise AccessError" type="object" class="btn-outline-danger"/>
+                            <button name="trigger_value_error" string="Raise ValueError" type="object" class="btn-outline-danger"/>
+                        </div>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_debug_log_demo" model="ir.actions.act_window">
+        <field name="name">Debug Log Demo</field>
+        <field name="res_model">debug.log.demo</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_debug_log_root" name="Debug Logs" sequence="10"/>
+    <menuitem id="menu_debug_log_demo" name="Log Demo" parent="menu_debug_log_root" action="action_debug_log_demo" sequence="10"/>
+</odoo>
+
+

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         LMS Quiz Portal: Interactive Quiz Taking &amp; Results (Odoo Standard)
+    ══════════════════════════════════════════════════════════════════════ -->
+
+    <!-- ── 1. Quiz Taking Page  /lms/quiz/<quiz_id> ───────────────────── -->
+    <template id="lms_portal_quiz_take" name="Take Quiz">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4" style="max-width: 800px;">
+
+                <!-- Header Card -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h3 class="mb-0"><t t-out="quiz.title"/></h3>
+                            <span class="badge bg-info fs-6">
+                                Pass: <t t-out="quiz.pass_marks"/>%
+                            </span>
+                        </div>
+                        <p class="text-muted mb-2">
+                            <i class="fa fa-book me-1"/> Course: <strong><t t-out="course.title"/></strong>
+                            <t t-if="quiz.time_limit_mins">
+                                <span class="mx-2">·</span>
+                                <i class="fa fa-clock-o me-1"/> <t t-out="quiz.time_limit_mins"/> mins
+                            </t>
+                            <t t-if="quiz.max_attempts">
+                                <span class="mx-2">·</span>
+                                <i class="fa fa-repeat me-1"/> Max attempts: <t t-out="quiz.max_attempts"/>
+                            </t>
+                        </p>
+                        <t t-if="attempts">
+                            <small class="text-muted">
+                                Previous attempts: <t t-out="len(attempts)"/>
+                                (Latest: <t t-out="'%.1f' % attempts[0].percentage"/>% -
+                                <span t-attf-class="badge #{'bg-success' if attempts[0].passed else 'bg-danger'}">
+                                    <t t-if="attempts[0].passed">Passed</t><t t-else="">Failed</t>
+                                </span>)
+                            </small>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Maximum attempts reached state -->
+                <t t-if="max_reached">
+                    <div class="alert alert-warning text-center">
+                        <h5><i class="fa fa-lock me-2"/>Maximum Attempts Reached</h5>
+                        <p class="mb-3">You have used all <t t-out="quiz.max_attempts"/> allowed attempts for this quiz.</p>
+                        <a t-attf-href="/lms/my/#{course.id}"
+                           class="btn btn-primary">
+                            Back to Course
+                        </a>
+                    </div>
+                </t>
+
+                <!-- Questions Form -->
+                <t t-else="">
+                    <form t-attf-action="/lms/quiz/#{quiz.id}/submit" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="course_id" t-att-value="course_id"/>
+
+                        <t t-if="not questions">
+                            <div class="alert alert-info">
+                                This quiz currently has no questions.
+                            </div>
+                        </t>
+
+                        <t t-foreach="questions" t-as="q">
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold">
+                                        Question <t t-out="q_index + 1"/>
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <t t-out="q.marks"/> marks
+                                    </span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text fs-5 mb-3">
+                                        <t t-out="q.question_text"/>
+                                    </p>
+
+                                    <!-- MCQ -->
+                                    <t t-if="q.question_type == 'mcq'">
+                                        <div class="d-flex flex-column gap-2">
+                                            <t t-foreach="q.mcq_options" t-as="opt">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio"
+                                                           t-attf-name="q_#{q.id}"
+                                                           t-attf-id="opt_#{opt.id}"
+                                                           t-att-value="opt.id"/>
+                                                    <label class="form-check-label" t-attf-for="opt_#{opt.id}">
+                                                        <t t-out="opt.option_text"/>
+                                                    </label>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+
+                                    <!-- True / False -->
+                                    <t t-elif="q.question_type == 'true_false'">
+                                        <div class="d-flex gap-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio"
+                                                       t-attf-name="q_#{q.id}"
+                                                       t-attf-id="tf_true_#{q.id}"
+                                                       value="true"/>
+                                                <label class="form-check-label" t-attf-for="tf_true_#{q.id}">
+                                                    True
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio"
+                                                       t-attf-name="q_#{q.id}"
+                                                       t-attf-id="tf_false_#{q.id}"
+                                                       value="false"/>
+                                                <label class="form-check-label" t-attf-for="tf_false_#{q.id}">
+                                                    False
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </t>
+
+                                    <!-- Fill in the blank -->
+                                    <t t-elif="q.question_type == 'fill_blank'">
+                                        <input type="text"
+                                               class="form-control"
+                                               t-attf-name="q_#{q.id}"
+                                               placeholder="Type your answer here..."/>
+                                    </t>
+
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4 mb-5">
+                            <a t-attf-href="/lms/my/#{course.id}"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fa fa-check me-2"/>Submit Quiz
+                            </button>
+                        </div>
+                    </form>
+                </t>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- ── 2. Quiz Result Page  /lms/quiz/<quiz_id>/result/<attempt_id> ── -->
+    <template id="lms_portal_quiz_result" name="Quiz Result">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4" style="max-width: 650px;">
+
+                <div class="card shadow-sm text-center">
+                    <div t-attf-class="card-header py-3 #{'bg-success text-white' if attempt.passed else 'bg-danger text-white'}">
+                        <h4 class="mb-0">
+                            <i t-attf-class="fa #{'fa-check-circle' if attempt.passed else 'fa-times-circle'} me-2"/>
+                            <t t-if="attempt.passed">Quiz Passed!</t>
+                            <t t-else="">Quiz Failed</t>
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="text-muted mb-3"><t t-out="quiz.title"/></h5>
+
+                        <!-- Big Score Display -->
+                        <div class="my-4">
+                            <div class="display-3 fw-bold"
+                                 t-attf-class="#{'text-success' if attempt.passed else 'text-danger'}">
+                                <t t-out="'%.1f' % attempt.percentage"/>%
+                            </div>
+                            <p class="text-muted">
+                                Score: <strong><t t-out="'%.1f' % attempt.score"/></strong> / <t t-out="'%.1f' % attempt.max_score"/> marks
+                                (Passing mark: <t t-out="quiz.pass_marks"/>%)
+                            </p>
+                        </div>
+
+                        <!-- Attempt Info -->
+                        <div class="p-3 bg-light rounded mb-4 text-start">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Attempt Number:</span>
+                                <strong>#<t t-out="attempt.attempt_number"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Date:</span>
+                                <strong><t t-out="attempt.attempt_date"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Attempts Used:</span>
+                                <strong><t t-out="len(all_attempts)"/> of <t t-out="quiz.max_attempts or 'Unlimited'"/></strong>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-2">
+                            <a t-attf-href="/lms/my/#{course.id}"
+                               class="btn btn-outline-primary flex-fill">
+                                <i class="fa fa-arrow-left me-1"/>Back to Course
+                            </a>
+                            <t t-if="can_retake">
+                                <a t-attf-href="/lms/quiz/#{quiz.id}?course_id=#{course_id}"
+                                   class="btn btn-primary flex-fill">
+                                    <i class="fa fa-repeat me-1"/>Retake Quiz
+                                </a>
+                            </t>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

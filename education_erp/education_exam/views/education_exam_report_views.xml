@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         1. RESULT ANALYSIS  (education.exam.report.result)
+         Pass rate, grade distribution, subject performance, absentees.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="education_exam_report_result_view_pivot" model="ir.ui.view">
+        <field name="name">education.exam.report.result.pivot</field>
+        <field name="model">education.exam.report.result</field>
+        <field name="arch" type="xml">
+            <pivot string="Result Analysis" sample="1">
+                <field name="exam_id" type="row"/>
+                <field name="appeared" type="measure"/>
+                <field name="passed" type="measure"/>
+                <field name="failed" type="measure"/>
+                <field name="absent_count" type="measure"/>
+                <field name="pass_rate" type="measure"/>
+                <field name="percentage" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="education_exam_report_result_view_graph" model="ir.ui.view">
+        <field name="name">education.exam.report.result.graph</field>
+        <field name="model">education.exam.report.result</field>
+        <field name="arch" type="xml">
+            <graph string="Result Analysis" type="bar" sample="1">
+                <field name="subject_id"/>
+                <field name="pass_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="education_exam_report_result_view_list" model="ir.ui.view">
+        <field name="name">education.exam.report.result.list</field>
+        <field name="model">education.exam.report.result</field>
+        <field name="arch" type="xml">
+            <list string="Result Analysis" create="false" edit="false" delete="false"
+                  decoration-danger="result == 'fail'" decoration-muted="result == 'absent'">
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="enrollment_id"/>
+                <field name="marks_obtained" string="Marks"/>
+                <field name="max_marks"/>
+                <field name="percentage" string="%"/>
+                <field name="grade"/>
+                <field name="result" widget="badge"
+                       decoration-success="result == 'pass'"
+                       decoration-danger="result == 'fail'"
+                       decoration-warning="result == 'absent'"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="education_exam_report_result_view_search" model="ir.ui.view">
+        <field name="name">education.exam.report.result.search</field>
+        <field name="model">education.exam.report.result</field>
+        <field name="arch" type="xml">
+            <search string="Result Analysis">
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="enrollment_id"/>
+                <field name="grade"/>
+                <filter name="published" string="Published"
+                        domain="[('state', '=', 'published')]"/>
+                <filter name="draft" string="Draft (not published)"
+                        domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="result_pass" string="Passed"
+                        domain="[('result', '=', 'pass')]"/>
+                <filter name="result_fail" string="Failed"
+                        domain="[('result', '=', 'fail')]"/>
+                <filter name="result_absent" string="Absent"
+                        domain="[('result', '=', 'absent')]"/>
+                <group>
+                    <filter name="group_exam" string="Exam" context="{'group_by': 'exam_id'}"/>
+                    <filter name="group_type" string="Exam Type" context="{'group_by': 'exam_type'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_subject" string="Subject" context="{'group_by': 'subject_id'}"/>
+                    <filter name="group_grade" string="Grade" context="{'group_by': 'grade'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'result'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="education_exam_report_result_action" model="ir.actions.act_window">
+        <field name="name">Result Analysis</field>
+        <field name="res_model">education.exam.report.result</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="education_exam_report_result_view_search"/>
+        <field name="context">{'search_default_published': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No exam results to analyse yet</p>
+            <p>Pass rate, grade distribution and subject performance appear here once marks are entered.</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         2. STUDENT PERFORMANCE  (education.exam.report.student)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="education_exam_report_student_view_pivot" model="ir.ui.view">
+        <field name="name">education.exam.report.student.pivot</field>
+        <field name="model">education.exam.report.student</field>
+        <field name="arch" type="xml">
+            <pivot string="Student Performance" sample="1">
+                <field name="class_id" type="row"/>
+                <field name="result" type="col"/>
+                <field name="percentage" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="education_exam_report_student_view_graph" model="ir.ui.view">
+        <field name="name">education.exam.report.student.graph</field>
+        <field name="model">education.exam.report.student</field>
+        <field name="arch" type="xml">
+            <graph string="Student Performance" type="bar" sample="1">
+                <field name="class_id"/>
+                <field name="percentage" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="education_exam_report_student_view_list" model="ir.ui.view">
+        <field name="name">education.exam.report.student.list</field>
+        <field name="model">education.exam.report.student</field>
+        <field name="arch" type="xml">
+            <list string="Student Performance" create="false" edit="false" delete="false"
+                  decoration-danger="result == 'fail'" decoration-warning="result == 'absent'">
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <field name="class_rank" string="Rank"/>
+                <field name="enrollment_id"/>
+                <field name="subject_count" string="Subjects"/>
+                <field name="total_marks"/>
+                <field name="total_max_marks" string="Out of"/>
+                <field name="percentage" string="%"/>
+                <field name="failed_subjects" optional="show"/>
+                <field name="absent_subjects" optional="show"/>
+                <field name="result" widget="badge"
+                       decoration-success="result == 'pass'"
+                       decoration-danger="result == 'fail'"
+                       decoration-warning="result == 'absent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="education_exam_report_student_view_search" model="ir.ui.view">
+        <field name="name">education.exam.report.student.search</field>
+        <field name="model">education.exam.report.student</field>
+        <field name="arch" type="xml">
+            <search string="Student Performance">
+                <field name="enrollment_id"/>
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <filter name="toppers" string="Top 3 per Class"
+                        domain="[('class_rank', '!=', False), ('class_rank', '&lt;=', 3)]"/>
+                <separator/>
+                <filter name="result_pass" string="Passed all subjects"
+                        domain="[('result', '=', 'pass')]"/>
+                <filter name="result_fail" string="Failed"
+                        domain="[('result', '=', 'fail')]"/>
+                <filter name="result_absent" string="Absent"
+                        domain="[('result', '=', 'absent')]"/>
+                <group>
+                    <filter name="group_exam" string="Exam" context="{'group_by': 'exam_id'}"/>
+                    <filter name="group_type" string="Exam Type" context="{'group_by': 'exam_type'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_result" string="Result" context="{'group_by': 'result'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="education_exam_report_student_action" model="ir.actions.act_window">
+        <field name="name">Student Performance</field>
+        <field name="res_model">education.exam.report.student</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="education_exam_report_student_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No published results yet</p>
+            <p>Overall marks, percentage and class rank per student appear here once results are published.</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         3. RE-EVALUATION ANALYSIS  (on education.exam.reevaluation.request)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="education_exam_reevaluation_request_view_pivot" model="ir.ui.view">
+        <field name="name">education.exam.reevaluation.request.pivot</field>
+        <field name="model">education.exam.reevaluation.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Re-evaluation Analysis" sample="1">
+                <field name="exam_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="education_exam_reevaluation_request_view_graph" model="ir.ui.view">
+        <field name="name">education.exam.reevaluation.request.graph</field>
+        <field name="model">education.exam.reevaluation.request</field>
+        <field name="arch" type="xml">
+            <graph string="Re-evaluation Analysis" type="bar" stacked="1" sample="1">
+                <field name="subject_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="education_exam_reevaluation_analysis_action" model="ir.actions.act_window">
+        <field name="name">Re-evaluation Analysis</field>
+        <field name="res_model">education.exam.reevaluation.request</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="education_exam_reevaluation_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No re-evaluation requests yet</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         4. EXAM FEE COLLECTION  (education.exam.report.fee)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="education_exam_report_fee_view_pivot" model="ir.ui.view">
+        <field name="name">education.exam.report.fee.pivot</field>
+        <field name="model">education.exam.report.fee</field>
+        <field name="arch" type="xml">
+            <pivot string="Exam Fee Collection" sample="1">
+                <field name="exam_id" type="row"/>
+                <field name="amount_billed" type="measure"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+                <field name="amount_overdue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="education_exam_report_fee_view_graph" model="ir.ui.view">
+        <field name="name">education.exam.report.fee.graph</field>
+        <field name="model">education.exam.report.fee</field>
+        <field name="arch" type="xml">
+            <graph string="Exam Fee Collection" type="bar" stacked="1" sample="1">
+                <field name="exam_id"/>
+                <field name="amount_collected" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="education_exam_report_fee_view_list" model="ir.ui.view">
+        <field name="name">education.exam.report.fee.list</field>
+        <field name="model">education.exam.report.fee</field>
+        <field name="arch" type="xml">
+            <list string="Exam Fee Collection" create="false" edit="false" delete="false"
+                  decoration-danger="amount_overdue &gt; 0">
+                <field name="exam_id"/>
+                <field name="partner_id"/>
+                <field name="invoice_date"/>
+                <field name="invoice_date_due"/>
+                <field name="amount_billed" sum="Total"/>
+                <field name="amount_collected" sum="Total"/>
+                <field name="amount_pending" sum="Total"/>
+                <field name="amount_overdue" sum="Total"/>
+                <field name="payment_state" widget="badge"
+                       decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state in ('partial', 'in_payment')"
+                       decoration-danger="payment_state == 'not_paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="education_exam_report_fee_view_search" model="ir.ui.view">
+        <field name="name">education.exam.report.fee.search</field>
+        <field name="model">education.exam.report.fee</field>
+        <field name="arch" type="xml">
+            <search string="Exam Fee Collection">
+                <field name="exam_id"/>
+                <field name="partner_id"/>
+                <filter name="unpaid" string="Pending"
+                        domain="[('amount_pending', '&gt;', 0)]"/>
+                <filter name="overdue" string="Overdue"
+                        domain="[('amount_overdue', '&gt;', 0)]"/>
+                <filter name="paid" string="Fully Paid"
+                        domain="[('payment_state', '=', 'paid')]"/>
+                <group>
+                    <filter name="group_exam" string="Exam" context="{'group_by': 'exam_id'}"/>
+                    <filter name="group_status" string="Payment Status" context="{'group_by': 'payment_state'}"/>
+                    <filter name="group_month" string="Invoice Month" context="{'group_by': 'invoice_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="education_exam_report_fee_action" model="ir.actions.act_window">
+        <field name="name">Exam Fee Collection</field>
+        <field name="res_model">education.exam.report.fee</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="education_exam_report_fee_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No posted exam-fee invoices yet</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Child Template -->
+    <t t-name="owl_advanced_training.SubEnvChild" owl="1">
+        <div class="demo-area mt-3">
+            <h5>Child Component View</h5>
+            <p>I am reading from the environment.</p>
+            <p>Topic Name (from env): <strong class="text-primary"><t t-esc="env.trainingTopic"/></strong></p>
+            <p>Workshop (from env): <strong class="text-primary"><t t-esc="env.workshop"/></strong></p>
+
+            <!-- TODO (Task): Display the new env property here -->
+             <p>Student Level (from env): <strong><t t-esc="env.studentLevel"/></strong></p>
+            <button class="btn btn-primary btn-sm mb-3" t-on-click="updateVersionTwo">
+                Re-render Parent
+            </button>
+            <div>Topic Version: <t t-esc="env.topicVersion.topicVersion"/></div>
+
+        </div>
+    </t>
+
+    <!-- Parent (Demo) Template -->
+    <t t-name="owl_advanced_training.SubEnvDemo" owl="1">
+        <div class="topic-card">
+            <h2>1. useSubEnv</h2>
+            <p>
+                The <code>useSubEnv</code> hook allows a component to augment the environment 
+                for all of its descendents.
+            </p>
+            <p>Current version clicks: <t t-esc="state.topicVersion"/></p>
+            <button class="btn btn-primary btn-sm mb-3" t-on-click="updateVersion">
+                Re-render Parent
+            </button>
+             <SubEnvChild topicVersion="state.topicVersion"/>
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>src/components/sub_env/sub_env.js</code></p>
+                <p>2. Add a new property (e.g. <code>studentLevel</code>) in the <code>useSubEnv</code> payload.</p>
+                <p>3. Open <code>src/components/sub_env/sub_env.xml</code></p>
+                <p>4. Uncomment HTML code to render it in the child component.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

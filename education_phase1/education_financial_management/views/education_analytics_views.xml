@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- education.analytics.fee.collection pivot view -->
+    <record id="education_analytics_fee_collection_view_pivot" model="ir.ui.view">
+        <field name="name">education.analytics.fee.collection.pivot</field>
+        <field name="model">education.analytics.fee.collection</field>
+        <field name="arch" type="xml">
+            <pivot string="Fee Collection">
+                <field name="academic_year_name" type="row"/>
+                <field name="class_name" type="col"/>
+                <field name="total_invoiced" type="measure"/>
+                <field name="total_paid" type="measure"/>
+                <field name="total_outstanding" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- education.analytics.fee.collection graph view -->
+    <record id="education_analytics_fee_collection_view_graph" model="ir.ui.view">
+        <field name="name">education.analytics.fee.collection.graph</field>
+        <field name="model">education.analytics.fee.collection</field>
+        <field name="arch" type="xml">
+            <graph string="Fee Collection by Class" type="bar">
+                <field name="class_name"/>
+                <field name="total_paid" type="measure"/>
+                <field name="total_outstanding" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- education.analytics.fee.collection list view -->
+    <record id="education_analytics_fee_collection_view_list" model="ir.ui.view">
+        <field name="name">education.analytics.fee.collection.list</field>
+        <field name="model">education.analytics.fee.collection</field>
+        <field name="arch" type="xml">
+            <list string="Fee Collection" create="false" edit="false" delete="false">
+                <field name="academic_year_name" string="Academic Year"/>
+                <field name="class_name" string="Class"/>
+                <field name="total_invoiced" string="Total Invoiced" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="total_paid" string="Paid" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="total_outstanding" string="Outstanding" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="overdue_count" string="Overdue"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- education.analytics.fee.collection search view -->
+    <record id="education_analytics_fee_collection_view_search" model="ir.ui.view">
+        <field name="name">education.analytics.fee.collection.search</field>
+        <field name="model">education.analytics.fee.collection</field>
+        <field name="arch" type="xml">
+            <search string="Fee Collection">
+                <field name="academic_year_name" string="Academic Year"/>
+                <field name="class_name" string="Class"/>
+                <group>
+                    <filter name="group_by_year"
+                            string="Academic Year"
+                            context="{'group_by': 'academic_year_name'}"/>
+                    <filter name="group_by_class"
+                            string="Class"
+                            context="{'group_by': 'class_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- education.analytics.fee.collection action -->
+    <record id="action_education_analytics_fee_collection" model="ir.actions.act_window">
+        <field name="name">Fee Collection</field>
+        <field name="res_model">education.analytics.fee.collection</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="education_analytics_fee_collection_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No fee collection data found.
+            </p>
+        </field>
+    </record>
+
+    <!-- education.fee.outstanding pivot view -->
+    <record id="education_fee_outstanding_view_pivot" model="ir.ui.view">
+        <field name="name">education.fee.outstanding.pivot</field>
+        <field name="model">education.fee.outstanding</field>
+        <field name="arch" type="xml">
+            <pivot string="Fee Analysis" sample="1">
+                <field name="class_id" type="row"/>
+                <field name="academic_year_id" type="col"/>
+                <field name="amount_due" type="measure"/>
+                <field name="amount_paid" type="measure"/>
+                <field name="total_fee" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- education.fee.outstanding graph view -->
+    <record id="education_fee_outstanding_view_graph" model="ir.ui.view">
+        <field name="name">education.fee.outstanding.graph</field>
+        <field name="model">education.fee.outstanding</field>
+        <field name="arch" type="xml">
+            <graph string="Fee Collection vs Outstanding" type="bar" sample="1">
+                <field name="class_id"/>
+                <field name="amount_due" type="measure"/>
+                <field name="amount_paid" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- education.fee.outstanding list view -->
+    <record id="education_fee_outstanding_view_list" model="ir.ui.view">
+        <field name="name">education.fee.outstanding.list</field>
+        <field name="model">education.fee.outstanding</field>
+        <field name="arch" type="xml">
+            <list string="Outstanding Fees"
+                  create="false"
+                  delete="false"
+                  decoration-danger="fee_state == 'overdue'">
+                <field name="student_name"/>
+                <field name="class_id"/>
+                <field name="academic_year_id"/>
+                <field name="fee_plan_id"/>
+                <field name="total_fee" widget="monetary"/>
+                <field name="amount_paid" widget="monetary"/>
+                <field name="amount_due" widget="monetary"/>
+                <field name="invoice_date_due"/>
+                <field name="fee_state"
+                       widget="badge"
+                       decoration-warning="fee_state == 'invoiced'"
+                       decoration-info="fee_state == 'partial'"
+                       decoration-danger="fee_state == 'overdue'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- education.fee.outstanding search view -->
+    <record id="education_fee_outstanding_view_search" model="ir.ui.view">
+        <field name="name">education.fee.outstanding.search</field>
+        <field name="model">education.fee.outstanding</field>
+        <field name="arch" type="xml">
+            <search string="Search Outstanding Fees">
+                <field name="student_name"/>
+                <field name="class_id"/>
+                <field name="academic_year_id"/>
+                <separator/>
+                <filter string="Overdue"
+                        name="overdue"
+                        domain="[('fee_state', '=', 'overdue')]"/>
+                <filter string="Partial"
+                        name="partial"
+                        domain="[('fee_state', '=', 'partial')]"/>
+                <group>
+                    <filter string="Class"
+                            name="group_class"
+                            context="{'group_by': 'class_id'}"/>
+                    <filter string="Academic Year"
+                            name="group_year"
+                            context="{'group_by': 'academic_year_id'}"/>
+                    <filter string="Fee Plan"
+                            name="group_plan"
+                            context="{'group_by': 'fee_plan_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- education.fee.outstanding action -->
+    <record id="action_education_fee_outstanding" model="ir.actions.act_window">
+        <field name="name">Outstanding Fees</field>
+        <field name="res_model">education.fee.outstanding</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="search_view_id" ref="education_fee_outstanding_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No outstanding fees</p>
+        </field>
+    </record>
+ </odoo>

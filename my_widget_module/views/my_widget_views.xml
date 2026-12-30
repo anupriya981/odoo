@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="action_my_widget" model="ir.actions.client">
+        <field name="name">OWL Widget Test</field>
+        <field name="tag">my_widget</field>
+    </record>
+
+    <menuitem
+        id="menu_my_widget"
+        name="OWL Widget Test"
+        action="action_my_widget"
+        sequence="10"
+    />
+
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_permanent_model,access_permanent_model,model_permanent_model,base.group_user,1,1,1,1
+access_transient_model,access_transient_model,model_transient_model,base.group_user,1,1,1,1
+
+access_teacher_model,access_teacher_model,model_teacher_model,base.group_user,1,1,1,1
+access_student_model,access_student_model,model_student_model,base.group_user,1,1,1,1

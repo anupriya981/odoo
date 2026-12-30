@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="owl_advanced_training.RealtimeBusDemo" owl="1">
+        <div class="topic-card mt-4">
+            <h2>6. Bus Event (Realtime)</h2>
+            <p>
+                Odoo provides a websocket-based realtime bus. 
+                We use <code>addChannel</code>, <code>subscribe</code>, and <code>start</code>.
+            </p>
+
+            <button class="btn btn-danger btn-sm mb-3" t-on-click="simulateBackendPush">
+                Simulate Backend Push
+            </button>
+
+            <div class="demo-area">
+                <h5>Live Notifications:</h5>
+                <ul>
+                    <t t-foreach="state.notifications" t-as="notif" t-key="notif_index">
+                        <li><t t-esc="notif.message"/></li>
+                    </t>
+                    <li t-if="state.notifications.length === 0" class="text-muted">No notifications yet.</li>
+                </ul>
+
+                <!-- TODO (Task): Display second channel notifications -->
+                <!-- <h5>Advanced Channel:</h5>
+                <ul>
+                    <t t-foreach="state.secondChannelMsgs" t-as="msg" t-key="msg_index">
+                        <li><t t-esc="msg.data"/></li>
+                    </t>
+                </ul> -->
+            </div>
+
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>realtime_bus.js</code></p>
+                <p>2. Uncomment <code>addChannel</code> and <code>subscribe</code> logic for a second channel.</p>
+                <p>3. Add the handler function to update the array.</p>
+                <p>4. In <code>realtime_bus.xml</code>, uncomment the UI block to render the second list.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

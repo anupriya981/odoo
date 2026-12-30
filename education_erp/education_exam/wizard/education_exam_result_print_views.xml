@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="education_exam_result_print_view_form" model="ir.ui.view">
+        <field name="name">education.exam.result.print.form</field>
+        <field name="model">education.exam.result.print</field>
+        <field name="arch" type="xml">
+            <form string="Print Exam Results">
+                <!-- Helper fields for domain filtering -->
+                <field name="result_ids" invisible="1"/>
+                <field name="subject_ids" invisible="1"/>
+                <field name="enrollment_ids" invisible="1"/>
+
+                <!-- Instruction Banner -->
+                <div class="alert alert-info text-start mb-3" role="status">
+                    <p class="mb-1">
+                        <i class="fa fa-info-circle me-1"/>
+                        Select <strong>Subject</strong> to print results of all enrollments for that subject.
+                    </p>
+                    <p class="mb-0">
+                        <i class="fa fa-info-circle me-1"/>
+                        Select <strong>Student</strong> to get results of all subjects for that enrollment.
+                    </p>
+                </div>
+
+                <group>
+                    <group>
+                        <field name="subject_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <group>
+                        <field name="enrollment_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="action_print_result"
+                            string="Print Result"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

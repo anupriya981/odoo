@@ -1,0 +1,7 @@
+.o_discipline_case_kanban {
+    .o_kanban_group:not(:first-child) {
+        .o_kanban_quick_add {
+            display: none !important;
+        }
+    }
+}

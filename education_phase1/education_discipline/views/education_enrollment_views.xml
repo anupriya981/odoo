@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_education_enrollment_form_inherit_discipline" model="ir.ui.view">
+            <field name="name">education.enrollment.form.inherit.discipline</field>
+            <field name="model">education.enrollment</field>
+            <field name="inherit_id" ref="education_core.education_enrollment_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Smart Button -->
+<!--                <div name="button_box" position="inside">-->
+<!--                    <button name="action_view_discipline_cases" type="object" class="oe_stat_button" icon="fa-gavel"-->
+<!--                            invisible="discipline_case_count == 0" groups="education_core.group_education_admin">-->
+<!--                        <field name="discipline_case_count" widget="statinfo" string="Discipline Cases"/>-->
+<!--                    </button>-->
+<!--                </div>-->
+
+                <!-- Notebook Tab -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="Discipline Cases" groups="education_core.group_education_admin">
+                        <field name="discipline_case_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="violation_type_id"/>
+                                <field name="severity"/>
+                                <field name="action_id"/>
+                                <field name="state" widget="badge"
+                                       decoration-info="state == 'draft'"
+                                       decoration-warning="state == 'reported'"
+                                       decoration-primary="state == 'under_review'"
+                                       decoration-danger="state == 'action_taken'"
+                                       decoration-success="state == 'resolved'"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+ </odoo>

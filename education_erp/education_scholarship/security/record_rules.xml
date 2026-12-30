@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ── Multi-company: education.scholarship ─────────────────────── -->
+    <record id="rule_scholarship_company" model="ir.rule">
+        <field name="name">Scholarship: company isolation</field>
+        <field name="model_id" ref="model_education_scholarship"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.scholarship.application ─────────────────────── -->
+    <record id="rule_scholarship_application_company" model="ir.rule">
+        <field name="name">Scholarship Application: company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_application"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.scholarship.application.criteria ─────────────────────── -->
+    <record id="rule_scholarship_application_criteria_company" model="ir.rule">
+        <field name="name">Application Criteria: company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_application_criteria"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.scholarship.criteria ─────────────────────── -->
+    <record id="rule_scholarship_company" model="ir.rule">
+        <field name="name">Scholarship Criteria: company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_criteria"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.scholarship.eligibility.criteria ─────────────────────── -->
+    <record id="rule_scholarship_eligibility_criteria_company" model="ir.rule">
+        <field name="name">Eligibility Criteria: company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_eligibility_criteria"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+
+    <!-- ── Multi-company: education.scholarship.report.application ───────────── -->
+    <record id="rule_scholarship_report_application_company" model="ir.rule">
+        <field name="name">Scholarship Report (application): company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_report_application"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- ── Multi-company: education.scholarship.report.utilisation ───────────── -->
+    <record id="rule_scholarship_report_utilisation_company" model="ir.rule">
+        <field name="name">Scholarship Report (utilisation): company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_report_utilisation"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+    <!-- ── Multi-company: education.scholarship.report.disbursement ───────────── -->
+    <record id="rule_scholarship_report_disbursement_company" model="ir.rule">
+        <field name="name">Scholarship Report (disbursement): company isolation</field>
+        <field name="model_id" ref="model_education_scholarship_report_disbursement"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+    </record>
+</odoo>

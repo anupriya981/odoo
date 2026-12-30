@@ -1,0 +1,67 @@
+<templates xml:space="preserve">
+    <t t-name="owl_session.Child_new">
+        <div class="child-box" style="border: 1px solid blue; padding: 10px;">
+            <h3>Child Component</h3>
+            <p>Name received from parent: <strong><t t-esc="props.name"/></strong></p>
+                <div>
+   Parent Form
+   <form action="www.cybrosys.com" class="m-2">
+       <input type="text" name="name" placeholder="Enter your name"/>
+       <button type="submit" t-on-click="()=>console.log('Submit')">Submit</button>
+       <button type="submit" t-on-click.prevent="()=>console.log('Submit with stop prevent')">Submit with stop prevent</button>
+   </form>
+</div>
+
+
+
+
+
+<div t-on-click="()=>console.log('Parent Div')" class="bg-primary p-5 m-2">
+   Parent Div 1
+   <div t-on-click="()=>console.log('Child Div 1.1')" class="bg-danger p-5 m-2">
+       Child Div 1.1
+   </div>
+
+
+   <div t-on-click="()=>console.log('Child Div 1.2')" class="bg-danger p-5 m-2">
+       Child Div 1.2
+   </div>
+</div>
+
+
+
+
+<div t-on-click="()=>console.log('Parent Div')" class="bg-primary p-5 m-2 ">
+   Parent Div 2
+  <div t-on-click.stop="()=>console.log('Child Div 2.1')" class="bg-danger p-5 m-2">
+       Child Div 2.1
+   </div>
+
+
+   <div t-on-click.stop="()=>console.log('Child Div 2.2')" class="bg-danger p-5 m-2">
+       Child Div 2.2
+   </div>
+</div>
+
+
+
+
+<div t-on-click.self="()=>console.log('Parent Div 3')" class="bg-primary p-5 m-2">
+   Parent Div 3
+   <div t-on-click="()=>console.log('Child Div 3.1')" class="bg-danger p-5 m-2">
+       Child Div 3.1
+   </div>
+   <div t-on-click="()=>console.log('Child Div 3.2')" class="bg-danger p-5 m-2">
+       Child Div 3.2
+   </div>
+   <div t-on-click="()=>console.log('Child Div 3.3')" class="bg-danger p-5 m-2">
+       Child Div 3.3
+   </div>
+</div>
+
+            <button class="btn btn-primary mx-2" t-on-click="onButtonClick">salary</button>
+
+        </div>
+    </t>
+
+</templates>

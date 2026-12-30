@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Revaluate Single Result Wizard Form View ─────────────────────── -->
+    <record id="education_exam_result_revaluate_view_form" model="ir.ui.view">
+        <field name="name">education.exam.result.revaluate.form</field>
+        <field name="model">education.exam.result.revaluate</field>
+        <field name="arch" type="xml">
+            <form string="Revaluate Marks">
+                <sheet>
+                    <field name="result_id" invisible="1"/>
+
+                    <!-- Subject Highlight Banner -->
+                    <div class="alert alert-primary d-flex align-items-center justify-content-between mb-3 py-2 px-3"
+                         role="status">
+                        <div>
+                            <span class="text-uppercase small fw-bold text-muted d-block">
+                                Subject under Revaluation
+                            </span>
+                            <h4 class="mb-0 text-primary fw-bold">
+                                <field name="subject_id" options="{'no_open': True}" readonly="1"/>
+                            </h4>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-light text-dark fs-6 border">
+                                Max:
+                                <field name="max_marks" readonly="1"/>
+                                | Pass:
+                                <field name="pass_marks" readonly="1"/>
+                            </span>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Candidate Details">
+                            <field name="student_name" readonly="1"/>
+                            <field name="class_id" readonly="1"/>
+                            <field name="exam_id" readonly="1"/>
+                        </group>
+                        <group string="Current Assessment">
+                            <field name="current_marks" readonly="1" string="Original Marks"/>
+                            <field name="current_grade" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Student Request Reason" invisible="not student_reason">
+                            <field name="student_reason" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Revised Evaluation">
+                            <group>
+                                <field name="new_marks" readonly="absent"/>
+                                <field name="absent"/>
+                            </group>
+                            <group>
+                                <field name="publish_result" groups="education_security.group_education_admin"/>
+                            </group>
+                        </page>
+                        <page string="Evaluator Remarks / Audit Reason">
+                            <field name="change_reason" nolabel="1"
+                                   placeholder="Provide reason for score update (e.g. Question 3 recalculation verified)..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_revaluation" type="object"
+                            string="Save &amp; Update Marks" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

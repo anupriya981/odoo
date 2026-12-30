@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- STEP 1: Unlock the template (set noupdate to False) -->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('name', '=', 'email_template_edi_invoice'), ('module', '=', 'account')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <!-- STEP 2: Modify the invoice mail template subject to include invoice_date -->
+    <record id="account.email_template_edi_invoice" model="mail.template">
+        <field name="subject">{{ object.company_id.name }} Invoice (Ref {{ object.name or 'n/a' }}) {{ object.invoice_date }}</field>
+    </record>
+
+    <!-- STEP 3: Re-lock the template (set noupdate back to True) -->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('name', '=', 'email_template_edi_invoice'), ('module', '=', 'account')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+</odoo>

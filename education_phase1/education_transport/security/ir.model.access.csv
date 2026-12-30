@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_transport_route_admin,education.transport.route admin,model_education_transport_route,education_core.group_education_admin,1,1,1,1
+access_transport_route_user,education.transport.route user,model_education_transport_route,base.group_user,1,0,0,0
+access_transport_stop_admin,education.transport.stop admin,model_education_transport_stop,education_core.group_education_admin,1,1,1,1
+access_transport_stop_user,education.transport.stop user,model_education_transport_stop,base.group_user,1,0,0,0
+access_transport_assignment_admin,education.transport.assignment admin,model_education_transport_assignment,education_core.group_education_admin,1,1,1,1
+access_transport_assignment_user,education.transport.assignment user,model_education_transport_assignment,base.group_user,1,0,0,0
+access_transport_assignment_portal,education.transport.assignment portal,model_education_transport_assignment,base.group_portal,1,0,0,0

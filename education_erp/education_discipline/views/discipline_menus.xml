@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_education_discipline_root"
+              name="Discipline"
+              parent="education_config.menu_education_root"
+              sequence="30"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem id="education_discipline_case_menu"
+              name="Discipline Cases"
+              parent="menu_education_discipline_root"
+              action="education_discipline_case_action"
+              sequence="10"/>
+
+    <menuitem id="menu_education_discipline_config"
+              name="Configuration"
+              parent="menu_education_discipline_root"
+              sequence="100"/>
+
+    <menuitem id="education_violation_type_menu"
+              name="Violation Types"
+              parent="menu_education_discipline_config"
+              action="education_violation_type_action"
+              sequence="10"/>
+
+    <menuitem id="education_disciplinary_action_menu"
+              name="Disciplinary Actions"
+              parent="menu_education_discipline_config"
+              action="education_disciplinary_action_action"
+              sequence="20"/>
+
+    <menuitem id="education_school_rule_menu"
+              name="School Rules"
+              parent="menu_education_discipline_config"
+              action="education_school_rule_action"
+              sequence="30"/>
+
+ </odoo>

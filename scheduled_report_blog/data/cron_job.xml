@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<!--   <record id="cron_weekly_teacher_performance_report" model="ir.cron">-->
+<!--       <field name="name">Weekly Teacher Performance Report</field>-->
+<!--       <field name="model_id" ref="base.model_res_partner"/>-->
+<!--       <field name="state">code</field>-->
+<!--       <field name="code">model.send_weekly_student_performance_report()</field>-->
+<!--       <field name="interval_number">1</field>-->
+<!--       <field name="interval_type">weeks</field>-->
+<!--       <field name="active" eval="True"/>-->
+<!--       <field name="nextcall">2026-01-18 17:00:00</field>-->
+<!--   </record>-->
+
+    <record id="cron_student_homework_reminder" model="ir.cron">
+       <field name="name">Student Homework Reminder</field>
+       <field name="model_id" ref="base.model_res_partner"/>
+       <field name="state">code</field>
+       <field name="code">model.send_student_homework_reminder()</field>
+       <field name="interval_number">1</field>
+       <field name="interval_type">days</field>
+       <field name="active" eval="True"/>
+       <field name="nextcall">2026-01-03 17:00:00</field>
+   </record>
+
+</odoo>

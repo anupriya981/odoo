@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templaet>
+    <t t-name="component_composition.Dashboard">
+    <h3>Dashboard</h3>
+    <Counter/>
+    <Counter/>
+</t>
+
+</templaet>

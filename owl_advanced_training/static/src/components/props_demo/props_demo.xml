@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Child Template -->
+    <t t-name="owl_advanced_training.PropsChild" owl="1">
+        <div class="demo-area">
+            <h5>Props Child Component</h5>
+            <p>Title Prop: <strong><t t-esc="props.title || 'No Title Provided'"/></strong></p>
+            <p>Count Prop: <strong class="text-danger"><t t-esc="props.count"/></strong></p>
+            
+            <!-- TODO (Task): Add button to trigger parent state update -->
+            <!-- <button class="btn btn-secondary btn-sm" t-on-click="incrementFromChild">
+                Update Parent From Child
+            </button> -->
+        </div>
+    </t>
+
+    <!-- Parent (Demo) Template -->
+    <t t-name="owl_advanced_training.PropsDemo" owl="1">
+        <div class="topic-card mt-4">
+            <h2>3. t-component &amp; t-props</h2>
+            <p>
+                Components receive arguments via <code>props</code>. 
+                Using <code>t-props</code>, we can pass multiple properties dynamically.
+            </p>
+
+            <button class="btn btn-primary btn-sm mb-3" t-on-click="incrementCount">
+                Increment Count (Parent)
+            </button>
+            <p>Parent State Count: <strong class="text-blue"><t t-esc="state.count"/></strong></p>
+
+            <!-- TODO (Task): Add the callback prop passing here -->
+            <PropsChild 
+                title="'OWL Advanced Guide'" 
+                count="state.count" 
+                
+                />
+
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>props_demo.js</code> and uncomment the <code>onUpdateCount</code> prop definition and callback method.</p>
+                <p>2. In <code>props_demo.xml</code>, pass the callback method from parent to child: <code>onUpdateCount="(val) => this.updateCountFromChild(val)"</code>.</p>
+                <p>3. Uncomment the child button HTML to trigger the state update.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

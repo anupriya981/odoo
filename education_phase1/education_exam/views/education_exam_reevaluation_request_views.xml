@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── 1. Form View ─────────────────────────────────────────────────── -->
+    <record id="education_exam_reevaluation_request_view_form" model="ir.ui.view">
+        <field name="name">education.exam.reevaluation.request.form</field>
+        <field name="model">education.exam.reevaluation.request</field>
+        <field name="arch" type="xml">
+            <form string="Revaluation Request" duplicate="0">
+                <header>
+                    <button name="action_approve" type="object"
+                            string="Approve" class="btn-success"
+                            invisible="state != 'pending'"
+                            groups="education_core.group_education_admin"/>
+                    <button name="action_reject" type="object"
+                            string="Reject" class="btn-danger"
+                            invisible="state != 'pending'"
+                            groups="education_core.group_education_admin"/>
+                    <button name="action_revaluate" type="object"
+                            string="Revaluate" class="btn-primary"
+                            invisible="state != 'approved'"
+                            groups="education_core.group_education_admin,education_core.group_education_teacher"/>
+                    <button name="action_publish_result" type="object"
+                            string="Publish Result" class="btn-success"
+                            invisible="state != 'revaluated' or result_state == 'published'"
+                            groups="education_core.group_education_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,revaluated"/>
+                </header>
+                <sheet>
+                    <field name="result_state" invisible="1"/>
+                    <widget name="web_ribbon" title="Re-Published" bg_color="text-bg-success"
+                            invisible="state != 'revaluated' or result_state != 'published'"/>
+                    <div class="oe_title">
+                        <label for="name" class="text-muted small"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Exam &amp; Subject Details">
+                            <field name="result_id" readonly="state != 'pending'"/>
+                            <field name="exam_id" readonly="1"/>
+                            <field name="class_id" readonly="1"/>
+                            <field name="subject_id" readonly="1"/>
+                        </group>
+                        <group string="Student &amp; Marks Info">
+                            <field name="enrollment_id" readonly="1"/>
+                            <field name="student_name" readonly="1"/>
+                            <field name="current_marks" readonly="1"/>
+                            <field name="max_marks" readonly="1"/>
+                            <field name="grade" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Student Reason">
+                        <group>
+                            <field name="reason" nolabel="1" readonly="state != 'pending'"/>
+                        </group>
+                    </group>
+                    <group string="Admin Review &amp; Remarks">
+                        <group>
+                            <field name="admin_notes" placeholder="Enter review remarks or instructions…"/>
+                        </group>
+                        <group>
+                            <field name="reviewed_by_id" readonly="1"/>
+                            <field name="review_date" readonly="1"/>
+                            <field name="request_date" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── 2. List View ─────────────────────────────────────────────────── -->
+    <record id="education_exam_reevaluation_request_view_list" model="ir.ui.view">
+        <field name="name">education.exam.reevaluation.request.list</field>
+        <field name="model">education.exam.reevaluation.request</field>
+        <field name="arch" type="xml">
+            <list string="Revaluation Requests" duplicate="0"
+                  decoration-warning="state == 'pending'"
+                  decoration-info="state == 'approved'"
+                  decoration-success="state == 'revaluated'"
+                  decoration-danger="state == 'rejected'">
+                <field name="result_state"/>
+                <field name="name"/>
+                <field name="student_name"/>
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="current_marks" string="Original Marks"/>
+                <field name="max_marks"/>
+                <field name="grade"/>
+                <field name="request_date"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'pending'"
+                       decoration-info="state == 'approved'"
+                       decoration-success="state == 'revaluated'"
+                       decoration-danger="state == 'rejected'"/>
+                <button name="action_approve" type="object" string="Approve"
+                        icon="fa-check text-success" invisible="state != 'pending'"
+                        groups="education_core.group_education_admin"/>
+                <button name="action_reject" type="object" string="Reject"
+                        icon="fa-times text-danger" invisible="state != 'pending'"
+                        groups="education_core.group_education_admin"/>
+                <button name="action_revaluate" type="object" string="Revaluate"
+                        icon="fa-pencil text-primary" invisible="state != 'approved'"/>
+                <button name="action_publish_result" type="object" string="Publish Result"
+                        icon="fa-bullhorn text-success"
+                        invisible="state != 'revaluated' or result_state == 'published'"
+                        groups="education_core.group_education_admin"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── 3. Search View ───────────────────────────────────────────────── -->
+    <record id="education_exam_reevaluation_request_view_search" model="ir.ui.view">
+        <field name="name">education.exam.reevaluation.request.search</field>
+        <field name="model">education.exam.reevaluation.request</field>
+        <field name="arch" type="xml">
+            <search string="Search Revaluations">
+                <field name="name"/>
+                <field name="student_name"/>
+                <field name="exam_id"/>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <separator/>
+                <filter string="Pending" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Re-evaluated" name="revaluated" domain="[('state', '=', 'revaluated')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <group>
+                    <filter string="Exam" name="groupby_exam" context="{'group_by': 'exam_id'}"/>
+                    <filter string="Class" name="groupby_class" context="{'group_by': 'class_id'}"/>
+                    <filter string="Subject" name="groupby_subject" context="{'group_by': 'subject_id'}"/>
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── 4. Action ────────────────────────────────────────────────────── -->
+    <record id="education_exam_reevaluation_request_action" model="ir.actions.act_window">
+        <field name="name">Revaluation Requests</field>
+        <field name="res_model">education.exam.reevaluation.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="education_exam_reevaluation_request_view_search"/>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No revaluation requests found</p>
+            <p>Student requests submitted from the portal will appear here for review and approval.</p>
+        </field>
+    </record>
+
+</odoo>

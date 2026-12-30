@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         1. SCHOLARSHIP ANALYSIS  (education.scholarship.report.application)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="scholarship_report_application_view_pivot" model="ir.ui.view">
+        <field name="name">education.scholarship.report.application.pivot</field>
+        <field name="model">education.scholarship.report.application</field>
+        <field name="arch" type="xml">
+            <pivot string="Scholarship Analysis" sample="1">
+                <field name="scholarship_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="approved_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="scholarship_report_application_view_graph" model="ir.ui.view">
+        <field name="name">education.scholarship.report.application.graph</field>
+        <field name="model">education.scholarship.report.application</field>
+        <field name="arch" type="xml">
+            <graph string="Scholarship Analysis" type="bar" stacked="1" sample="1">
+                <field name="scholarship_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="scholarship_report_application_view_list" model="ir.ui.view">
+        <field name="name">education.scholarship.report.application.list</field>
+        <field name="model">education.scholarship.report.application</field>
+        <field name="arch" type="xml">
+            <list string="Scholarship Analysis" create="false" edit="false" delete="false"
+                  decoration-danger="state == 'rejected'" decoration-success="state == 'approved'"
+                  decoration-muted="state == 'draft'">
+                <field name="application_date"/>
+                <field name="scholarship_id"/>
+                <field name="scholarship_type" optional="show"/>
+                <field name="student_id"/>
+                <field name="class_id" optional="show"/>
+                <field name="family_income" sum="Total"/>
+                <field name="applied_amount" optional="hide"/>
+                <field name="approved_amount" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-warning="state in ('submitted', 'review')"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="scholarship_report_application_view_search" model="ir.ui.view">
+        <field name="name">education.scholarship.report.application.search</field>
+        <field name="model">education.scholarship.report.application</field>
+        <field name="arch" type="xml">
+            <search string="Scholarship Analysis">
+                <field name="scholarship_id"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <filter name="pending" string="Awaiting Decision"
+                        domain="[('state', 'in', ('submitted', 'review'))]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="group_scholarship" string="Scholarship" context="{'group_by': 'scholarship_id'}"/>
+                    <filter name="group_type" string="Scholarship Type" context="{'group_by': 'scholarship_type'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_month" string="Application Month" context="{'group_by': 'application_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="scholarship_report_application_action" model="ir.actions.act_window">
+        <field name="name">Scholarship Analysis</field>
+        <field name="res_model">education.scholarship.report.application</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="scholarship_report_application_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No scholarship applications yet</p>
+            <p>Applications by status, scholarship, class and month appear here.</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         2. SCHOLARSHIP UTILISATION  (education.scholarship.report.utilisation)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="scholarship_report_utilisation_view_pivot" model="ir.ui.view">
+        <field name="name">education.scholarship.report.utilisation.pivot</field>
+        <field name="model">education.scholarship.report.utilisation</field>
+        <field name="arch" type="xml">
+            <pivot string="Scholarship Utilisation" sample="1">
+                <field name="scholarship_id" type="row"/>
+                <field name="seats" type="measure"/>
+                <field name="applications" type="measure"/>
+                <field name="approved_count" type="measure"/>
+                <field name="seats_left" type="measure"/>
+                <field name="approved_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="scholarship_report_utilisation_view_graph" model="ir.ui.view">
+        <field name="name">education.scholarship.report.utilisation.graph</field>
+        <field name="model">education.scholarship.report.utilisation</field>
+        <field name="arch" type="xml">
+            <graph string="Scholarship Utilisation" type="bar" sample="1">
+                <field name="scholarship_id"/>
+                <field name="applications" type="measure"/>
+                <field name="approved_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="scholarship_report_utilisation_view_list" model="ir.ui.view">
+        <field name="name">education.scholarship.report.utilisation.list</field>
+        <field name="model">education.scholarship.report.utilisation</field>
+        <field name="arch" type="xml">
+            <list string="Scholarship Utilisation" create="false" edit="false" delete="false"
+                  decoration-muted="state == 'closed'">
+                <field name="scholarship_id"/>
+                <field name="scholarship_type" optional="show"/>
+                <field name="academic_year_id" optional="show"/>
+                <field name="amount"/>
+                <field name="seats" string="Awards"/>
+                <field name="applications" sum="Total"/>
+                <field name="pending_count" sum="Total"/>
+                <field name="approved_count" sum="Total"/>
+                <field name="rejected_count" sum="Total"/>
+                <field name="seats_left" string="Left"/>
+                <field name="utilisation" string="Used %" widget="progressbar"/>
+                <field name="approved_amount" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-info="state == 'draft'"
+                       decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="scholarship_report_utilisation_view_search" model="ir.ui.view">
+        <field name="name">education.scholarship.report.utilisation.search</field>
+        <field name="model">education.scholarship.report.utilisation</field>
+        <field name="arch" type="xml">
+            <search string="Scholarship Utilisation">
+                <field name="scholarship_id"/>
+                <field name="academic_year_id"/>
+                <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="has_pending" string="With applications awaiting decision"
+                        domain="[('pending_count', '&gt;', 0)]"/>
+                <filter name="awards_left" string="Awards still available"
+                        domain="[('seats_left', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_type" string="Scholarship Type" context="{'group_by': 'scholarship_type'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="scholarship_report_utilisation_action" model="ir.actions.act_window">
+        <field name="name">Scholarship Utilisation</field>
+        <field name="res_model">education.scholarship.report.utilisation</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="scholarship_report_utilisation_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No scholarship programmes yet</p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         3. SCHOLARSHIP DISBURSEMENT  (education.scholarship.report.disbursement)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="scholarship_report_disbursement_view_pivot" model="ir.ui.view">
+        <field name="name">education.scholarship.report.disbursement.pivot</field>
+        <field name="model">education.scholarship.report.disbursement</field>
+        <field name="arch" type="xml">
+            <pivot string="Scholarship Disbursement" sample="1">
+                <field name="scholarship_id" type="row"/>
+                <field name="amount_billed" type="measure"/>
+                <field name="amount_disbursed" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="scholarship_report_disbursement_view_graph" model="ir.ui.view">
+        <field name="name">education.scholarship.report.disbursement.graph</field>
+        <field name="model">education.scholarship.report.disbursement</field>
+        <field name="arch" type="xml">
+            <graph string="Scholarship Disbursement" type="bar" stacked="1" sample="1">
+                <field name="scholarship_id"/>
+                <field name="amount_disbursed" type="measure"/>
+                <field name="amount_pending" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="scholarship_report_disbursement_view_list" model="ir.ui.view">
+        <field name="name">education.scholarship.report.disbursement.list</field>
+        <field name="model">education.scholarship.report.disbursement</field>
+        <field name="arch" type="xml">
+            <list string="Scholarship Disbursement" create="false" edit="false" delete="false"
+                  decoration-warning="state == 'draft'">
+                <field name="invoice_date"/>
+                <field name="scholarship_id"/>
+                <field name="student_id"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="amount_billed" sum="Total"/>
+                <field name="amount_disbursed" sum="Total"/>
+                <field name="amount_pending" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'draft'"
+                       decoration-success="state == 'posted'"/>
+                <field name="payment_state" widget="badge"
+                       decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state in ('partial', 'in_payment')"
+                       decoration-danger="payment_state == 'not_paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="scholarship_report_disbursement_view_search" model="ir.ui.view">
+        <field name="name">education.scholarship.report.disbursement.search</field>
+        <field name="model">education.scholarship.report.disbursement</field>
+        <field name="arch" type="xml">
+            <search string="Scholarship Disbursement">
+                <field name="scholarship_id"/>
+                <field name="student_id"/>
+                <filter name="to_post" string="Bills to post (draft)" domain="[('state', '=', 'draft')]"/>
+                <filter name="unpaid" string="Pending disbursal" domain="[('amount_pending', '&gt;', 0)]"/>
+                <filter name="paid" string="Fully disbursed" domain="[('payment_state', '=', 'paid')]"/>
+                <group>
+                    <filter name="group_scholarship" string="Scholarship" context="{'group_by': 'scholarship_id'}"/>
+                    <filter name="group_type" string="Scholarship Type" context="{'group_by': 'scholarship_type'}"/>
+                    <filter name="group_status" string="Payment Status" context="{'group_by': 'payment_state'}"/>
+                    <filter name="group_month" string="Bill Month" context="{'group_by': 'invoice_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="scholarship_report_disbursement_action" model="ir.actions.act_window">
+        <field name="name">Scholarship Disbursement</field>
+        <field name="res_model">education.scholarship.report.disbursement</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="scholarship_report_disbursement_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No scholarship bills yet</p>
+            <p>A bill is created when a scholarship application is approved.</p>
+        </field>
+    </record>
+
+</odoo>

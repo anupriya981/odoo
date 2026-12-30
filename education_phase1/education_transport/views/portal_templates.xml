@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         Portal Home - Transportation
+         ============================================================ -->
+    <template id="portal_my_home_transportation"
+        name="Portal My Home: Transportation"
+        inherit_id="portal.portal_my_home"
+        priority="48">
+
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+
+            <t t-call="portal.portal_docs_entry">
+
+                <t t-set="title">Transportation</t>
+
+                <t t-set="url">/my/transportation</t>
+
+                <t t-set="count"
+                    t-value="transportation_count"/>
+
+                <t t-set="placeholder_count"
+                    t-value="'transportation_count'"/>
+
+                <t t-set="icon"
+                    t-value="'/education_transport/static/src/transport.svg'"/>
+
+                <t t-set="text">
+                    View your transportation details
+                </t>
+
+            </t>
+
+        </xpath>
+
+    </template>
+
+
+    <!-- ============================================================
+         My Transportation - Current Assignment + History
+         ============================================================ -->
+    <template id="portal_my_transportation"
+        name="My Transportation">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Transportation</t>
+            </t>
+            <!-- ====================================================
+                 No Transportation
+                 ==================================================== -->
+            <t t-if="not current_assignment and not assignment_history">
+                <div class="alert alert-info mt-3" role="alert">
+                    You do not have any transportation assignment yet.
+                </div>
+            </t>
+            <!-- ====================================================
+                 Current Transportation
+                 ==================================================== -->
+            <t t-if="current_assignment">
+                <div class="card mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>
+                            Current Transportation
+                        </span>
+                        <span class="badge badge-pill badge-success"
+                            t-out="dict(
+                                  current_assignment._fields['state'].selection
+                              ).get(current_assignment.state)"/>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Route -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Route</strong>
+                                <div t-out="current_assignment.route_id.name"/>
+                            </div>
+                            <!-- Stop -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Stop</strong>
+                                <div t-out="current_assignment.stop_id.name"/>
+                            </div>
+                            <!-- Academic Year -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Academic Year</strong>
+                                <div t-out="current_assignment.academic_year_id.name"/>
+                            </div>
+                            <!-- Pickup Time -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Pickup Time</strong>
+                                <div>
+                                    <span t-field="current_assignment.stop_id.pickup_time"
+                                        t-options="{'widget': 'float_time'}"/>
+                                </div>
+                            </div>
+                            <!-- Drop Time -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Drop Time</strong>
+                                <div>
+                                    <span t-field="current_assignment.stop_id.drop_time"
+                                        t-options="{'widget': 'float_time'}"/>
+                                </div>
+                            </div>
+                            <!-- Fee Plan -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Fee Plan</strong>
+                                <div
+                                    t-out="dict(
+                                    current_assignment._fields['schedule_type'].selection
+                                ).get(current_assignment.schedule_type)"/>
+                            </div>
+                            <!-- Transport Fee -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Transport Fee</strong>
+                                <div>
+                                    <span t-field="current_assignment.transport_fee"
+                                        t-options="{
+                                              'widget': 'monetary',
+                                              'display_currency': current_assignment.enrollment_id.student_partner_id.currency_id
+                                         }"/>
+                                </div>
+                            </div>
+                            <!-- Next Invoice Date -->
+                            <div class="col-6 col-md-4 mb-3">
+                                <strong>Next Invoice Date</strong>
+                                <div>
+                                    <span t-field="current_assignment.next_invoice_date"/>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Payment Button -->
+                        <a role="button"
+                            class="btn btn-primary"
+                            href="/my/transportation/payment">
+                            Pay Transportation Fees
+                        </a>
+                    </div>
+                </div>
+            </t>
+            <!-- ====================================================
+                 Assignment History
+                 ==================================================== -->
+            <t t-if="assignment_history">
+                <h5 class="mt-4">
+                    Past Assignments
+                </h5>
+                <table class="table table-sm o_portal_my_doc_table">
+                    <thead>
+                        <tr>
+                            <th>
+                                Academic Year
+                            </th>
+                            <th>
+                                Route
+                            </th>
+                            <th>
+                                Stop
+                            </th>
+                            <th>
+                                From
+                            </th>
+                            <th class="text-right">
+                                Fee
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="assignment_history"
+                            t-as="assignment">
+                            <!-- Academic Year -->
+                            <td>
+                                <span t-out="assignment.academic_year_id.name"/>
+                            </td>
+                            <!-- Route -->
+                            <td>
+                                <span t-out="assignment.route_id.name"/>
+                            </td>
+                            <!-- Stop -->
+                            <td>
+                                <span t-out="assignment.stop_id.name"/>
+                            </td>
+                            <!-- From Date -->
+                            <td>
+                                <span t-field="assignment.from_date"/>
+                            </td>
+                            <!-- Fee -->
+                            <td class="text-right">
+                                <span t-field="assignment.transport_fee"
+                                    t-options="{
+                                          'widget': 'monetary',
+                                        'display_currency': assignment.enrollment_id.student_partner_id.currency_id
+                                      }"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </t>
+    </template>
+    <!-- ============================================================
+         Transportation Fee Payment
+         ============================================================ -->
+    <template id="portal_transportation_payment"
+        name="Transportation Fee Payment">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">
+                    Transportation Invoices
+                </t>
+            </t>
+            <!-- ====================================================
+                 No Invoices
+                 ==================================================== -->
+            <t t-if="not invoices">
+                <div class="alert alert-info mt-3"
+                    role="alert">
+                    You have no transportation invoices yet.
+                </div>
+            </t>
+            <!-- ====================================================
+                 Invoices
+                 ==================================================== -->
+            <t t-if="invoices">
+                <table class="table table-sm o_portal_my_doc_table mt-3">
+                    <thead>
+                        <tr>
+                            <th>
+                                Invoice
+                            </th>
+                            <th>
+                                Invoice Date
+                            </th>
+                            <th>
+                                Due Date
+                            </th>
+                            <th class="text-right">
+                                Amount
+                            </th>
+                            <th>
+                                Status
+                            </th>
+                            <th/>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr t-foreach="invoices"
+                            t-as="invoice">
+                            <!-- Invoice -->
+                            <td>
+                                <span t-out="invoice.name"/>
+                            </td>
+                            <!-- Invoice Date -->
+                            <td>
+                                <span t-field="invoice.invoice_date"/>
+                            </td>
+                            <!-- Due Date -->
+                            <td>
+                                <span t-field="invoice.invoice_date_due"/>
+                            </td>
+                            <!-- Amount -->
+                            <td class="text-right">
+                                <span t-field="invoice.amount_total"
+                                    t-options="{
+                                          'widget': 'monetary',
+                                          'display_currency': invoice.currency_id
+                                      }"/>
+                            </td>
+                            <!-- Payment Status -->
+                            <td>
+                                <span t-if="invoice.payment_state in ('paid', 'in_payment')"
+                                    class="badge badge-pill badge-success">
+                                    Paid
+                                </span>
+                                <span t-elif="invoice.payment_state == 'partial'"
+                                    class="badge badge-pill badge-warning">
+                                    Partially Paid
+                                </span>
+                                <span t-else=""
+                                    class="badge badge-pill badge-danger">
+                                    Not Paid
+                                </span>
+                            </td>
+                            <!-- Action -->
+                            <td>
+                                <a t-if="invoice.payment_state not in ('paid', 'in_payment')"
+                                    role="button"
+                                    class="btn btn-sm btn-primary"
+                                    t-attf-href="#{invoice.get_portal_url()}">
+                                    Pay Now
+                                </a>
+                                <a t-else=""
+                                    role="button"
+                                    class="btn btn-sm btn-secondary"
+                                    t-attf-href="#{invoice.get_portal_url()}">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </t>
+    </template>
+</odoo>

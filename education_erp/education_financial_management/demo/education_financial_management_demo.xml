@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ================================================================= -->
+    <!-- 1. Fee Plans (education.fee.plan)                                 -->
+    <!-- Includes Components (education.fee.line) and Schedules            -->
+    <!-- (education.fee.plan.installment)                                  -->
+    <!-- ================================================================= -->
+
+    <!-- Plan 1: B.Tech Computer Science & Engineering (Semester Schedule) -->
+    <record id="fee_plan_btech_cse_2026_2027" model="education.fee.plan">
+        <field name="name">B.Tech Computer Science Fee Plan 2026-27</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="program_id" ref="education_core.program_btech_cse"/>
+        <field name="class_ids" eval="[(6, 0, [ref('education_core.class_btech_cse_a_2025')])]"/>
+        <field name="schedule_type">semester</field>
+        <field name="auto_generate_invoices" eval="True"/>
+        <field name="notes">Standard bi-annual semester fee structure for B.Tech Computer Science and Engineering scholars.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'component': 'Tuition Fee',
+                'fee_type_id': ref('fee_component_type_tuition'),
+                'amount': 50000.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 20,
+                'component': 'Laboratory / Practical Fee',
+                'fee_type_id': ref('fee_component_type_lab'),
+                'amount': 15000.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 30,
+                'component': 'Library &amp; Digital Resources Fee',
+                'fee_type_id': ref('fee_component_type_library'),
+                'amount': 5000.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 40,
+                'component': 'Sports &amp; Campus Activity Fee',
+                'fee_type_id': ref('fee_component_type_activity'),
+                'amount': 4000.0,
+                'due_date': '2026-06-15'
+            })
+        ]"/>
+        <field name="installment_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'name': 'Semester 1 Fee',
+                'percentage': 50.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 20,
+                'name': 'Semester 2 Fee',
+                'percentage': 50.0,
+                'due_date': '2026-11-01'
+            })
+        ]"/>
+    </record>
+
+    <!-- Plan 2: MBA Executive & Management (Quarterly / Term Schedule) -->
+    <record id="fee_plan_mba_2026_2027" model="education.fee.plan">
+        <field name="name">MBA Executive &amp; Management Fee Plan 2026-27</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="program_id" ref="education_core.program_mba"/>
+        <field name="class_ids" eval="[(6, 0, [ref('education_core.class_mba_a_2025')])]"/>
+        <field name="schedule_type">quarterly</field>
+        <field name="auto_generate_invoices" eval="True"/>
+        <field name="notes">Four-term quarterly executive payment schedule for Master of Business Administration candidates.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'component': 'Tuition Fee',
+                'fee_type_id': ref('fee_component_type_tuition'),
+                'amount': 64000.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 20,
+                'component': 'Business Case Studies &amp; Library Fee',
+                'fee_type_id': ref('fee_component_type_library'),
+                'amount': 8000.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 30,
+                'component': 'Leadership Seminar &amp; Activity Fee',
+                'fee_type_id': ref('fee_component_type_activity'),
+                'amount': 8000.0,
+                'due_date': '2026-06-15'
+            })
+        ]"/>
+        <field name="installment_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'name': 'Term 1 Fee',
+                'percentage': 25.0,
+                'due_date': '2026-06-15'
+            }),
+            (0, 0, {
+                'sequence': 20,
+                'name': 'Term 2 Fee',
+                'percentage': 25.0,
+                'due_date': '2026-09-15'
+            }),
+            (0, 0, {
+                'sequence': 30,
+                'name': 'Term 3 Fee',
+                'percentage': 25.0,
+                'due_date': '2026-12-15'
+            }),
+            (0, 0, {
+                'sequence': 40,
+                'name': 'Term 4 Fee',
+                'percentage': 25.0,
+                'due_date': '2027-02-15'
+            })
+        ]"/>
+    </record>
+
+    <!-- Plan 3: BCA Annual Plan (One-time Schedule) -->
+    <record id="fee_plan_bca_2026_2027" model="education.fee.plan">
+        <field name="name">BCA Standard Annual Fee Plan 2026-27</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="program_id" ref="education_core.program_bca"/>
+        <field name="class_ids" eval="[(6, 0, [ref('education_core.class_bca_a_2025')])]"/>
+        <field name="schedule_type">one_time</field>
+        <field name="auto_generate_invoices" eval="True"/>
+        <field name="notes">One-time annual composite fee plan for Bachelor of Computer Applications students.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'component': 'Tuition Fee',
+                'fee_type_id': ref('fee_component_type_tuition'),
+                'amount': 36000.0,
+                'due_date': '2026-07-01'
+            }),
+            (0, 0, {
+                'sequence': 20,
+                'component': 'Computing Laboratory Fee',
+                'fee_type_id': ref('fee_component_type_lab'),
+                'amount': 9000.0,
+                'due_date': '2026-07-01'
+            }),
+            (0, 0, {
+                'sequence': 30,
+                'component': 'Library Fee',
+                'fee_type_id': ref('fee_component_type_library'),
+                'amount': 3000.0,
+                'due_date': '2026-07-01'
+            })
+        ]"/>
+        <field name="installment_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'name': 'Annual / Full Fee',
+                'percentage': 100.0,
+                'due_date': '2026-07-01'
+            })
+        ]"/>
+    </record>
+
+    <!-- Plan 4: Diploma Monthly Schedule Plan -->
+    <record id="fee_plan_diploma_monthly_2026_2027" model="education.fee.plan">
+        <field name="name">Computing Technology Monthly Fee Plan 2026-27</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="program_id" ref="education_core.program_mtech_cse"/>
+        <field name="schedule_type">monthly</field>
+        <field name="auto_generate_invoices" eval="True"/>
+        <field name="notes">Flexible 10-installment monthly subscription schedule for continuing education programs.</field>
+        <field name="line_ids" eval="[
+            (0, 0, {
+                'sequence': 10,
+                'component': 'Instructional Fee',
+                'fee_type_id': ref('fee_component_type_tuition'),
+                'amount': 24000.0,
+                'due_date': '2026-06-01'
+            })
+        ]"/>
+        <field name="installment_ids" eval="[
+            (0, 0, {'sequence': 10, 'name': 'Month 1 (June 2026)', 'percentage': 10.0, 'due_date': '2026-06-01'}),
+            (0, 0, {'sequence': 20, 'name': 'Month 2 (July 2026)', 'percentage': 10.0, 'due_date': '2026-07-01'}),
+            (0, 0, {'sequence': 30, 'name': 'Month 3 (August 2026)', 'percentage': 10.0, 'due_date': '2026-08-01'}),
+            (0, 0, {'sequence': 40, 'name': 'Month 4 (September 2026)', 'percentage': 10.0, 'due_date': '2026-09-01'}),
+            (0, 0, {'sequence': 50, 'name': 'Month 5 (October 2026)', 'percentage': 10.0, 'due_date': '2026-10-01'}),
+            (0, 0, {'sequence': 60, 'name': 'Month 6 (November 2026)', 'percentage': 10.0, 'due_date': '2026-11-01'}),
+            (0, 0, {'sequence': 70, 'name': 'Month 7 (December 2026)', 'percentage': 10.0, 'due_date': '2026-12-01'}),
+            (0, 0, {'sequence': 80, 'name': 'Month 8 (January 2027)', 'percentage': 10.0, 'due_date': '2027-01-01'}),
+            (0, 0, {'sequence': 90, 'name': 'Month 9 (February 2027)', 'percentage': 10.0, 'due_date': '2027-02-01'}),
+            (0, 0, {'sequence': 100, 'name': 'Month 10 (March 2027)', 'percentage': 10.0, 'due_date': '2027-03-01'})
+        ]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Enrollment Linkages & Scholarship Concessions                  -->
+    <!-- ================================================================= -->
+
+    <record id="education_core.enrollment_john_doe" model="education.enrollment">
+        <field name="fee_plan_id" ref="fee_plan_btech_cse_2026_2027"/>
+    </record>
+
+    <record id="education_core.enrollment_sophia_chen" model="education.enrollment">
+        <field name="fee_plan_id" ref="fee_plan_btech_cse_2026_2027"/>
+        <field name="scholarship_amount">10000.0</field>
+    </record>
+
+    <record id="education_core.enrollment_david_miller" model="education.enrollment">
+        <field name="fee_plan_id" ref="fee_plan_mba_2026_2027"/>
+    </record>
+
+    <record id="education_core.enrollment_jane_smith" model="education.enrollment">
+        <field name="fee_plan_id" ref="fee_plan_mba_2026_2027"/>
+    </record>
+
+    <record id="education_core.enrollment_carlos_santana" model="education.enrollment">
+        <field name="fee_plan_id" ref="fee_plan_bca_2026_2027"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Student Scheduled Installments (education.enrollment.installment)-->
+    <!-- ================================================================= -->
+
+    <!-- John Doe Installments (B.Tech - 2 Semesters) -->
+    <record id="inst_john_doe_sem1" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="sequence">10</field>
+        <field name="name">Semester 1 Fee</field>
+        <field name="percentage">50.0</field>
+        <field name="due_date">2026-06-15</field>
+    </record>
+
+    <record id="inst_john_doe_sem2" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="sequence">20</field>
+        <field name="name">Semester 2 Fee</field>
+        <field name="percentage">50.0</field>
+        <field name="due_date">2026-11-01</field>
+    </record>
+
+    <!-- Sophia Chen Installments (B.Tech - with 10k Scholarship Concession) -->
+    <record id="inst_sophia_chen_sem1" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="sequence">10</field>
+        <field name="name">Semester 1 Fee</field>
+        <field name="percentage">50.0</field>
+        <field name="due_date">2026-06-15</field>
+    </record>
+
+    <record id="inst_sophia_chen_sem2" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="sequence">20</field>
+        <field name="name">Semester 2 Fee</field>
+        <field name="percentage">50.0</field>
+        <field name="due_date">2026-11-01</field>
+    </record>
+
+    <!-- David Miller Installments (MBA - 4 Terms) -->
+    <record id="inst_david_miller_term1" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="sequence">10</field>
+        <field name="name">Term 1 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2026-06-15</field>
+    </record>
+
+    <record id="inst_david_miller_term2" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="sequence">20</field>
+        <field name="name">Term 2 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2026-09-15</field>
+    </record>
+
+    <record id="inst_david_miller_term3" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="sequence">30</field>
+        <field name="name">Term 3 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2026-12-15</field>
+    </record>
+
+    <record id="inst_david_miller_term4" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="sequence">40</field>
+        <field name="name">Term 4 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2027-02-15</field>
+    </record>
+
+    <!-- Jane Smith Installments (MBA - 4 Terms) -->
+    <record id="inst_jane_smith_term1" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="sequence">10</field>
+        <field name="name">Term 1 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2026-06-15</field>
+    </record>
+
+    <record id="inst_jane_smith_term2" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="sequence">20</field>
+        <field name="name">Term 2 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2026-10-15</field>
+    </record>
+
+    <record id="inst_jane_smith_term3" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="sequence">30</field>
+        <field name="name">Term 3 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2026-12-15</field>
+    </record>
+
+    <record id="inst_jane_smith_term4" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="sequence">40</field>
+        <field name="name">Term 4 Fee</field>
+        <field name="percentage">25.0</field>
+        <field name="due_date">2027-02-15</field>
+    </record>
+
+    <!-- Carlos Santana Installment (BCA - Annual 100%) -->
+    <record id="inst_carlos_santana_annual" model="education.enrollment.installment">
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="sequence">10</field>
+        <field name="name">Annual / Full Fee</field>
+        <field name="percentage">100.0</field>
+        <field name="due_date">2026-10-31</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Fee Invoices (account.move)                                     -->
+    <!-- Demonstrates Invoiced, Overdue, and Draft Fee Invoices            -->
+    <!-- ================================================================= -->
+
+    <!-- John Doe: Semester 1 Invoice (Posted) -->
+    <record id="invoice_fee_john_doe_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_john_doe"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="installment_id" ref="inst_john_doe_sem1"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-06-15</field>
+        <field name="narration">Fee invoice for John Doe — B.Tech Computer Science Fee Plan 2026-27 (Semester 1 Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_lab'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 25000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_lab'),
+                'name': 'Laboratory / Practical Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 7500.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Library &amp; Digital Resources Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 2500.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Sports &amp; Campus Activity Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- John Doe: Semester 2 Invoice (Draft - Upcoming Semester) -->
+    <record id="invoice_fee_john_doe_sem2" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_john_doe"/>
+        <field name="enrollment_id" ref="education_core.enrollment_john_doe"/>
+        <field name="installment_id" ref="inst_john_doe_sem2"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-10-15</field>
+        <field name="invoice_date_due">2026-11-01</field>
+        <field name="narration">Fee invoice for John Doe — B.Tech Computer Science Fee Plan 2026-27 (Semester 2 Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_lab'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Semester 2 Fee',
+                'quantity': 1,
+                'price_unit': 25000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_lab'),
+                'name': 'Laboratory / Practical Fee — Semester 2 Fee',
+                'quantity': 1,
+                'price_unit': 7500.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Library &amp; Digital Resources Fee — Semester 2 Fee',
+                'quantity': 1,
+                'price_unit': 2500.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Sports &amp; Campus Activity Fee — Semester 2 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- Sophia Chen: Semester 1 Invoice (Posted - with Scholarship Credit) -->
+    <record id="invoice_fee_sophia_chen_sem1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_sophia_chen"/>
+        <field name="enrollment_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="installment_id" ref="inst_sophia_chen_sem1"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-06-15</field>
+        <field name="narration">Fee invoice for Sophia Chen — B.Tech Computer Science Fee Plan 2026-27 (Semester 1 Fee after Scholarship)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_lab'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity'),
+            ref('fee_component_type_other')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 25000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_lab'),
+                'name': 'Laboratory / Practical Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 7500.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Library &amp; Digital Resources Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 2500.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Sports &amp; Campus Activity Fee — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_other'),
+                'name': 'Scholarship / Concession Credit — Semester 1 Fee',
+                'quantity': 1,
+                'price_unit': -5000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- David Miller: Term 1 Invoice (Posted) -->
+    <record id="invoice_fee_david_miller_term1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_david_miller"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="installment_id" ref="inst_david_miller_term1"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-06-15</field>
+        <field name="narration">Fee invoice for David Miller — MBA Executive Fee Plan 2026-27 (Term 1 Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Term 1 Fee',
+                'quantity': 1,
+                'price_unit': 16000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Business Case Studies &amp; Library Fee — Term 1 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Leadership Seminar &amp; Activity Fee — Term 1 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- David Miller: Term 2 Invoice (Posted - OVERDUE past September 15, 2026) -->
+    <record id="invoice_fee_david_miller_term2" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_david_miller"/>
+        <field name="enrollment_id" ref="education_core.enrollment_david_miller"/>
+        <field name="installment_id" ref="inst_david_miller_term2"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-09-01</field>
+        <field name="invoice_date_due">2026-09-15</field>
+        <field name="narration">Fee invoice for David Miller — MBA Executive Fee Plan 2026-27 (Term 2 Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Term 2 Fee',
+                'quantity': 1,
+                'price_unit': 16000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Business Case Studies &amp; Library Fee — Term 2 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Leadership Seminar &amp; Activity Fee — Term 2 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- Jane Smith: Term 1 Invoice (Posted) -->
+    <record id="invoice_fee_jane_smith_term1" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_jane_smith"/>
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="installment_id" ref="inst_jane_smith_term1"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-06-01</field>
+        <field name="invoice_date_due">2026-06-15</field>
+        <field name="narration">Fee invoice for Jane Smith — MBA Executive Fee Plan 2026-27 (Term 1 Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Term 1 Fee',
+                'quantity': 1,
+                'price_unit': 16000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Business Case Studies &amp; Library Fee — Term 1 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Leadership Seminar &amp; Activity Fee — Term 1 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- Jane Smith: Term 2 Invoice (Posted - INVOICED with upcoming due date October 15, 2026) -->
+    <record id="invoice_fee_jane_smith_term2" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_jane_smith"/>
+        <field name="enrollment_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="installment_id" ref="inst_jane_smith_term2"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-09-20</field>
+        <field name="invoice_date_due">2026-10-15</field>
+        <field name="narration">Fee invoice for Jane Smith — MBA Executive Fee Plan 2026-27 (Term 2 Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_library'),
+            ref('fee_component_type_activity')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Term 2 Fee',
+                'quantity': 1,
+                'price_unit': 16000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Business Case Studies &amp; Library Fee — Term 2 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_activity'),
+                'name': 'Leadership Seminar &amp; Activity Fee — Term 2 Fee',
+                'quantity': 1,
+                'price_unit': 2000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- Carlos Santana: Annual Fee Invoice (Posted - due October 31, 2026) -->
+    <record id="invoice_fee_carlos_santana_annual" model="account.move">
+        <field name="partner_id" ref="education_core.partner_student_carlos_santana"/>
+        <field name="enrollment_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="installment_id" ref="inst_carlos_santana_annual"/>
+        <field name="move_type">out_invoice</field>
+        <field name="invoice_type">general</field>
+        <field name="invoice_date">2026-07-01</field>
+        <field name="invoice_date_due">2026-10-31</field>
+        <field name="narration">Fee invoice for Carlos Santana — BCA Standard Annual Fee Plan 2026-27 (Annual / Full Fee)</field>
+        <field name="fee_component_ids" eval="[(6, 0, [
+            ref('fee_component_type_tuition'),
+            ref('fee_component_type_lab'),
+            ref('fee_component_type_library')
+        ])]"/>
+        <field name="invoice_line_ids" eval="[
+            (0, 0, {
+                'product_id': ref('product_fee_tuition'),
+                'name': 'Tuition Fee — Annual / Full Fee',
+                'quantity': 1,
+                'price_unit': 36000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_lab'),
+                'name': 'Computing Laboratory Fee — Annual / Full Fee',
+                'quantity': 1,
+                'price_unit': 9000.0
+            }),
+            (0, 0, {
+                'product_id': ref('product_fee_library'),
+                'name': 'Library Fee — Annual / Full Fee',
+                'quantity': 1,
+                'price_unit': 3000.0
+            })
+        ]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. Link Invoices back to Installments                             -->
+    <!-- ================================================================= -->
+
+    <record id="inst_john_doe_sem1" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_john_doe_sem1"/>
+    </record>
+
+    <record id="inst_john_doe_sem2" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_john_doe_sem2"/>
+    </record>
+
+    <record id="inst_sophia_chen_sem1" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_sophia_chen_sem1"/>
+    </record>
+
+    <record id="inst_david_miller_term1" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_david_miller_term1"/>
+    </record>
+
+    <record id="inst_david_miller_term2" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_david_miller_term2"/>
+    </record>
+
+    <record id="inst_jane_smith_term1" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_jane_smith_term1"/>
+    </record>
+
+    <record id="inst_jane_smith_term2" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_jane_smith_term2"/>
+    </record>
+
+    <record id="inst_carlos_santana_annual" model="education.enrollment.installment">
+        <field name="invoice_id" ref="invoice_fee_carlos_santana_annual"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 6. Post Confirmed Invoices (action_post)                           -->
+    <!-- (Leaves invoice_fee_john_doe_sem2 in Draft state)                 -->
+    <!-- ================================================================= -->
+
+    <function model="account.move" name="action_post">
+        <value eval="[
+            ref('invoice_fee_john_doe_sem1'),
+            ref('invoice_fee_sophia_chen_sem1'),
+            ref('invoice_fee_david_miller_term1'),
+            ref('invoice_fee_david_miller_term2'),
+            ref('invoice_fee_jane_smith_term1'),
+            ref('invoice_fee_jane_smith_term2'),
+            ref('invoice_fee_carlos_santana_annual')
+        ]"/>
+    </function>
+
+    <!-- ================================================================= -->
+    <!-- 7. Refresh Enrollment Computed Invoice Metrics                    -->
+    <!-- ================================================================= -->
+
+    <function model="education.enrollment" name="_compute_invoice_info">
+        <value eval="[
+            ref('education_core.enrollment_john_doe'),
+            ref('education_core.enrollment_sophia_chen'),
+            ref('education_core.enrollment_david_miller'),
+            ref('education_core.enrollment_jane_smith'),
+            ref('education_core.enrollment_carlos_santana')
+        ]"/>
+    </function>
+
+ </odoo>

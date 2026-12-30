@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- account.move list view inherit -->
+    <record id="account_move_view_list_inherit_fee" model="ir.ui.view">
+        <field name="name">account.move.view.list.inherit.fee</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="student_name" optional="show"/>
+                <field name="class_id" optional="show"/>
+                <field name="academic_year_id" optional="hide"/>
+                <field name="invoice_line_labels" string="Fee Components" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- account.move form view inherit -->
+    <record id="account_move_view_form_inherit_education" model="ir.ui.view">
+        <field name="name">account.move.view.form.inherit.education</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[('enrollment_ids', '!=', False)]</attribute>
+                <attribute name="context">
+                    {
+                        'res_partner_search_mode': (context.get('default_move_type', 'entry') in ('out_invoice', 'out_refund', 'out_receipt')) and 'customer' or 'supplier',
+                        'show_address': 1,
+                        'default_is_company': True,
+                        'show_vat': True,
+                    }
+                </attribute>
+            </xpath>
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <field name="enrollment_id" readonly="True" invisible="not enrollment_id"/>
+                <field name="installment_id" readonly="True" invisible="not installment_id"/>
+                <field name="fee_component_ids"
+                       string="Fee Components"
+                       widget="many2many_tags"
+                       readonly="True"
+                       invisible="not fee_component_ids"
+                       help="Fee component types included in this invoice."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- account.move search view inherit -->
+    <record id="account_move_view_search_inherit_fee" model="ir.ui.view">
+        <field name="name">account.move.view.search.inherit.fee</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_reference']" position="after">
+                <field name="fee_component_ids"/>
+            </xpath>
+            <xpath expr="//group/filter[@name='salesperson']" position="before">
+                <filter string="Fee Type"
+                        name="group_by_component"
+                        domain="[]"
+                        context="{'group_by': 'fee_component_ids'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- account.move action: fee invoices -->
+    <record id="action_edu_fee_invoices" model="ir.actions.act_window">
+        <field name="name">Fee Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('partner_id.enrollment_ids', '!=', False), ('move_type', '=', 'out_invoice')]</field>
+        <field name="context">{'default_move_type': 'out_invoice'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No fee invoices yet</p>
+            <p>Generate invoices from an enrollment's Fees tab.</p>
+        </field>
+    </record>
+
+    <!-- account.move action override: customer invoices -->
+    <record id="account.action_move_out_invoice_type" model="ir.actions.act_window">
+        <field name="domain">[('move_type', 'in', ('out_invoice', 'out_refund', 'out_receipt')), ('partner_id.enrollment_ids', '!=', False)]</field>
+    </record>
+ </odoo>

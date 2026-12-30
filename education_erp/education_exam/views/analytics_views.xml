@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── 1. Pivot View ────────────────────────────────────────────────── -->
+    <record id="education_analytics_exam_pass_rate_view_pivot" model="ir.ui.view">
+        <field name="name">education.analytics.exam.pass.rate.pivot</field>
+        <field name="model">education.analytics.exam.pass.rate</field>
+        <field name="arch" type="xml">
+            <pivot string="Exam Pass Rate">
+                <field name="exam_name" type="row"/>
+                <field name="pass_rate" type="measure"/>
+                <field name="passed_count" type="measure"/>
+                <field name="failed_count" type="measure"/>
+                <field name="total_students" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ── 2. Graph View ────────────────────────────────────────────────── -->
+    <record id="education_analytics_exam_pass_rate_view_graph" model="ir.ui.view">
+        <field name="name">education.analytics.exam.pass.rate.graph</field>
+        <field name="model">education.analytics.exam.pass.rate</field>
+        <field name="arch" type="xml">
+            <graph string="Exam Pass Rate" type="bar">
+                <field name="exam_name"/>
+                <field name="pass_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ── 3. List View ─────────────────────────────────────────────────── -->
+    <record id="education_analytics_exam_pass_rate_view_list" model="ir.ui.view">
+        <field name="name">education.analytics.exam.pass.rate.list</field>
+        <field name="model">education.analytics.exam.pass.rate</field>
+        <field name="arch" type="xml">
+            <list string="Exam Pass Rate" create="false" edit="false" delete="false">
+                <field name="exam_name" string="Exam"/>
+                <field name="exam_type" string="Type"/>
+                <field name="class_name" string="Class"/>
+                <field name="total_students" string="Total"/>
+                <field name="passed_count" string="Passed"/>
+                <field name="failed_count" string="Failed"/>
+                <field name="pass_rate" string="Pass Rate (%)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── 4. Search View ───────────────────────────────────────────────── -->
+    <record id="education_analytics_exam_pass_rate_view_search" model="ir.ui.view">
+        <field name="name">education.analytics.exam.pass.rate.search</field>
+        <field name="model">education.analytics.exam.pass.rate</field>
+        <field name="arch" type="xml">
+            <search string="Exam Pass Rate">
+                <field name="exam_name" string="Exam"/>
+                <field name="class_name" string="Class"/>
+                <group>
+                    <filter name="group_by_exam" string="Exam"
+                            context="{'group_by': 'exam_name'}"/>
+                    <filter name="group_by_type" string="Exam Type"
+                            context="{'group_by': 'exam_type'}"/>
+                    <filter name="group_by_class" string="Class"
+                            context="{'group_by': 'class_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── 5. Action ────────────────────────────────────────────────────── -->
+    <record id="education_analytics_exam_pass_rate_action" model="ir.actions.act_window">
+        <field name="name">Exam Pass Rate</field>
+        <field name="res_model">education.analytics.exam.pass.rate</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="education_analytics_exam_pass_rate_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No exam result data found.
+            </p>
+        </field>
+    </record>
+
+</odoo>

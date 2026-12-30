@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Fleet Vehicle Form Inherit ──────────────────────────────────────── -->
+    <record id="fleet_vehicle_view_form_inherit_transport" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.transport</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <field name="vehicle_properties" position="before">
+                <group string="School Transport" name="school_transport">
+                    <field name="is_school_vehicle" widget="boolean_toggle"/>
+                    <field name="route_id"
+                           options="{'no_create': True}"
+                           invisible="not is_school_vehicle"/>
+                    <field name="condition"
+                           widget="badge"
+                           decoration-success="condition == 'good'"
+                           decoration-warning="condition == 'fair'"
+                           decoration-danger="condition == 'poor'"
+                           invisible="not is_school_vehicle"/>
+                    <field name="last_service_date"
+                           invisible="not is_school_vehicle"/>
+                </group>
+            </field>
+        </field>
+    </record>
+
+    <!-- ── Fleet Vehicle Dedicated School Transport List View ──────────────── -->
+    <record id="fleet_vehicle_view_list_transport" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list.transport</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="School Vehicles">
+                <field name="license_plate"/>
+                <field name="model_id"/>
+                <field name="seats" optional="show"/>
+                <field name="driver_id"/>
+                <field name="route_id"/>
+                <field name="last_service_date" optional="show"/>
+                <field name="condition"
+                       widget="badge"
+                       decoration-success="condition == 'good'"
+                       decoration-warning="condition == 'fair'"
+                       decoration-danger="condition == 'poor'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Fleet Vehicle Dedicated School Transport Search View ────────────── -->
+    <record id="fleet_vehicle_view_search_transport" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.transport</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <search string="Search School Vehicles">
+                <field name="license_plate"/>
+                <field name="model_id"/>
+                <field name="driver_id"/>
+                <field name="route_id"/>
+                <separator/>
+                <filter name="filter_condition_good"
+                        string="Good Condition"
+                        domain="[('condition', '=', 'good')]"/>
+                <filter name="filter_condition_fair"
+                        string="Fair Condition"
+                        domain="[('condition', '=', 'fair')]"/>
+                <filter name="filter_condition_poor"
+                        string="Poor Condition"
+                        domain="[('condition', '=', 'poor')]"/>
+                <group>
+                    <filter name="group_by_route"
+                            string="Route"
+                            context="{'group_by': 'route_id'}"/>
+                    <filter name="group_by_condition"
+                            string="Condition"
+                            context="{'group_by': 'condition'}"/>
+                    <filter name="group_by_model"
+                            string="Model"
+                            context="{'group_by': 'model_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Fleet Vehicle Window Action ─────────────────────────────────────── -->
+    <record id="fleet_vehicle_action_transport" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_school_vehicle', '=', True)]</field>
+        <field name="context">{'default_is_school_vehicle': True}</field>
+        <field name="search_view_id" ref="fleet_vehicle_view_search_transport"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first school vehicle
+            </p>
+            <p>Add vehicles, assign drivers and routes to manage your fleet.</p>
+        </field>
+    </record>
+
+    <!-- ── Explicit List View Mode Attachment ──────────────────────────────── -->
+    <record id="fleet_vehicle_action_transport_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="fleet_vehicle_view_list_transport"/>
+        <field name="act_window_id" ref="fleet_vehicle_action_transport"/>
+    </record>
+
+ </odoo>

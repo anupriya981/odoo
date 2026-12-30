@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ─── Form View ─────────────────────────────────────────────────────── -->
+    <record id="view_multi_step_approval_form" model="ir.ui.view">
+        <field name="name">multi.step.approval.form</field>
+        <field name="model">multi.step.approval</field>
+        <field name="arch" type="xml">
+            <form string="Approval Request">
+                <header>
+                    <!-- Manager Approve (manager → finance) -->
+                    <button name="action_manager_approve"
+                            string="Manager Approve"
+                            type="object"
+                            class="btn-primary"/>
+
+                    <!-- Finance Approve (finance → approved) -->
+                    <button name="action_finance_approve"
+                            string="Finance Approve"
+                            type="object"
+                            class="btn-primary"/>
+
+<!--                    &lt;!&ndash; Reject (available during manager and finance stages) &ndash;&gt;-->
+<!--                    <button name="action_reject"-->
+<!--                            string="Reject"-->
+<!--                            type="object"-->
+<!--                            class="btn-danger"-->
+<!--                            invisible="state not in ['manager', 'finance']"/>-->
+
+                    <!-- Reset to Draft (from rejected) -->
+<!--                    <button name="action_reset_to_draft"-->
+<!--                            string="Reset to Draft"-->
+<!--                            type="object"-->
+<!--                            invisible="state != 'rejected'"/>-->
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,manager,finance,approved"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. APR/2024/0001"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Approvers">
+                            <field name="manager_id"/>
+                            <field name="finance_manager_id"/>
+                        </group>
+<!--                        <group string="Dates">-->
+<!--&lt;!&ndash;                            <field name="request_date"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <field name="approved_date"&ndash;&gt;-->
+<!--                                   invisible="state != 'approved'"/>-->
+<!--                        </group>-->
+                    </group>
+
+                    <group string="Description">
+                        <field name="description"
+                               nolabel="1"
+                               colspan="2"
+                               placeholder="Provide details about this approval request..."/>
+                    </group>
+                </sheet>
+
+                <!-- Chatter (message thread + activity log) -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Tree / List View ─────────────────────────────────────────────── -->
+    <record id="view_multi_step_approval_tree" model="ir.ui.view">
+        <field name="name">multi.step.approval.tree</field>
+        <field name="model">multi.step.approval</field>
+        <field name="arch" type="xml">
+            <list string="Approval Requests" decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'"
+                  decoration-warning="state in ['manager', 'finance']">
+                <field name="name"/>
+                <field name="manager_id"/>
+                <field name="finance_manager_id"/>
+<!--                <field name="request_date"/>-->
+<!--                <field name="approved_date" optional="show"/>-->
+                <field name="state"
+                       widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-warning="state in ['manager', 'finance']"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Action ───────────────────────────────────────────────────────── -->
+    <record id="action_multi_step_approval" model="ir.actions.act_window">
+        <field name="name">Approval Requests</field>
+        <field name="res_model">multi.step.approval</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first approval request!
+            </p>
+            <p>
+                Use this form to submit multi-step approval requests that will be
+                routed to your Manager and Finance Manager automatically.
+            </p>
+        </field>
+    </record>
+
+    <!-- ─── Menu ─────────────────────────────────────────────────────────── -->
+    <menuitem id="menu_multi_step_approval_root"
+              name="Approvals"
+              sequence="90"/>
+
+    <menuitem id="menu_multi_step_approval_requests"
+              name="Approval Requests"
+              parent="menu_multi_step_approval_root"
+              action="action_multi_step_approval"
+              sequence="10"/>
+</odoo>

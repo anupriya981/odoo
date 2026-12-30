@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="education_financial_management.Dashboard">
+        <div class="o_fd_dashboard o_action">
+            <div class="o_fd_dashboard_body" t-att-class="bodyClass">
+
+                <!-- ── Header + filters ───────────────────────────── -->
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+                    <div>
+                        <h2 class="mb-0">Finance Dashboard</h2>
+                        <span class="text-muted">Fee billing, collections, outstanding balances and ageing</span>
+                    </div>
+                    <div class="o_fd_filters">
+                        <select class="form-select" t-on-change="onPeriodChange" title="Period">
+                            <t t-foreach="periods" t-as="p" t-key="p.key">
+                                <option t-att-value="p.key" t-att-selected="p.key === state.period"><t t-out="p.label"/></option>
+                            </t>
+                        </select>
+                        <t t-if="state.period === 'custom'">
+                            <input type="date" class="form-control" t-att-value="state.date_from" t-on-change="(ev) => this.onDateChange('date_from', ev)"/>
+                            <input type="date" class="form-control" t-att-value="state.date_to" t-on-change="(ev) => this.onDateChange('date_to', ev)"/>
+                        </t>
+                        <t t-if="state.data">
+                            <select class="form-select" t-on-change="(ev) => this.onFilterChange('academic_year_id', ev)" title="Academic year">
+                                <option value="">All Academic Years</option>
+                                <t t-foreach="state.data.year_options" t-as="y" t-key="y.id">
+                                    <option t-att-value="y.id" t-att-selected="sameId(y.id, state.academic_year_id)"><t t-out="y.name"/></option>
+                                </t>
+                            </select>
+                            <select class="form-select" t-on-change="(ev) => this.onFilterChange('class_id', ev)" title="Class">
+                                <option value="">All Classes</option>
+                                <t t-foreach="state.data.class_options" t-as="c" t-key="c.id">
+                                    <option t-att-value="c.id" t-att-selected="sameId(c.id, state.class_id)"><t t-out="c.name"/></option>
+                                </t>
+                            </select>
+                        </t>
+                        <select class="form-select" t-on-change="(ev) => this.onFilterChange('category', ev)" title="Fee category">
+                            <option value="">All Fee Types</option>
+                            <t t-foreach="categories" t-as="cat" t-key="cat.key">
+                                <option t-att-value="cat.key" t-att-selected="cat.key === state.category"><t t-out="cat.label"/></option>
+                            </t>
+                        </select>
+                        <button t-if="hasActiveFilters" class="btn btn-link text-nowrap" t-on-click="resetFilters">
+                            <i class="fa fa-times me-1"/>Reset
+                        </button>
+                        <button class="btn btn-light border" t-on-click="() => this.load()" title="Refresh">
+                            <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/>
+                        </button>
+                    </div>
+                </div>
+
+                <div t-if="state.loading and !state.data" class="text-center text-muted py-5">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"/>
+                </div>
+
+                <t t-if="state.data">
+                    <t t-set="d" t-value="state.data"/>
+                    <t t-set="k" t-value="d.kpis"/>
+
+                    <!-- ── Needs attention ─────────────────────────── -->
+                    <div class="o_fd_attention mb-3">
+                        <t t-if="attention.length">
+                            <span class="fw-semibold me-1"><i class="fa fa-bell-o me-1"/>Needs attention</span>
+                            <t t-foreach="attention" t-as="item" t-key="item_index">
+                                <button type="button" t-attf-class="btn btn-sm o_fd_chip o_fd_chip_#{item.tone}" t-on-click="item.click">
+                                    <i t-attf-class="fa #{item.icon} me-1"/><t t-out="item.text"/>
+                                </button>
+                            </t>
+                        </t>
+                        <span t-else="" class="text-success fw-semibold">
+                            <i class="fa fa-check-circle me-1"/>All fees are on track — nothing needs attention.
+                        </span>
+                    </div>
+
+                    <!-- ── KPI cards ───────────────────────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-file-text-o'" tone="'primary'" value="money(k.billed)" label="'Fees billed'"
+                                     sub="periodLabel + ' · ' + k.billed_count + ' invoices'" onClick="() => this.onBilled()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-check-circle'" tone="'success'" value="money(k.cash)" label="'Payments received'"
+                                     sub="periodLabel + ' · ' + k.cash_count + ' payments'" onClick="() => this.onCash()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-percent'" tone="rateTone(k.collection_rate)" value="k.collection_rate + '%'" label="'Collection rate'"
+                                     sub="'of fees billed in the period'" onClick="() => this.onCollectionRate()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-money'" tone="'info'" value="money(k.outstanding)" label="'Outstanding fees'"
+                                     sub="k.unpaid_count + ' unpaid invoices · as of today'" onClick="() => this.onOutstanding()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-exclamation-triangle'" tone="k.overdue_count ? 'danger' : 'success'" value="money(k.overdue)" label="'Overdue fees'"
+                                     sub="k.overdue_count + ' overdue invoices'" onClick="() => this.onOverdue()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-users'" tone="k.students_with_dues ? 'warning' : 'success'" value="k.students_with_dues" label="'Students with dues'"
+                                     onClick="() => this.onStudentsWithDues()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-calendar'" tone="'info'" value="money(k.due_soon)" label="'Due in next 30 days'"
+                                     sub="k.due_soon_count + ' invoices'" onClick="() => this.onDueSoon()"/>
+                        </div>
+                        <div class="col-6 col-xl-3">
+                            <KpiCard icon="'fa-files-o'" tone="k.to_invoice ? 'warning' : 'success'" value="k.to_invoice" label="'Instalments to invoice'"
+                                     sub="'due, but no invoice yet'" onClick="() => this.onToInvoice()"/>
+                        </div>
+                    </div>
+
+                    <!-- ── Trend + student fee status ──────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-lg-7">
+                            <div class="o_fd_panel h-100">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="o_fd_title">Billed vs received <small class="text-muted fw-normal">· last 6 months</small></h5>
+                                    <div class="small">
+                                        <span class="me-3"><span class="o_fd_dot bg-primary"/>Billed</span>
+                                        <span><span class="o_fd_dot bg-success"/>Received</span>
+                                    </div>
+                                </div>
+                                <TrendBars rows="trendRows" compact="true"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <div class="o_fd_panel h-100">
+                                <h5 class="o_fd_title">Student fee status</h5>
+                                <DonutChart segments="statusSegments" centerValue="statusTotal" centerLabel="'active students'"
+                                            legendTitle="'Click to list students'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Ageing / by class / by journal ──────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-lg-4">
+                            <div class="o_fd_panel h-100">
+                                <h5 class="o_fd_title">Outstanding by ageing <small class="text-muted fw-normal">· as of today</small></h5>
+                                <BarList rows="ageingRows" tone="'warning'"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <div class="o_fd_panel h-100">
+                                <h5 class="o_fd_title">Outstanding by class</h5>
+                                <BarList rows="classRows" tone="'danger'"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <div class="o_fd_panel h-100">
+                                <h5 class="o_fd_title">Received by journal <small class="text-muted fw-normal">· <t t-out="periodLabel"/></small></h5>
+                                <DonutChart segments="journalSegments" centerValue="money(k.cash)" centerLabel="'received'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Income by component / daily receipts ───── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-lg-5">
+                            <div class="o_fd_panel h-100">
+                                <h5 class="o_fd_title">Fee income by component <small class="text-muted fw-normal">· billed, <t t-out="periodLabel"/></small></h5>
+                                <BarList rows="componentRows" tone="'primary'"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-7">
+                            <div class="o_fd_panel h-100">
+                                <h5 class="o_fd_title">Daily receipts <small class="text-muted fw-normal">· last days of <t t-out="periodLabel"/></small></h5>
+                                <TrendBars rows="dailyRows" compact="true" tone="'success'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Defaulters / overdue ────────────────────── -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-xl-6">
+                            <div class="o_fd_panel h-100">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_fd_title">Highest outstanding balances</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.onStudentsWithDues()">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Status</th><th class="text-end">Paid</th><th class="text-end">Due</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="d.defaulters" t-as="e" t-key="e.id">
+                                                <tr class="o_fd_clickable" t-on-click="() => this.openRecord('education.enrollment', e.id)">
+                                                    <td><strong><t t-out="e.student"/></strong><div class="small text-muted"><t t-out="e.class"/></div></td>
+                                                    <td><span t-attf-class="badge text-bg-#{stateTone(e.state)}"><t t-out="stateLabel(e.state)"/></span></td>
+                                                    <td class="text-end"><t t-out="money(e.paid)"/></td>
+                                                    <td class="text-end"><strong><t t-out="money(e.due)"/></strong></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!d.defaulters.length"><td colspan="4" class="text-center text-muted py-4">No student has outstanding fees 🎉</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-6">
+                            <div class="o_fd_panel h-100">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_fd_title text-danger">Longest overdue invoices</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.onOverdue()">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Due date</th><th>Overdue</th><th class="text-end">Amount</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="d.overdue_invoices" t-as="inv" t-key="inv.id">
+                                                <tr class="o_fd_clickable" t-on-click="() => this.openRecord('account.move', inv.id)">
+                                                    <td><t t-out="inv.student"/><div class="small text-muted"><t t-out="inv.class"/></div></td>
+                                                    <td><t t-out="inv.due_date"/></td>
+                                                    <td><span class="text-danger"><t t-out="inv.days"/> days</span></td>
+                                                    <td class="text-end"><t t-out="money(inv.amount)"/></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!d.overdue_invoices.length"><td colspan="4" class="text-center text-muted py-4">No overdue invoices 🎉</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Upcoming dues / recent payments ─────────── -->
+                    <div class="row g-3">
+                        <div class="col-12 col-xl-6">
+                            <div class="o_fd_panel h-100">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_fd_title">Due in the next 7 days</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.onDueSoon()">Next 30 days</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Due date</th><th class="text-end">In</th><th class="text-end">Amount</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="d.upcoming" t-as="inv" t-key="inv.id">
+                                                <tr class="o_fd_clickable" t-on-click="() => this.openRecord('account.move', inv.id)">
+                                                    <td><t t-out="inv.student"/><div class="small text-muted"><t t-out="inv.class"/></div></td>
+                                                    <td><t t-out="inv.due_date"/></td>
+                                                    <td class="text-end"><t t-out="-inv.days"/> days</td>
+                                                    <td class="text-end"><t t-out="money(inv.amount)"/></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!d.upcoming.length"><td colspan="4" class="text-center text-muted py-4">Nothing falls due this week.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-6">
+                            <div class="o_fd_panel h-100">
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="o_fd_title">Recent payments</h5>
+                                    <a href="#" class="small" t-on-click.prevent="() => this.onCash()">View all</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle mb-0">
+                                        <thead><tr><th>Student</th><th>Date</th><th>Journal</th><th class="text-end">Amount</th></tr></thead>
+                                        <tbody>
+                                            <t t-foreach="d.recent_payments" t-as="p" t-key="p.id">
+                                                <tr class="o_fd_clickable" t-on-click="() => this.openRecord('account.payment', p.id)">
+                                                    <td><t t-out="p.student"/><div class="small text-muted"><t t-out="p.name"/></div></td>
+                                                    <td><t t-out="p.date"/></td>
+                                                    <td><t t-out="p.journal"/></td>
+                                                    <td class="text-end"><strong class="text-success"><t t-out="money(p.amount)"/></strong></td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="!d.recent_payments.length"><td colspan="4" class="text-center text-muted py-4">No payments received yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

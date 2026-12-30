@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal Record Rule for Discipline Cases -->
+    <record id="rule_discipline_case_portal" model="ir.rule">
+        <field name="name">Portal users: see own discipline cases</field>
+        <field name="model_id" ref="model_education_discipline_case"/>
+        <field name="domain_force">[('enrollment_id.student_partner_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- ── Multi-company: education.discipline.case ───────────────────────── -->
+    <record id="rule_discipline_case" model="ir.rule">
+        <field name="name">Discipline case: company isolation</field>
+        <field name="model_id" ref="model_education_discipline_case"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.school.rule ───────────────────────── -->
+    <record id="rule_school_rule" model="ir.rule">
+        <field name="name">School Rule: company isolation</field>
+        <field name="model_id" ref="model_education_school_rule"/>
+        <field name="domain_force">
+            ['|', ('company_id', '=', False),
+            ('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+ </odoo>

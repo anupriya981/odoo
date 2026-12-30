@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="owl_advanced_training.ExternalListenerDemo" owl="1">
+        <div class="topic-card mt-4">
+            <h2>2. useExternalListener</h2>
+            <p>
+                The <code>useExternalListener</code> hook registers an event listener on an external target 
+                (like <code>window</code> or <code>document</code>). The listener is automatically removed when the component is unmounted.
+            </p>
+
+            <div class="demo-area">
+                <p>Resize your browser window to see updates:</p>
+                <ul>
+                    <li>Window Width: <strong class="text-success"><t t-esc="state.windowWidth"/>px</strong></li>
+                    <li>Window Height: <strong class="text-success"><t t-esc="state.windowHeight"/>px</strong></li>
+                    <!-- TODO (Task): Add line to display scroll position -->
+                     <li>Scroll position: <strong><t t-esc="state.scrollY"/>px</strong></li>
+
+                </ul>
+            </div>
+
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>external_listener.js</code> and uncomment the state for <code>scrollY</code>.</p>
+                <p>2. Add a new <code>useExternalListener</code> targeting the window "scroll" event.</p>
+                <p>3. Implement the <code>onScroll</code> method to update state.</p>
+                <p>4. Uncomment HTML code in <code>external_listener.xml</code> to display the scroll position.</p>
+            </div>
+             <div class="editable-field mt-4 p-3 border rounded"
+                 t-att-class="state.isEditable ? 'bg-warning' : 'bg-light'"
+                 t-on-dblclick="onDoubleClick">
+
+                <span t-if="!state.isEditable">
+                    <t t-esc="state.textValue"/>
+                </span>
+
+                <input t-if="state.isEditable"
+                       t-model="state.textValue"
+                       t-on-input="onInputChange"
+                       class="form-control"
+                       placeholder="Type here..."/>
+
+                <small class="text-muted d-block mt-1">
+                    Double-click to toggle edit mode (color changes too!)
+                </small>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

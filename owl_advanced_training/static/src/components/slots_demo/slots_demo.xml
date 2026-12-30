@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Layout Component Template -->
+    <t t-name="owl_advanced_training.CardLayout" owl="1">
+        <div class="card mt-3">
+            <div class="card-header bg-light">
+                <t t-slot="header">
+                    <!-- Default Header Content -->
+                    <span class="text-muted">Default Header Empty</span>
+                </t>
+                
+                <!-- TODO (Task): Render the actions slot on the right -->
+                <!-- <div class="float-end">
+                    <t t-slot="actions"/>
+                </div> -->
+            </div>
+            
+            <div class="card-body">
+                <t t-slot="default">
+                    <!-- Default Body Content -->
+                    <p>Default body empty.</p>
+                </t>
+            </div>
+            
+            <t t-if="props.slots.footer">
+                <div class="card-footer bg-light">
+                    <t t-slot="footer"/>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Parent (Demo) Template -->
+    <t t-name="owl_advanced_training.SlotsDemo" owl="1">
+        <div class="topic-card mt-4">
+            <h2>4. t-slot &amp; t-set-slot</h2>
+            <p>
+                Slots allow passing markup/templates into a child component. This is essential for building generic layouts, like dialogs or custom cards.
+            </p>
+
+            <div class="demo-area">
+                <CardLayout>
+                    <t t-set-slot="header">
+                        <strong>Custom Header from Parent!</strong>
+                    </t>
+                    
+                    <t t-set-slot="default">
+                        <p>This is the main body content injected via the default slot.</p>
+                    </t>
+                    
+                    <t t-set-slot="footer">
+                        <small>Footer Content Here</small>
+                    </t>
+
+                    <!-- TODO (Task): Inject the actions slot -->
+                    <!-- <t t-set-slot="actions">
+                        <button class="btn btn-sm btn-outline-primary">Action Btn</button>
+                    </t> -->
+                </CardLayout>
+            </div>
+
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>slots_demo.js</code> and add <code>actions</code> to the slot shape definition.</p>
+                <p>2. Open <code>slots_demo.xml</code> and uncomment the <code>t-slot="actions"</code> in the layout.</p>
+                <p>3. Uncomment the <code>t-set-slot="actions"</code> in the parent to render the button.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

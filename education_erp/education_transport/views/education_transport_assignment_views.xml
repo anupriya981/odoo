@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Education Transport Assignment Form View ────────────────────────── -->
+    <record id="education_transport_assignment_view_form" model="ir.ui.view">
+        <field name="name">education.transport.assignment.form</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Transport Assignment">
+                <header>
+                    <button name="action_create_invoice"
+                            string="Create Invoice"
+                            type="object"
+                            class="btn-primary"
+                            invisible="not active"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon"
+                            title="Archived"
+                            bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="enrollment_id"/>
+                        <h1>
+                            <field name="enrollment_id"
+                                   placeholder="Select Enrollment"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Student">
+                            <field name="student_name" readonly="1"/>
+                            <field name="class_id" readonly="1"/>
+                            <field name="from_date"/>
+                        </group>
+                        <group string="Status">
+                            <field name="state"
+                                   widget="badge"
+                                   decoration-success="state == 'active'"
+                                   decoration-muted="state == 'inactive'"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="academic_year_id"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Transport">
+                            <field name="route_id"
+                                   options="{'no_create': True}"/>
+                            <field name="stop_id"
+                                   options="{'no_create': True}"/>
+                            <field name="schedule_type"/>
+                        </group>
+                        <group string="Fee">
+                            <field name="transport_fee"/>
+                            <field name="previous_invoice_date" string="Last Fee Date" readonly="1"/>
+                            <field name="next_invoice_date" string="Next Fee Date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoices" name="invoices">
+                            <field name="invoice_ids" readonly="1">
+                                <list string="Invoices">
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="invoice_date_due"/>
+                                    <field name="amount_total" widget="monetary"/>
+                                    <field name="payment_state"
+                                           widget="badge"
+                                           decoration-success="payment_state in ('paid', 'in_payment')"
+                                           decoration-warning="payment_state == 'partial'"
+                                           decoration-danger="payment_state == 'not_paid'"/>
+                                    <field name="state"
+                                           widget="badge"
+                                           decoration-success="state == 'posted'"
+                                           decoration-info="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Education Transport Assignment List View ────────────────────────── -->
+    <record id="education_transport_assignment_view_list" model="ir.ui.view">
+        <field name="name">education.transport.assignment.list</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <list string="Student Transport Assignments">
+                <field name="student_name"/>
+                <field name="class_id" optional="show"/>
+                <field name="academic_year_id"/>
+                <field name="route_id"/>
+                <field name="stop_id"/>
+                <field name="schedule_type" optional="show"/>
+                <field name="transport_fee"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-muted="state == 'inactive'"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Education Transport Assignment Search View ──────────────────────── -->
+    <record id="education_transport_assignment_view_search" model="ir.ui.view">
+        <field name="name">education.transport.assignment.search</field>
+        <field name="model">education.transport.assignment</field>
+        <field name="arch" type="xml">
+            <search string="Search Assignments">
+                <field name="student_name" string="Student"/>
+                <field name="enrollment_id"/>
+                <field name="route_id"/>
+                <field name="stop_id"/>
+                <field name="academic_year_id"/>
+                <separator/>
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('state', '=', 'active')]"/>
+                <filter name="filter_inactive"
+                        string="Inactive"
+                        domain="[('state', '=', 'inactive')]"/>
+                <separator/>
+                <filter name="filter_archived"
+                        string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_route"
+                            string="Route"
+                            context="{'group_by': 'route_id'}"/>
+                    <filter name="group_by_stop"
+                            string="Stop"
+                            context="{'group_by': 'stop_id'}"/>
+                    <filter name="group_by_year"
+                            string="Academic Year"
+                            context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_by_schedule_type"
+                            string="Fee Plan"
+                            context="{'group_by': 'schedule_type'}"/>
+                    <filter name="group_by_state"
+                            string="State"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Education Transport Assignment Window Action ─────────────────────── -->
+    <record id="education_transport_assignment_action" model="ir.actions.act_window">
+        <field name="name">Student Transport Assignments</field>
+        <field name="res_model">education.transport.assignment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="education_transport_assignment_view_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign a student to a transport route
+            </p>
+            <p>Link enrollments to routes and stops for each academic year.</p>
+        </field>
+    </record>
+
+ </odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client Action representing the main component -->
+    <record id="action_owl_advanced_training" model="ir.actions.client">
+        <field name="name">OWL Advanced Training</field>
+        <field name="tag">owl_advanced_training.main</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Top-level menu item -->
+    <menuitem id="menu_owl_advanced_root"
+              name="OWL Advanced Training"
+              action="action_owl_advanced_training"
+              sequence="10"/>
+</odoo>

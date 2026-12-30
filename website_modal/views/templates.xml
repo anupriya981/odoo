@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="subscription_form" name="Subscription Form">
+        <t t-call="website.layout">
+
+            <!-- Main wrapper - JS widget attaches to this id -->
+            <div id="whole_sub" class="image_website_form"
+                 style="background-image: linear-gradient(to bottom, rgb(255 255 255 / 43%), rgb(0 0 0 / 50%)),
+                        url('https://cdn.pixabay.com/photo/2017/01/31/17/44/highway-2025863_960_720.jpg');
+                        background-size: cover;
+                        background-position: center;">
+
+                <div class="online_vehicle_main_form"
+                     style="max-width: 1320px; margin: 0 auto; width: 100%;">
+
+                    <div id="wrap" class="oe_structure oe_empty"
+                         style="display: flex; justify-content: flex-end;
+                                align-items: center; height: 60vh;">
+
+                        <section style="padding: 50px 0px;">
+                            <div class="container"
+                                 style="padding: 8px 50px;
+                                        border-radius: 6px;
+                                        background-color: #fffafa75;
+                                        box-shadow: 0 3px 10px rgb(255 255 255 / 17%);
+                                        height: 519px;">
+
+                                <h1 class="text-center">Subscription</h1>
+                                <br/>
+
+                                <form id="subscription_main_form">
+
+                                    <!-- Location Field (readonly - click to open modal) -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label col-sm-auto" style="width: 200px;">
+                                            Location *
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="location_id"
+                                                   type="text"
+                                                   class="form-control"
+                                                   readonly="readonly"
+                                                   placeholder="Click to choose location"
+                                                   style="cursor: pointer;"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Start Date -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label col-sm-auto" style="width: 200px;">
+                                            Start Date *
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="start_date" type="date" class="form-control"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- End Date -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label col-sm-auto" style="width: 200px;">
+                                            End Date *
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="end_date" type="date" class="form-control"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Insurance Type -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label col-sm-auto" style="width: 200px;">
+                                            Insurance Type *
+                                        </label>
+                                        <div class="col-sm">
+                                            <select id="insurance_type" class="form-control">
+                                                <option value="">Select Type</option>
+                                                <option value="comprehensive">Comprehensive</option>
+                                                <option value="third_party">Third Party</option>
+                                                <option value="own_damage">Own Damage</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Seating Capacity -->
+                                    <div class="row mb-3">
+                                        <label class="col-form-label col-sm-auto" style="width: 200px;">
+                                            Seating Capacity *
+                                        </label>
+                                        <div class="col-sm">
+                                            <input id="seating_capacity" type="number" class="form-control"
+                                                   placeholder="Enter seating capacity"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit -->
+                                    <div class="form-group mt-4">
+                                        <button type="submit" class="btn btn-primary w-100">Next</button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Modal (placed outside the main form — best practice) -->
+            <div class="modal fade" id="locationModal" tabindex="-1"
+                 aria-labelledby="locationModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="locationModalLabel">Choose Location</h5>
+                            <button type="button" class="btn-close"
+                                    data-bs-dismiss="modal" aria-label="Close"/>
+                        </div>
+
+                        <div class="modal-body">
+                            <!-- State -->
+                            <div class="mb-3">
+                                <label class="form-label">State</label>
+                                <select id="state_id" class="form-control">
+                                    <option value="">Select State</option>
+                                    <t t-foreach="all_states" t-as="state">
+                                        <option t-att-value="state['id']">
+                                            <t t-esc="state['name']"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <!-- City -->
+                            <div class="mb-3">
+                                <label class="form-label">City</label>
+                                <input id="city_id" type="text" class="form-control"
+                                       placeholder="Enter city"/>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary"
+                                    data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary" id="submit_location">
+                                Submit
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </t>
+    </template>
+</odoo>

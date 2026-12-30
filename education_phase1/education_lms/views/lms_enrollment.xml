@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+<!-- ══════════════════════════════════════════════════════════════════
+         edu.lms.enrollment — Enrollment Views
+    ══════════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_edu_lms_enrollment_form" model="ir.ui.view">
+        <field name="name">edu.lms.enrollment.form</field>
+        <field name="model">edu.lms.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="LMS Enrollment">
+                <header>
+                    <button name="action_mark_complete"
+                            string="Mark as Completed"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'enrolled'"/>
+                    <button name="action_drop"
+                            string="Drop"
+                            type="object"
+                            invisible="state != 'enrolled'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="enrolled,completed,dropped"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="course_id"/>
+                            <field name="enrolled_date"/>
+                        </group>
+                        <group>
+                            <field name="completion_pct" widget="progressbar"/>
+                            <field name="certificate_issued" invisible="state =='dropped'"/>
+                        </group>
+                    </group>
+                    <!-- Certificate report button (only shown when completed) -->
+                    <div invisible="state != 'completed'">
+                        <button name="action_print_certificate"
+                                string="Print Certificate"
+                                type="object"
+                                class="btn-secondary"
+                                icon="fa-print"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_edu_lms_enrollment_list" model="ir.ui.view">
+        <field name="name">edu.lms.enrollment.list</field>
+        <field name="model">edu.lms.enrollment</field>
+        <field name="arch" type="xml">
+            <list string="LMS Enrollments">
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <field name="enrolled_date"/>
+                <field name="completion_pct" widget="progressbar"/>
+                <field name="state"
+                       decoration-success="state == 'completed'"
+                       decoration-danger="state == 'dropped'"
+                       widget="badge"/>
+                <field name="certificate_issued"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edu_lms_enrollment_search" model="ir.ui.view">
+        <field name="name">edu.lms.enrollment.search</field>
+        <field name="model">edu.lms.enrollment</field>
+        <field name="arch" type="xml">
+            <search string="Search LMS Enrollments">
+                <!-- Search Fields -->
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <field name="enrolled_date"/>
+
+                <!-- Filters -->
+                <filter string="Certificate Issued" name="filter_cert_issued" domain="[('certificate_issued', '=', True)]"/>
+                <filter string="Certificate Pending" name="filter_cert_pending" domain="[('certificate_issued', '=', False),('state', '==', 'completed')]"/>
+
+                <!-- Group By -->
+                <group>
+                    <filter string="Course" name="group_by_course" context="{'group_by': 'course_id'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         edu.lms.enrollment — Kanban View
+    ══════════════════════════════════════════════════════════════════════ -->
+
+    <record id="view_edu_lms_enrollment_kanban" model="ir.ui.view">
+        <field name="name">edu.lms.enrollment.kanban</field>
+        <field name="model">edu.lms.enrollment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column"
+                    records_draggable="false" quick_create="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    sample="1">
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <field name="enrolled_date"/>
+                <field name="completion_pct"/>
+                <field name="state"/>
+                <field name="certificate_issued"/>
+                <templates>
+                    <t t-name="card">
+                        <t t-set="color"
+                           t-value="{'enrolled': 'primary', 'completed': 'success', 'dropped': 'danger'}[record.state.raw_value] or 'secondary'"/>
+                        <div t-attf-class="ps-2 border-start border-3 border-#{color}">
+                            <!-- Student -->
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <strong class="o_kanban_record_title">
+                                    <field name="student_id"/>
+                                </strong>
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'completed'"
+                                       decoration-danger="state == 'dropped'"
+                                       decoration-info="state == 'enrolled'"/>
+                            </div>
+                            <!-- Course -->
+                            <div class="text-muted small mb-2">
+                                <i class="fa fa-book me-1"/>
+                                <field name="course_id"/>
+                            </div>
+                            <!-- Enrolled Date -->
+                            <div class="small mb-2">
+                                <i class="fa fa-calendar me-1 text-muted"/>
+                                <field name="enrolled_date"/>
+                            </div>
+                            <!-- Completion Progress -->
+                            <div class="mb-2">
+                                <field name="completion_pct" widget="progressbar"
+                                       options="{'editable': false, 'max_value': 100}"/>
+                            </div>
+                            <!-- Certificate Badge -->
+                            <div t-if="record.certificate_issued.raw_value" class="small">
+                                <span class="badge text-bg-success">
+                                    <i class="fa fa-certificate me-1"/> Certificate Issued
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_edu_lms_enrollment" model="ir.actions.act_window">
+        <field name="name">LMS Enrollments</field>
+        <field name="res_model">edu.lms.enrollment</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_edu_lms_enrollment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No enrollments yet.
+            </p>
+        </field>
+    </record>
+
+ </odoo>

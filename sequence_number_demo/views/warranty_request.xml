@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <record id="warranty_request_form_view" model="ir.ui.view">
+       <field name="name">warranty.request.form.view</field>
+       <field name="model">warranty.request</field>
+       <field name="arch" type="xml">
+           <form>
+               <header>
+                   <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved"/>
+               </header>
+               <sheet>
+                   <div class="oe_title">
+                       <h1>
+                           <field name="name"/>
+                       </h1>
+                   </div>
+                   <group>
+                       <group>
+                           <field name="partner_id" required="1"/>
+                       </group>
+                       <group>
+                           <field name="date"/>
+                           <field name="warranty_period"/>
+                           <field name="warranty_expire_date"/>
+                       </group>
+                   </group>
+                   <notebook>
+                       <page id="product" name="warranty_lines_page" string="Product Lines">
+                           <field name="warranty_line_ids" widget="section_and_note_one2many">
+                               <list string="Product Lines" editable="bottom">
+                                   <control>
+                                       <create name="add_product_control" string="Add product"/>
+                                       <create name="add_section_control" string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                       <create name="add_note_control" string="Add a note" context="{'default_display_type': 'line_note'}"/>
+                                   </control>
+
+                                   <field name="display_type" column_invisible="True"/>
+                                   <field name="sequence" widget="handle"/>
+
+                                   <field name="product_id" required="not display_type"/>
+                                   <field name="name" widget="section_and_note_text"/>
+                                   <field name="product_uom_qty"/>
+                                   <field name="product_uom_id" required="not display_type"/>
+                               </list>
+                           </field>
+                       </page>
+                       <page id="description" name="Description" string="Description">
+                           <field name="description" readonly="state != 'draft'"/>
+                       </page>
+                   </notebook>
+               </sheet>
+               <div class="oe_chatter">
+                   <field name="message_follower_ids"/>
+                   <field name="activity_ids"/>
+                   <field name="message_ids"/>
+               </div>
+           </form>
+       </field>
+   </record>
+
+
+   <record id="warranty_request_tree_view" model="ir.ui.view">
+       <field name="name">warranty.request.tree.view</field>
+       <field name="model">warranty.request</field>
+       <field name="arch" type="xml">
+           <list>
+               <field name="name"/>
+               <field name="partner_id"/>
+               <field name="date"/>
+               <field name="state"/>
+           </list>
+       </field>
+   </record>
+
+
+   <record id="action_warranty_request" model="ir.actions.act_window">
+       <field name="name">Warranty Requests</field>
+       <field name="res_model">warranty.request</field>
+       <field name="view_mode">list,form</field>
+   </record>
+
+
+   <menuitem id="menu_warranty_root" name="Warranty" sequence="10"/>
+   <menuitem id="menu_warranty_request" name="Requests" parent="menu_warranty_root" action="action_warranty_request" sequence="10"/>
+</odoo>

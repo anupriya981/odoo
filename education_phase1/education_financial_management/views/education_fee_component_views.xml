@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- education.fee.component.type list view -->
+    <record id="education_fee_component_type_view_list" model="ir.ui.view">
+        <field name="name">education.fee.component.type.list</field>
+        <field name="model">education.fee.component.type</field>
+        <field name="arch" type="xml">
+            <list string="Fee Components" editable="bottom">
+                <field name="name"/>
+                <field name="product_id"
+                       domain="[('type', '=', 'service')]"
+                       options="{'no_create': True}"/>
+                <field name="application_type"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- education.fee.component.type search view -->
+    <record id="education_fee_component_type_view_search" model="ir.ui.view">
+        <field name="name">education.fee.component.type.search</field>
+        <field name="model">education.fee.component.type</field>
+        <field name="arch" type="xml">
+            <search string="Fee Components">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="application_type"/>
+                <separator/>
+                <filter string="Common" name="filter_common" domain="[('application_type', '=', 'common')]"/>
+                <filter string="Transport" name="filter_transport" domain="[('application_type', '=', 'transport')]"/>
+                <filter string="Hostel" name="filter_hostel" domain="[('application_type', '=', 'hostel')]"/>
+                <filter string="Exam" name="filter_exam" domain="[('application_type', '=', 'exam')]"/>
+                <group>
+                    <filter string="Application Type"
+                            name="group_by_application_type"
+                            context="{'group_by': 'application_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- education.fee.component.type action -->
+    <record id="action_education_fee_component_type" model="ir.actions.act_window">
+        <field name="name">Fee Components</field>
+        <field name="res_model">education.fee.component.type</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="education_fee_component_type_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a fee component
+            </p>
+            <p>
+                Fee components define the types of fees chargeable in fee plans (e.g. Tuition, Transport, Hostel, Exam).
+            </p>
+        </field>
+    </record>
+ </odoo>

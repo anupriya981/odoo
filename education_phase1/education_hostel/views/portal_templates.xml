@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal home entry deliberately has no allocation count. -->
+    <template id="portal_my_home_hostel" name="Portal My Home: Hostel"
+              inherit_id="portal.portal_my_home" priority="42">
+            <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Hostel</t>
+                <t t-set="url">/my/hostel</t>
+                <t t-set="count" t-value="hostel_allocation_count"/>
+                <t t-set="text">View your hostel accommodation and room details</t>
+                <t t-set="icon" t-value="'/portal/static/src/img/portal-addresses.svg'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_hostel" name="My Hostel Accommodation">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Hostel</t>
+            </t>
+
+            <div class="container mt-4">
+                <div class="d-flex justify-content-end mb-2">
+                    <a href="/my/hostel/payment"
+                       class="btn btn-primary">
+                        <i class="fa fa-credit-card me-1"/>
+                        Hostel Invoices
+                    </a>
+                </div>
+                <t t-set="display_allocation" t-value="current_allocation or pending_allocation"/>
+                <t t-if="not display_allocation">
+                    <div class="alert alert-info text-center">
+                        <i class="fa fa-info-circle me-2"/>
+                        You do not currently have a hostel room allocation.
+                    </div>
+                </t>
+
+                <t t-if="display_allocation">
+                    <t t-set="room" t-value="display_allocation.room_id"/>
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                            <div>
+                                <h5 class="mb-1">
+                                    <i class="fa fa-building me-2"/>My Accommodation
+                                </h5>
+                                <small>
+                                    <t t-out="display_allocation.property_id.name"/>
+                                    <t t-if="display_allocation.property_id.block">
+                                        —
+                                        <t t-out="display_allocation.property_id.block"/>
+                                    </t>
+                                </small>
+                            </div>
+                            <span t-attf-class="badge text-uppercase #{'bg-success' if display_allocation.state == 'confirmed' else 'bg-warning text-dark'}">
+                                <t t-out="dict(display_allocation._fields['state'].selection).get(display_allocation.state)"/>
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <t t-if="display_allocation.state == 'draft'">
+                                <div class="alert alert-warning mb-4">
+                                    <i class="fa fa-clock-o me-2"/>This room allocation is pending confirmation.
+                                </div>
+                            </t>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <h6 class="text-uppercase text-muted small fw-bold mb-3">Room Details</h6>
+                                    <dl class="row mb-0">
+                                        <dt class="col-sm-5">Room Number</dt>
+                                        <dd class="col-sm-7 fw-semibold">
+                                            <t t-out="room.room_no"/>
+                                        </dd>
+                                        <dt class="col-sm-5">Room Type</dt>
+                                        <dd class="col-sm-7">
+                                            <t t-out="room.room_type_id.name or '—'"/>
+                                        </dd>
+                                        <dt class="col-sm-5">Available Beds</dt>
+                                        <dd class="col-sm-7">
+                                            <t t-out="room.available_beds"/>
+                                        </dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-uppercase text-muted small fw-bold mb-3">Allocation Details</h6>
+                                    <dl class="row mb-0">
+                                        <dt class="col-sm-5">From Date</dt>
+                                        <dd class="col-sm-7">
+                                            <t t-out="display_allocation.date_from or '—'"/>
+                                        </dd>
+                                        <dt class="col-sm-5">To Date</dt>
+                                        <dd class="col-sm-7">
+                                            <t t-out="display_allocation.date_to or '—'"/>
+                                        </dd>
+                                        <dt class="col-sm-5">Hostel Fee</dt>
+                                        <dd class="col-sm-7">
+                                            <t t-out="'%.2f' % display_allocation.hostel_fee"/>
+                                        </dd>
+
+                                        <dt class="col-sm-5">Fee Due</dt>
+                                        <dd class="col-sm-7">
+                                            <t t-out="display_allocation.fee_due"/>
+                                        </dd>
+                                        <t t-if="display_allocation.overdue_invoice_id">
+                                            <dt class="col-sm-5">Fee Status</dt>
+                                            <dd class="col-sm-7">
+                                                <span class="badge bg-danger">
+                                                    <i class="fa fa-exclamation-circle me-1"/>
+                                                    Fee Overdue
+                                                </span>
+                                            </dd>
+                                        </t>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            <t t-if="room.amenity_ids">
+                                <hr/>
+                                <h6 class="text-uppercase text-muted small fw-bold mb-2">Amenities</h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <t t-foreach="room.amenity_ids" t-as="amenity">
+                                        <span class="badge rounded-pill bg-light text-dark border">
+                                            <i class="fa fa-check-circle text-success me-1"/>
+                                            <t t-out="amenity.name"/>
+                                        </span>
+                                    </t>
+                                </div>
+                            </t>
+
+                            <t t-if="display_allocation.notes">
+                                <hr/>
+                                <h6 class="text-uppercase text-muted small fw-bold mb-2">Notes</h6>
+                                <p class="mb-0">
+                                    <t t-out="display_allocation.notes"/>
+                                </p>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="hostel_payment" name="Hostel Payment">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Hostel Invoices</t>
+            </t>
+            <div class="container mt-4">
+                <t t-if="not invoices">
+                    <div class="alert alert-info text-center">
+                        <i class="fa fa-info-circle me-2"/>
+                        You currently do not have issued invoices.
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">View Invoices</h4>
+                        </div>
+
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice</th>
+                                            <th>Invoice Date</th>
+                                            <th>Due Date</th>
+                                            <th class="text-end">Total</th>
+                                            <th class="text-end">Due</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <t t-foreach="invoices" t-as="invoice">
+                                            <tr>
+                                                <!-- Invoice Number -->
+                                                <td>
+                                                    <strong>
+                                                        <t t-out="invoice.name"/>
+                                                    </strong>
+                                                </td>
+
+                                                <!-- Invoice Date -->
+                                                <td>
+                                                    <t t-out="invoice.invoice_date"/>
+                                                </td>
+
+                                                <!-- Due Date -->
+                                                <td>
+                                                    <t t-out="invoice.invoice_date_due"/>
+                                                </td>
+
+                                                <!-- Total -->
+                                                <td class="text-end">
+                                                    <span t-field="invoice.amount_total"
+                                                          t-options='{"widget": "monetary", "display_currency": invoice.currency_id}'/>
+                                                </td>
+
+                                                <!-- Amount Due -->
+                                                <td class="text-end">
+                                                    <span t-field="invoice.amount_residual"
+                                                          t-options='{"widget": "monetary", "display_currency": invoice.currency_id}'/>
+                                                </td>
+
+                                                <!-- Payment Status -->
+                                                <td>
+                                                    <t t-if="invoice.state == 'posted'" name="invoice_status_posted">
+                                                        <span t-if="invoice.currency_id.is_zero(invoice.amount_residual)"
+                                                              class="badge rounded-pill text-bg-success">
+                                                            <i class="fa fa-fw fa-check" aria-label="Paid" title="Paid"
+                                                               role="img"/>
+                                                            <span class="d-none d-md-inline">Paid</span>
+                                                        </span>
+                                                        <span t-elif="invoice.payment_state == 'in_payment' and not invoice.currency_id.is_zero(invoice.amount_residual)"
+                                                              class="badge rounded-pill text-bg-info">
+                                                            <i class="fa fa-fw fa-check" aria-label="processing_payment"
+                                                               title="Processing Payment" role="img"/>
+                                                            <span class="d-none d-md-inline">Processing Payment</span>
+                                                        </span>
+                                                        <span t-elif="invoice.payment_state == 'reversed'"
+                                                              class="badge rounded-pill text-bg-success">
+                                                            <i class="fa fa-fw fa-check" aria-label="Reversed"
+                                                               title="Reversed" role="img"/>
+                                                            <span class="d-none d-md-inline">Reversed</span>
+                                                        </span>
+                                                        <span t-else="" class="badge rounded-pill text-bg-info"
+                                                              name="invoice_status_waiting_for_payment">
+                                                            <i class="fa fa-fw fa-clock-o" aria-label="Opened"
+                                                               title="Opened" role="img"/>
+                                                            <span class="d-none d-md-inline">Waiting for Payment</span>
+                                                        </span>
+                                                    </t>
+                                                    <t t-elif="invoice.state == 'cancel'">
+                                                        <span class="badge rounded-pill text-bg-warning">
+                                                            <i class="fa fa-fw fa-remove" aria-label="Cancelled"
+                                                               title="Cancelled" role="img"/>
+                                                            <span class="d-none d-md-inline">Cancelled</span>
+                                                        </span>
+                                                    </t>
+                                                </td>
+
+                                                <!-- Action -->
+                                                <td class="text-end">
+                                                    <a t-if="invoice._has_to_be_paid()"
+                                                       t-att-href="invoice.get_portal_url(anchor='portal_pay', query_string='&amp;payment=True')"
+                                                       title="Pay Now"
+                                                       aria-label="Pay now"
+                                                       class="btn btn-sm btn-primary"
+                                                       role="button"
+                                                    >
+                                                        <i class="fa fa-arrow-circle-right"/>
+                                                        <span class='d-none d-md-inline'>Pay Now</span>
+                                                    </a>
+
+                                                    <t t-else="">
+                                                        <span class="text-muted">
+                                                            <i class="fa fa-check me-1"/>
+                                                            Paid
+                                                        </span>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+ </odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_view_inherit_cwl_line_columns" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.cwl.line.columns</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="after">
+                <field name="internal_reference" optional="show"/>
+                <field name="product_barcode" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_id']" position="after">
+                <field name="product_packaging_qty" string="Number of Case" optional="show"/>
+                <field name="product_packaging_id" string="Packaging" optional="show"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal'][1]" position="attributes">
+                <attribute name="string">Subtotal</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

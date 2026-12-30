@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         EXAM ANALYSIS REPORT (printable summary for one or more exams)
+         Appears under Print ▸ Exam Analysis Report on the exam form / list.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <record id="action_report_exam_analysis" model="ir.actions.report">
+        <field name="name">Exam Analysis Report</field>
+        <field name="model">education.exam</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">education_exam.report_exam_analysis_template</field>
+        <field name="report_file">education_exam.report_exam_analysis_template</field>
+        <field name="print_report_name">'Exam Analysis - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_education_exam"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_exam_analysis_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="exam">
+                <t t-set="a" t-value="analysis[exam.id]"/>
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 12.5px; color: #334155; line-height: 1.45;">
+
+                        <!-- ── Title ───────────────────────────────────── -->
+                        <div class="pb-2 mb-3" style="border-bottom: 2px solid #cbd5e1;">
+                            <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #0284c7; font-weight: 700;">
+                                Examination Analysis Report
+                            </div>
+                            <h2 style="margin: 2px 0; font-weight: 800; color: #0f172a;"><t t-out="exam.name"/></h2>
+                            <div style="color: #475569;">
+                                <t t-if="exam.code"><strong>Code:</strong> <t t-out="exam.code"/> &#160;·&#160; </t>
+                                <strong>Type:</strong> <t t-out="a['exam_type']"/> &#160;·&#160;
+                                <strong>Academic Year:</strong> <t t-out="exam.academic_year_id.name or '—'"/> &#160;·&#160;
+                                <strong>Period:</strong> <t t-out="exam.date_from"/> to <t t-out="exam.date_to"/>
+                            </div>
+                            <div t-if="a['provisional']" class="mt-1" style="color: #b45309; font-weight: 600;">
+                                Provisional — results are not published yet; figures include unpublished marks.
+                            </div>
+                        </div>
+
+                        <t t-if="not a['overall']['total']">
+                            <p class="text-muted text-center mt-5">No results have been entered for this exam yet.</p>
+                        </t>
+                        <t t-else="">
+
+                            <!-- ── Summary cards ───────────────────────── -->
+                            <table class="table table-sm mb-3" style="border: 1px solid #e2e8f0;">
+                                <tr class="text-center" style="background: #f1f5f9;">
+                                    <td><div style="font-size: 20px; font-weight: 700;"><t t-out="a['students']['total']"/></div>Students</td>
+                                    <td><div style="font-size: 20px; font-weight: 700; color: #15803d;"><t t-out="a['students']['passed']"/></div>Passed all</td>
+                                    <td><div style="font-size: 20px; font-weight: 700; color: #b91c1c;"><t t-out="a['students']['failed']"/></div>Failed ≥ 1 subject</td>
+                                    <td><div style="font-size: 20px; font-weight: 700; color: #b45309;"><t t-out="a['students']['absent']"/></div>Absent only</td>
+                                    <td><div style="font-size: 20px; font-weight: 700;"><t t-out="a['students']['pass_rate']"/>%</div>Overall pass rate</td>
+                                    <td><div style="font-size: 20px; font-weight: 700;"><t t-out="a['overall']['average']"/>%</div>Average score</td>
+                                </tr>
+                            </table>
+
+                            <!-- ── Class / subject performance ─────────── -->
+                            <t t-foreach="a['classes']" t-as="klass">
+                                <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">
+                                    Subject Performance — <t t-out="klass['name']"/>
+                                </h5>
+                                <table class="table table-sm table-bordered" style="font-size: 12px;">
+                                    <thead style="background: #f1f5f9;">
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th class="text-end">Appeared</th>
+                                            <th class="text-end">Absent</th>
+                                            <th class="text-end">Passed</th>
+                                            <th class="text-end">Failed</th>
+                                            <th class="text-end">Pass %</th>
+                                            <th class="text-end">Average %</th>
+                                            <th class="text-end">Highest %</th>
+                                            <th class="text-end">Lowest %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="klass['subjects']" t-as="row">
+                                            <td><t t-out="row['name']"/></td>
+                                            <td class="text-end"><t t-out="row['appeared']"/></td>
+                                            <td class="text-end"><t t-out="row['absent']"/></td>
+                                            <td class="text-end"><t t-out="row['passed']"/></td>
+                                            <td class="text-end"><t t-out="row['failed']"/></td>
+                                            <td class="text-end"><strong><t t-out="row['pass_rate']"/></strong></td>
+                                            <td class="text-end"><t t-out="row['average']"/></td>
+                                            <td class="text-end"><t t-out="row['highest']"/></td>
+                                            <td class="text-end"><t t-out="row['lowest']"/></td>
+                                        </tr>
+                                        <tr style="background: #f8fafc; font-weight: 700;">
+                                            <td>Class total</td>
+                                            <td class="text-end"><t t-out="klass['overall']['appeared']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['absent']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['passed']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['failed']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['pass_rate']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['average']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['highest']"/></td>
+                                            <td class="text-end"><t t-out="klass['overall']['lowest']"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <div class="row" style="page-break-inside: avoid;">
+                                <!-- ── Grade distribution ──────────────── -->
+                                <div class="col-5">
+                                    <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">Grade Distribution</h5>
+                                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                                        <thead style="background: #f1f5f9;">
+                                            <tr><th>Grade</th><th class="text-end">Results</th><th class="text-end">Share %</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="a['grades']" t-as="g">
+                                                <td><strong><t t-out="g['grade']"/></strong></td>
+                                                <td class="text-end"><t t-out="g['count']"/></td>
+                                                <td class="text-end"><t t-out="g['percent']"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">Re-evaluation Requests</h5>
+                                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                                        <tr><td>Total</td><td class="text-end"><t t-out="a['reevaluations']['total']"/></td></tr>
+                                        <tr><td>Pending</td><td class="text-end"><t t-out="a['reevaluations']['pending']"/></td></tr>
+                                        <tr><td>Approved</td><td class="text-end"><t t-out="a['reevaluations']['approved']"/></td></tr>
+                                        <tr><td>Re-evaluated</td><td class="text-end"><t t-out="a['reevaluations']['revaluated']"/></td></tr>
+                                        <tr><td>Rejected</td><td class="text-end"><t t-out="a['reevaluations']['rejected']"/></td></tr>
+                                    </table>
+                                </div>
+
+                                <!-- ── Toppers ─────────────────────────── -->
+                                <div class="col-7">
+                                    <h5 style="margin-top: 14px; font-weight: 700; color: #0f172a;">Top Performers</h5>
+                                    <table class="table table-sm table-bordered" style="font-size: 12px;">
+                                        <thead style="background: #f1f5f9;">
+                                            <tr><th>#</th><th>Student</th><th>Class</th><th class="text-end">Marks</th><th class="text-end">%</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="a['toppers']" t-as="t">
+                                                <td><t t-out="t['rank']"/></td>
+                                                <td><t t-out="t['name']"/></td>
+                                                <td><t t-out="t['class']"/></td>
+                                                <td class="text-end"><t t-out="t['marks']"/> / <t t-out="t['max']"/></td>
+                                                <td class="text-end"><strong><t t-out="t['percent']"/></strong></td>
+                                            </tr>
+                                            <tr t-if="not a['toppers']"><td colspan="5" class="text-center text-muted">No student has passed every subject yet.</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="text-muted" style="font-size: 11px;">Ranked on overall percentage among students who passed every subject.</div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

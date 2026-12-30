@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ── Multi-company: education.hostel.allocation ─────────────────────── -->
+    <record id="rule_allocation_company" model="ir.rule">
+        <field name="name">Hostel Allocation: company isolation</field>
+        <field name="model_id" ref="model_education_hostel_allocation"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.hostel.allocation ─────────────────────── -->
+    <record id="rule_allocation_company" model="ir.rule">
+        <field name="name">Hostel Allocation: company isolation</field>
+        <field name="model_id" ref="model_education_hostel_allocation"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.hostel.property ─────────────────────── -->
+    <record id="rule_property_company" model="ir.rule">
+        <field name="name">Hostel Property: company isolation</field>
+        <field name="model_id" ref="model_education_hostel_property"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- ── Multi-company: education.hostel.room ─────────────────────── -->
+    <record id="rule_room_company" model="ir.rule">
+        <field name="name">Hostel Room: company isolation</field>
+        <field name="model_id" ref="model_education_hostel_room"/>
+        <field name="domain_force">
+            [('company_id', 'in', company_ids)]
+        </field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+    <!-- Portal students can only read allocations linked to their own enrollment. -->
+    <record id="rule_hostel_allocation_portal_own" model="ir.rule">
+        <field name="name">Hostel allocation: portal sees own records only</field>
+        <field name="model_id" ref="model_education_hostel_allocation"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">[('enrollment_id.student_partner_id', '=', user.partner_id.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Warden can only create invoices for hostel. -->
+    <record id="rule_hostel_invoice_own" model="ir.rule">
+        <field name="name">Hostel allocation: portal sees own records only</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="groups" eval="[(4, ref('education_core.group_education_hostel_warden'))]"/>
+        <field name="domain_force">[
+            ('company_id', 'in', company_ids),('move_type','=','out_invoice'),
+            ('invoice_type','=','hostel_fee'),('allocation_id','!=',False)
+            ]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+ </odoo>

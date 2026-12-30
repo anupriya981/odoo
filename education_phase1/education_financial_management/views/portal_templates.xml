@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Portal Home Entry Card (Always visible for all users/enrollments) ── -->
+    <template id="portal_my_home_fees" name="Portal My Home: Fees"
+              inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Fees</t>
+                <t t-set="url">/my/fees</t>
+                <t t-set="count" t-value="student_fee_count"/>
+                <t t-set="placeholder_count" t-value="'student_fee_count'"/>
+                <t t-set="text">View academic fee invoices and payment status</t>
+                <t t-set="icon" t-value="'/portal/static/src/img/portal-invoices.svg'"/>
+            </t>
+        </xpath>
+    </template>
+    <template id="portal_my_home_invoice_remove" inherit_id="account.portal_my_home_invoice">
+        <!-- Remove "Your Invoices" (Client) card -->
+        <xpath expr="//div[@id='portal_client_category']/t[@t-call='portal.portal_docs_entry']" position="replace"/>
+
+        <!-- Remove "Our Invoices" (Vendor) card -->
+        <xpath expr="//div[@id='portal_vendor_category']/t[@t-call='portal.portal_docs_entry']" position="replace"/>
+    </template>
+
+    <!-- ── My Fees Page ─────────────────────────────────────────────── -->
+    <template id="portal_my_fees" name="My Fees">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <!-- ── Portal Search & Filter Bar ─────────────────────────────── -->
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Student Fees</t>
+            </t>
+
+            <div class="container mt-4">
+                <t t-if="not invoices">
+                    <div class="alert alert-info text-center py-4 shadow-sm border-0">
+                        <i class="fa fa-info-circle fa-2x mb-2 text-info d-block"/>
+                        <h5 class="alert-heading">No Fee Invoices Found</h5>
+                        <p class="mb-0 text-muted">There are no fee records matching your search or filter criteria.</p>
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h5 class="mb-0">
+                                <i class="fa fa-graduation-cap me-2"/>Fee Invoices
+                            </h5>
+                        </div>
+
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Invoice #</th>
+                                            <th>Student / Partner</th>
+                                            <th>Fee Type</th>
+                                            <th>Invoice Date</th>
+                                            <th>Due Date</th>
+                                            <th class="text-end">Total Amount</th>
+                                            <th class="text-end">Amount Due</th>
+                                            <th class="text-center">Status</th>
+                                            <th class="text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="invoices" t-as="invoice">
+                                            <tr>
+                                                <td>
+                                                    <a t-att-href="invoice.get_portal_url()" class="fw-bold text-decoration-none">
+                                                        <span t-out="invoice.name"/>
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <span t-out="invoice.partner_id.name"/>
+                                                </td>
+                                                <td>
+                                                    <span class="badge text-bg-light border" t-out="invoice.invoice_type if hasattr(invoice, 'invoice_type') else 'General'"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="invoice.invoice_date"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="invoice.invoice_date_due"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <span t-field="invoice.amount_total"
+                                                          t-options='{"widget": "monetary", "display_currency": invoice.currency_id}'/>
+                                                </td>
+                                                <td class="text-end fw-bold">
+                                                    <span t-field="invoice.amount_residual"
+                                                          t-options='{"widget": "monetary", "display_currency": invoice.currency_id}'/>
+                                                </td>
+                                                <td class="text-center">
+                                                    <t t-if="invoice.payment_state in ('paid', 'in_payment')">
+                                                        <span class="badge rounded-pill bg-success">
+                                                            <i class="fa fa-check me-1"/>Paid
+                                                        </span>
+                                                    </t>
+                                                    <t t-elif="invoice.payment_state == 'not_paid'">
+                                                        <t t-if="invoice.invoice_date_due and invoice.invoice_date_due &lt; datetime.date.today()">
+                                                            <span class="badge rounded-pill bg-danger">
+                                                                <i class="fa fa-exclamation-triangle me-1"/>Overdue
+                                                            </span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span class="badge rounded-pill bg-warning text-dark">
+                                                                <i class="fa fa-clock-o me-1"/>Pending
+                                                            </span>
+                                                        </t>
+                                                    </t>
+                                                    <t t-elif="invoice.payment_state == 'partial'">
+                                                        <span class="badge rounded-pill bg-info">
+                                                            <i class="fa fa-pie-chart me-1"/>Partially Paid
+                                                        </span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="badge rounded-pill bg-secondary" t-out="invoice.payment_state"/>
+                                                    </t>
+                                                </td>
+                                                <td class="text-end">
+                                                    <a t-if="invoice._has_to_be_paid()"
+                                                       t-att-href="invoice.get_portal_url(anchor='portal_pay', query_string='&amp;payment=True')"
+                                                       class="btn btn-sm btn-primary">
+                                                        <i class="fa fa-credit-card me-1"/>Pay Now
+                                                    </a>
+                                                    <a t-else=""
+                                                       t-att-href="invoice.get_portal_url()"
+                                                       class="btn btn-sm btn-outline-secondary">
+                                                        <i class="fa fa-eye me-1"/>View
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Pagination Footer ───────────────────────────────── -->
+                    <div class="d-flex justify-content-center mt-3">
+                        <t t-call="portal.pager"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+    <!-- Breadcrumbs  -->
+    <template id="my_fee_breadcrumb" name="Finance Breadcrumb"
+              inherit_id="portal.portal_breadcrumbs" priority="30"
+    >
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'my_fee'" class="breadcrumb-item active">
+                Fees
+            </li>
+        </xpath>
+    </template>
+</odoo>

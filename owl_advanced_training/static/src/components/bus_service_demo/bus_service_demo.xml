@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="owl_advanced_training.BusSender" owl="1">
+        <div class="demo-area">
+            <h5>Component A (Sender)</h5>
+            <button class="btn btn-warning btn-sm" t-on-click="sendEvent">
+                Trigger Bus Event
+            </button>
+            <!-- TODO (Task): Add button to trigger the second event -->
+            <!-- <button class="btn btn-info btn-sm ms-2" t-on-click="() => env.bus.trigger('TRAINING:SECOND_EVENT', { payload: 'Secret Data' })">
+                Trigger Second Event
+            </button> -->
+        </div>
+    </t>
+
+    <t t-name="owl_advanced_training.BusReceiver" owl="1">
+        <div class="demo-area mt-2">
+            <h5>Component B (Receiver)</h5>
+            <p>Waiting for events...</p>
+            <p>Last Message Received: <strong class="text-danger"><t t-esc="state.lastMessage || 'None'"/></strong></p>
+        </div>
+    </t>
+
+    <t t-name="owl_advanced_training.BusServiceDemo" owl="1">
+        <div class="topic-card mt-4">
+            <h2>5. Bus Service (Component Communication)</h2>
+            <p>
+                Sometimes components are not in a direct parent-child relationship. 
+                Using the <code>bus_service</code> or <code>this.env.bus</code> allows decoupled communication.
+            </p>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <BusSender />
+                </div>
+                <div class="col-md-6">
+                    <BusReceiver />
+                </div>
+            </div>
+
+            <div class="task-box">
+                <h4>Task</h4>
+                <p>1. Open <code>bus_service_demo.js</code> and uncomment the second listener in <code>BusReceiver</code>.</p>
+                <p>2. Implement the <code>onSecondEvent</code> handler.</p>
+                <p>3. In <code>bus_service_demo.xml</code>, uncomment the second button in the sender template to trigger it.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>

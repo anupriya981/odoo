@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <template id="velox_shop_wrap" name="Velox Shop Wrap" inherit_id="website_sale.products">
+    <xpath expr="//div[@id='wrap']" position="attributes">
+      <attribute name="class" add="velox-shop-page" separator=" "/>
+    </xpath>
+  </template>
+
+  <template id="velox_shop_banner" name="Velox Shop Banner" inherit_id="website_sale.products">
+    <xpath expr="//div[@id='o_wsale_container']" position="before">
+      <div class="velox-shop-banner">
+        <div class="velox-shop-banner-overlay"/>
+        <div class="container position-relative" style="z-index:1">
+          <t t-if="category">
+            <h1 t-esc="category.name"/>
+            <p t-if="category.website_description" t-out="category.website_description"/>
+            <p t-else="">Conquer the elements. Engineered for ultimate durability, protection, and performance.</p>
+          </t>
+          <t t-else="">
+            <h1>Outdoor Collection</h1>
+            <p>Conquer the elements. Engineered for ultimate durability, protection, and performance.</p>
+          </t>
+        </div>
+      </div>
+    </xpath>
+  </template>
+
+  <template id="velox_product_img" name="Velox Product Img" inherit_id="website_sale.products_item">
+    <xpath expr="//div[contains(@t-attf-class, 'oe_product_image')]" position="attributes">
+      <attribute name="class" add="velox-product-img-wrap" separator=" "/>
+    </xpath>
+  </template>
+
+  <template id="velox_product_body" name="Velox Product Body" inherit_id="website_sale.products_item">
+    <xpath expr="//div[hasclass('o_wsale_product_information')]" position="attributes">
+      <attribute name="class" add="velox-product-body" separator=" "/>
+    </xpath>
+  </template>
+
+  <template id="velox_product_breadcrumb" name="Velox Product Breadcrumb" inherit_id="website_sale.product">
+    <xpath expr="//ol[hasclass('breadcrumb')]" position="attributes">
+      <attribute name="class" add="velox-breadcrumb" separator=" "/>
+    </xpath>
+  </template>
+
+  <template id="velox_product_detail_style" name="Velox Product Detail Style" inherit_id="website_sale.product">
+    <xpath expr="//section[@id='product_detail']" position="attributes">
+      <attribute name="class" add="velox-product-detail" separator=" "/>
+    </xpath>
+  </template>
+
+  <!-- Product Page: ADD TO BAG -->
+  <template id="velox_cta_wrapper" inherit_id="website_sale.cta_wrapper">
+      <xpath expr="//a[@id='add_to_cart']" position="attributes">
+          <attribute name="class" add="velox-add-to-cart-btn" separator=" "/>
+      </xpath>
+      <xpath expr="//a[@id='add_to_cart']//span[hasclass('o_label')]" position="replace">
+          <span class="o_label">ADD TO BAG</span>
+      </xpath>
+      <xpath expr="//a[@id='add_to_cart']//i" position="attributes">
+          <attribute name="class">fa fa-shopping-bag me-2</attribute>
+      </xpath>
+  </template>
+
+  <!-- Shop Grid: Circular Overlays -->
+  <template id="velox_shop_grid_force" inherit_id="website_sale.products_item">
+      <!-- Force visibility of buttons container -->
+      <xpath expr="//div[hasclass('o_wsale_product_btn') or hasclass('o_wsale_product_action_row')]" position="attributes">
+          <attribute name="t-if">True</attribute>
+      </xpath>
+  </template>
+
+  <!-- Force Cart Button in Shop Product Buttons -->
+  <template id="velox_shop_buttons_force" inherit_id="website_sale.shop_product_buttons">
+      <xpath expr="//button[hasclass('o_wsale_product_btn_primary')]" position="attributes">
+          <attribute name="t-if">True</attribute>
+          <attribute name="class" add="velox-grid-cart-btn" separator=" "/>
+      </xpath>
+  </template>
+
+  <template id="velox_portal_wrap" name="Velox Portal Wrap" inherit_id="portal.portal_layout">
+    <xpath expr="//div[hasclass('o_portal_wrap')]" position="attributes">
+      <attribute name="class" add="velox-portal-wrap" separator=" "/>
+    </xpath>
+  </template>
+
+  <template id="velox_similar_products" name="Velox Similar Products" inherit_id="website_sale.product">
+    <xpath expr="//section[@id='product_detail']" position="after">
+      <section class="s_dynamic_snippet_products o_colored_level pb64 pt64 velox-similar-products"
+               data-snippet="s_dynamic_snippet_products"
+               data-name="Similar Products"
+               data-template-key="website_sale.dynamic_filter_template_product_product_products_item"
+               data-product-category-id="all"
+               data-number-of-elements="4">
+        <div class="container">
+          <div class="velox-section-header mb40">
+            <h2 class="s_title velox-section-title">Similar Products</h2>
+          </div>
+          <div class="o_not_editable">
+            <div class="dynamic_snippet_template"/>
+          </div>
+        </div>
+      </section>
+    </xpath>
+  </template>
+
+</odoo>

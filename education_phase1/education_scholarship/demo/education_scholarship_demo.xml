@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ================================================================= -->
+    <!-- 1. Master Scholarship Criteria (education.scholarship.criteria)   -->
+    <!-- ================================================================= -->
+    <record id="criteria_academic_percentage" model="education.scholarship.criteria">
+        <field name="name">Minimum Qualifying Academic Percentage</field>
+    </record>
+
+    <record id="criteria_annual_income" model="education.scholarship.criteria">
+        <field name="name">Maximum Annual Household Income</field>
+    </record>
+
+    <record id="criteria_sports_distinction" model="education.scholarship.criteria">
+        <field name="name">State or National Athletic Distinction</field>
+    </record>
+
+    <record id="criteria_stem_aptitude" model="education.scholarship.criteria">
+        <field name="name">STEM Aptitude &amp; Innovation Index</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 2. Eligibility Criteria Rules (education.scholarship.eligibility.criteria) -->
+    <!-- ================================================================= -->
+    <record id="elig_merit_score" model="education.scholarship.eligibility.criteria">
+        <field name="criteria_id" ref="criteria_academic_percentage"/>
+        <field name="operator">&gt;=</field>
+        <field name="value">85.0</field>
+        <field name="is_require_document" eval="True"/>
+    </record>
+
+    <record id="elig_stem_score" model="education.scholarship.eligibility.criteria">
+        <field name="criteria_id" ref="criteria_stem_aptitude"/>
+        <field name="operator">&gt;=</field>
+        <field name="value">90.0</field>
+        <field name="is_require_document" eval="True"/>
+    </record>
+
+    <record id="elig_need_income" model="education.scholarship.eligibility.criteria">
+        <field name="criteria_id" ref="criteria_annual_income"/>
+        <field name="operator">&lt;=</field>
+        <field name="value">300000</field>
+        <field name="is_require_document" eval="True"/>
+    </record>
+
+    <record id="elig_sports_cert" model="education.scholarship.eligibility.criteria">
+        <field name="criteria_id" ref="criteria_sports_distinction"/>
+        <field name="operator">=</field>
+        <field name="value">Yes</field>
+        <field name="is_require_document" eval="True"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3. Scholarships (education.scholarship)                           -->
+    <!-- 8 total scholarships: 4 Active, 2 Closed, 2 Draft                 -->
+    <!-- ================================================================= -->
+
+    <!-- Scholarship 1: Active Merit Scholarship -->
+    <record id="scholarship_deans_excellence" model="education.scholarship">
+        <field name="name">Dean's Academic Excellence Scholarship 2026-2027</field>
+        <field name="scholarship_type">merit</field>
+        <field name="amount">25000.0</field>
+        <field name="available_scholarships">5</field>
+        <field name="start_date">2026-06-01</field>
+        <field name="end_date">2027-03-31</field>
+        <field name="state">active</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="description">Merit award recognizing outstanding undergraduate and postgraduate academic performance across all disciplines.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_merit_score')])]"/>
+    </record>
+
+    <!-- Scholarship 2: Active STEM Fellowship -->
+    <record id="scholarship_stem_fellowship" model="education.scholarship">
+        <field name="name">STEM Innovation &amp; Leadership Fellowship 2026-2027</field>
+        <field name="scholarship_type">merit</field>
+        <field name="amount">30000.0</field>
+        <field name="available_scholarships">3</field>
+        <field name="start_date">2026-06-01</field>
+        <field name="end_date">2027-03-31</field>
+        <field name="state">active</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="description">Prestigious fellowship for engineering and computer science scholars with proven innovative aptitude.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_stem_score')])]"/>
+    </record>
+
+    <!-- Scholarship 3: Active Chancellor's Leadership Scholarship -->
+    <record id="scholarship_chancellors_leadership" model="education.scholarship">
+        <field name="name">Chancellor's Student Leadership Scholarship 2026-2027</field>
+        <field name="scholarship_type">other</field>
+        <field name="amount">18000.0</field>
+        <field name="available_scholarships">4</field>
+        <field name="start_date">2026-06-01</field>
+        <field name="end_date">2027-03-31</field>
+        <field name="state">active</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="description">Annual award granted to exemplary student leaders actively managing student clubs, community outreach, and university peer mentoring.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_merit_score')])]"/>
+    </record>
+
+    <!-- Scholarship 4: Active Sports & Athletics Excellence Award -->
+    <record id="scholarship_athletic_excellence" model="education.scholarship">
+        <field name="name">University Athletic Excellence Championship Award 2026-2027</field>
+        <field name="scholarship_type">sports</field>
+        <field name="amount">22000.0</field>
+        <field name="available_scholarships">3</field>
+        <field name="start_date">2026-06-01</field>
+        <field name="end_date">2027-03-31</field>
+        <field name="state">active</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="description">Merit-cum-sports scholarship for student athletes representing the institution in university leagues and state championships.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_sports_cert')])]"/>
+    </record>
+
+    <!-- Scholarship 5: Closed Need-Based Assistance (Applications = available_scholarships = 2) -->
+    <record id="scholarship_need_based" model="education.scholarship">
+        <field name="name">Global Need-Based Tuition Assistance 2026-2027</field>
+        <field name="scholarship_type">need</field>
+        <field name="amount">20000.0</field>
+        <field name="available_scholarships">2</field>
+        <field name="start_date">2026-06-01</field>
+        <field name="end_date">2026-08-31</field>
+        <field name="state">closed</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="description">Need-based financial grant supporting deserving students from low-income households. Closed upon full allocation of quota.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_need_income')])]"/>
+    </record>
+
+    <!-- Scholarship 6: Closed Athletics Grant -->
+    <record id="scholarship_sports_grant" model="education.scholarship">
+        <field name="name">Inter-Collegiate Sports &amp; Athletics Grant 2026-2027</field>
+        <field name="scholarship_type">sports</field>
+        <field name="amount">15000.0</field>
+        <field name="available_scholarships">4</field>
+        <field name="start_date">2026-06-01</field>
+        <field name="end_date">2026-08-31</field>
+        <field name="state">closed</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2026_2027"/>
+        <field name="description">Athletic grant awarded to university varsity athletes representing the institution at state and national tournaments.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_sports_cert')])]"/>
+    </record>
+
+    <!-- Scholarship 7: Draft Research Fellowship (Future Start Date) -->
+    <record id="scholarship_future_tech" model="education.scholarship">
+        <field name="name">Future Computing Research Fellowship 2027-2028</field>
+        <field name="scholarship_type">merit</field>
+        <field name="amount">35000.0</field>
+        <field name="available_scholarships">2</field>
+        <field name="start_date" eval="(DateTime.today() + timedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + timedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="state">draft</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2027_2028"/>
+        <field name="description">Advanced research grant for upcoming academic session focusing on artificial intelligence and distributed computing.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_stem_score')])]"/>
+    </record>
+
+    <!-- Scholarship 8: Draft Women in Tech Award (Future Start Date) -->
+    <record id="scholarship_women_tech" model="education.scholarship">
+        <field name="name">Women in Technology Empowerment Award 2027-2028</field>
+        <field name="scholarship_type">other</field>
+        <field name="amount">20000.0</field>
+        <field name="available_scholarships">3</field>
+        <field name="start_date" eval="(DateTime.today() + timedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="end_date" eval="(DateTime.today() + timedelta(days=220)).strftime('%Y-%m-%d')"/>
+        <field name="state">draft</field>
+        <field name="academic_year_id" ref="education_core.academic_year_2027_2028"/>
+        <field name="description">Special initiative scholarship dedicated to fostering female leadership in technology and software engineering programs.</field>
+        <field name="eligibility_ids" eval="[(6, 0, [ref('elig_merit_score')])]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 3b. Student Partners for Disbursal Bills (res.partner)            -->
+    <!-- Defined locally to ensure demo data loads independently of       -->
+    <!-- whether education_core demo partners were previously updated      -->
+    <!-- ================================================================= -->
+    <record id="partner_student_sophia_chen" model="res.partner">
+        <field name="name">Sophia Chen</field>
+        <field name="email">sophia.chen@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_john_doe" model="res.partner">
+        <field name="name">John Doe</field>
+        <field name="email">john.doe@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_carlos_santana" model="res.partner">
+        <field name="name">Carlos Santana</field>
+        <field name="email">carlos.santana@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_david_miller" model="res.partner">
+        <field name="name">David Miller</field>
+        <field name="email">david.miller@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <record id="partner_student_jane_smith" model="res.partner">
+        <field name="name">Jane Smith</field>
+        <field name="email">jane.smith@example.com</field>
+        <field name="is_company" eval="False"/>
+    </record>
+
+    <!-- Link student partners to existing student enrollments -->
+    <record id="education_core.enrollment_sophia_chen" model="education.enrollment">
+        <field name="student_partner_id" ref="partner_student_sophia_chen"/>
+    </record>
+
+    <record id="education_core.enrollment_john_doe" model="education.enrollment">
+        <field name="student_partner_id" ref="partner_student_john_doe"/>
+    </record>
+
+    <record id="education_core.enrollment_carlos_santana" model="education.enrollment">
+        <field name="student_partner_id" ref="partner_student_carlos_santana"/>
+    </record>
+
+    <record id="education_core.enrollment_david_miller" model="education.enrollment">
+        <field name="student_partner_id" ref="partner_student_david_miller"/>
+    </record>
+
+    <record id="education_core.enrollment_jane_smith" model="education.enrollment">
+        <field name="student_partner_id" ref="partner_student_jane_smith"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. Vendor Bills (account.move) for Scholarship Disbursals         -->
+    <!-- All bills created in draft state before posting                    -->
+    <!-- ================================================================= -->
+
+    <!-- Bill 1: Sophia Chen - STEM Fellowship (Posted) -->
+    <record id="bill_scholarship_sophia_chen" model="account.move">
+        <field name="partner_id" ref="partner_student_sophia_chen"/>
+        <field name="move_type">in_invoice</field>
+        <field name="invoice_type">scholarship</field>
+        <field name="invoice_date">2026-06-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_scholarship.scholarship_product'),
+            'name': 'Scholarship Disbursal: STEM Innovation &amp; Leadership Fellowship 2026-2027',
+            'quantity': 1,
+            'price_unit': 30000.0
+        })]"/>
+    </record>
+
+    <!-- Bill 2: John Doe - Need-Based (Posted) -->
+    <record id="bill_scholarship_john_doe" model="account.move">
+        <field name="partner_id" ref="partner_student_john_doe"/>
+        <field name="move_type">in_invoice</field>
+        <field name="invoice_type">scholarship</field>
+        <field name="invoice_date">2026-06-15</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_scholarship.scholarship_product'),
+            'name': 'Scholarship Disbursal: Global Need-Based Tuition Assistance 2026-2027',
+            'quantity': 1,
+            'price_unit': 20000.0
+        })]"/>
+    </record>
+
+    <!-- Bill 3: Carlos Santana - Need-Based (Draft) -->
+    <record id="bill_scholarship_carlos_santana" model="account.move">
+        <field name="partner_id" ref="partner_student_carlos_santana"/>
+        <field name="move_type">in_invoice</field>
+        <field name="invoice_type">scholarship</field>
+        <field name="invoice_date">2026-06-20</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_scholarship.scholarship_product'),
+            'name': 'Scholarship Disbursal: Global Need-Based Tuition Assistance 2026-2027',
+            'quantity': 1,
+            'price_unit': 20000.0
+        })]"/>
+    </record>
+
+    <!-- Bill 4: David Miller - Dean's Excellence (Draft) -->
+    <record id="bill_scholarship_david_miller" model="account.move">
+        <field name="partner_id" ref="partner_student_david_miller"/>
+        <field name="move_type">in_invoice</field>
+        <field name="invoice_type">scholarship</field>
+        <field name="invoice_date">2026-06-20</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_scholarship.scholarship_product'),
+            'name': 'Scholarship Disbursal: Dean\'s Academic Excellence Scholarship 2026-2027',
+            'quantity': 1,
+            'price_unit': 25000.0
+        })]"/>
+    </record>
+
+    <!-- Bill 5: Jane Smith - Chancellor's Leadership (Draft) -->
+    <record id="bill_scholarship_jane_smith_leadership" model="account.move">
+        <field name="partner_id" ref="partner_student_jane_smith"/>
+        <field name="move_type">in_invoice</field>
+        <field name="invoice_type">scholarship</field>
+        <field name="invoice_date">2026-06-22</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_scholarship.scholarship_product'),
+            'name': 'Scholarship Disbursal: Chancellor\'s Student Leadership Scholarship 2026-2027',
+            'quantity': 1,
+            'price_unit': 18000.0
+        })]"/>
+    </record>
+
+    <!-- Bill 6: Carlos Santana - Athletic Excellence (Posted) -->
+    <record id="bill_scholarship_carlos_santana_athletic" model="account.move">
+        <field name="partner_id" ref="partner_student_carlos_santana"/>
+        <field name="move_type">in_invoice</field>
+        <field name="invoice_type">scholarship</field>
+        <field name="invoice_date">2026-06-22</field>
+        <field name="invoice_line_ids" eval="[(0, 0, {
+            'product_id': ref('education_scholarship.scholarship_product'),
+            'name': 'Scholarship Disbursal: University Athletic Excellence Championship Award 2026-2027',
+            'quantity': 1,
+            'price_unit': 22000.0
+        })]"/>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 5. Post Selected Disbursal Bills via action_post                   -->
+    <!-- ================================================================= -->
+    <function model="account.move" name="action_post">
+        <value eval="[
+            ref('bill_scholarship_sophia_chen'),
+            ref('bill_scholarship_john_doe'),
+            ref('bill_scholarship_carlos_santana_athletic')
+        ]"/>
+    </function>
+
+    <!-- ================================================================= -->
+    <!-- 6. Scholarship Applications (education.scholarship.application)   -->
+    <!-- Sequence numbers are auto-assigned by ir.sequence (name omitted)  -->
+    <!-- ================================================================= -->
+
+    <!-- Application 1: Sophia Chen -> STEM Fellowship (Approved, Posted Disbursal) -->
+    <record id="app_sophia_chen_stem" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="scholarship_id" ref="scholarship_stem_fellowship"/>
+        <field name="application_date">2026-06-05</field>
+        <field name="family_income">450000.0</field>
+        <field name="state">approved</field>
+        <field name="remarks">Outstanding academic credentials and national hackathon achievements. Disbursal bill validated and posted.</field>
+        <field name="invoice_id" ref="bill_scholarship_sophia_chen"/>
+    </record>
+
+    <!-- Application 2: John Doe -> Need-Based Assistance (Approved, Posted Disbursal) -->
+    <record id="app_john_doe_need" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_john_doe"/>
+        <field name="scholarship_id" ref="scholarship_need_based"/>
+        <field name="application_date">2026-06-05</field>
+        <field name="family_income">240000.0</field>
+        <field name="state">approved</field>
+        <field name="remarks">Verified family income documentation meets income criteria. Disbursal bill validated and posted.</field>
+        <field name="invoice_id" ref="bill_scholarship_john_doe"/>
+    </record>
+
+    <!-- Application 3: Carlos Santana -> Need-Based Assistance (Approved, Draft Disbursal) -->
+    <record id="app_carlos_santana_need" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="scholarship_id" ref="scholarship_need_based"/>
+        <field name="application_date">2026-06-08</field>
+        <field name="family_income">210000.0</field>
+        <field name="state">approved</field>
+        <field name="remarks">Approved for tuition disbursal; bill generated in draft awaiting finance verification.</field>
+        <field name="invoice_id" ref="bill_scholarship_carlos_santana"/>
+    </record>
+
+    <!-- Application 4: David Miller -> Dean's Excellence (Approved, Draft Disbursal) -->
+    <record id="app_david_miller_deans" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_david_miller"/>
+        <field name="scholarship_id" ref="scholarship_deans_excellence"/>
+        <field name="application_date">2026-06-10</field>
+        <field name="family_income">520000.0</field>
+        <field name="state">approved</field>
+        <field name="remarks">Top entrance score in MBA cohort; scholarship awarded with disbursal bill generated.</field>
+        <field name="invoice_id" ref="bill_scholarship_david_miller"/>
+    </record>
+
+    <!-- Application 5: Jane Smith -> Dean's Excellence (Under Review) -->
+    <record id="app_jane_smith_deans" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="scholarship_id" ref="scholarship_deans_excellence"/>
+        <field name="application_date">2026-06-12</field>
+        <field name="family_income">480000.0</field>
+        <field name="state">review</field>
+        <field name="remarks">Under evaluation by the Academic Scholarship Review Committee.</field>
+    </record>
+
+    <!-- Application 6: Sophia Chen -> Dean's Excellence (Submitted) -->
+    <record id="app_sophia_chen_deans" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_sophia_chen"/>
+        <field name="scholarship_id" ref="scholarship_deans_excellence"/>
+        <field name="application_date">2026-06-14</field>
+        <field name="family_income">450000.0</field>
+        <field name="state">submitted</field>
+        <field name="remarks">Application submitted with complete semester grade transcripts; queued for initial review.</field>
+    </record>
+
+    <!-- Application 7: David Miller -> Sports Grant (Rejected) -->
+    <record id="app_david_miller_sports" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_david_miller"/>
+        <field name="scholarship_id" ref="scholarship_sports_grant"/>
+        <field name="application_date">2026-06-12</field>
+        <field name="state">rejected</field>
+        <field name="rejection_reason">Candidate does not hold state or national level sports participation certificate as required by athletic scholarship criteria.</field>
+        <field name="remarks">Application reviewed and rejected due to missing mandatory athletic credentials.</field>
+    </record>
+
+    <!-- Application 8: John Doe -> STEM Fellowship (Draft) -->
+    <record id="app_john_doe_stem" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_john_doe"/>
+        <field name="scholarship_id" ref="scholarship_stem_fellowship"/>
+        <field name="application_date">2026-06-18</field>
+        <field name="family_income">240000.0</field>
+        <field name="state">draft</field>
+        <field name="remarks">Draft application prepared by student; pending upload of recommendation letters.</field>
+    </record>
+
+    <!-- Application 9: Jane Smith -> Chancellor's Leadership (Approved, Draft Disbursal) -->
+    <record id="app_jane_smith_leadership" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_jane_smith"/>
+        <field name="scholarship_id" ref="scholarship_chancellors_leadership"/>
+        <field name="application_date">2026-06-15</field>
+        <field name="family_income">480000.0</field>
+        <field name="state">approved</field>
+        <field name="remarks">Approved for exceptional leadership as student council coordinator. Disbursal bill created.</field>
+        <field name="invoice_id" ref="bill_scholarship_jane_smith_leadership"/>
+    </record>
+
+    <!-- Application 10: Carlos Santana -> Chancellor's Leadership (Submitted) -->
+    <record id="app_carlos_santana_leadership" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="scholarship_id" ref="scholarship_chancellors_leadership"/>
+        <field name="application_date">2026-06-16</field>
+        <field name="family_income">210000.0</field>
+        <field name="state">submitted</field>
+        <field name="remarks">Application submitted with recommendation letters from department head; queued for committee review.</field>
+    </record>
+
+    <!-- Application 11: Carlos Santana -> Athletic Excellence Award (Approved, Posted Disbursal) -->
+    <record id="app_carlos_santana_athletic" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_carlos_santana"/>
+        <field name="scholarship_id" ref="scholarship_athletic_excellence"/>
+        <field name="application_date">2026-06-12</field>
+        <field name="family_income">210000.0</field>
+        <field name="state">approved</field>
+        <field name="remarks">Gold medalist at State Inter-University Football Tournament. Disbursal bill validated and posted.</field>
+        <field name="invoice_id" ref="bill_scholarship_carlos_santana_athletic"/>
+    </record>
+
+    <!-- Application 12: John Doe -> Athletic Excellence Award (Under Review) -->
+    <record id="app_john_doe_athletic" model="education.scholarship.application">
+        <field name="student_id" ref="education_core.enrollment_john_doe"/>
+        <field name="scholarship_id" ref="scholarship_athletic_excellence"/>
+        <field name="application_date">2026-06-14</field>
+        <field name="family_income">240000.0</field>
+        <field name="state">review</field>
+        <field name="remarks">Varsity cricket team captain; athletic certificates currently undergoing verification.</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 7. Submitted Criteria (education.scholarship.application.criteria)-->
+    <!-- ================================================================= -->
+
+    <!-- Criteria for Sophia Chen STEM Application -->
+    <record id="crit_sub_sophia_stem_score" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_sophia_chen_stem"/>
+        <field name="eligibility_criteria_id" ref="elig_stem_score"/>
+        <field name="student_value">92.00%</field>
+    </record>
+
+    <!-- Criteria for John Doe Need Application -->
+    <record id="crit_sub_john_need_income" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_john_doe_need"/>
+        <field name="eligibility_criteria_id" ref="elig_need_income"/>
+        <field name="student_value">240000</field>
+    </record>
+
+    <!-- Criteria for Carlos Santana Need Application -->
+    <record id="crit_sub_carlos_need_income" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_carlos_santana_need"/>
+        <field name="eligibility_criteria_id" ref="elig_need_income"/>
+        <field name="student_value">210000</field>
+    </record>
+
+    <!-- Criteria for David Miller Dean's Application -->
+    <record id="crit_sub_david_deans_score" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_david_miller_deans"/>
+        <field name="eligibility_criteria_id" ref="elig_merit_score"/>
+        <field name="student_value">86.40%</field>
+    </record>
+
+    <!-- Criteria for Jane Smith Dean's Application -->
+    <record id="crit_sub_jane_deans_score" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_jane_smith_deans"/>
+        <field name="eligibility_criteria_id" ref="elig_merit_score"/>
+        <field name="student_value">82.00%</field>
+    </record>
+
+    <!-- Criteria for Jane Smith Chancellor's Leadership Application -->
+    <record id="crit_sub_jane_leadership_score" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_jane_smith_leadership"/>
+        <field name="eligibility_criteria_id" ref="elig_merit_score"/>
+        <field name="student_value">89.20%</field>
+    </record>
+
+    <!-- Criteria for Carlos Santana Athletic Excellence Application -->
+    <record id="crit_sub_carlos_athletic_cert" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_carlos_santana_athletic"/>
+        <field name="eligibility_criteria_id" ref="elig_sports_cert"/>
+        <field name="student_value">Yes</field>
+    </record>
+
+    <!-- Criteria for John Doe Athletic Excellence Application -->
+    <record id="crit_sub_john_athletic_cert" model="education.scholarship.application.criteria">
+        <field name="application_id" ref="app_john_doe_athletic"/>
+        <field name="eligibility_criteria_id" ref="elig_sports_cert"/>
+        <field name="student_value">Yes</field>
+    </record>
+
+ </odoo>

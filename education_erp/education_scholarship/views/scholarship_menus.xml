@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Scholarships Menu -->
+    <menuitem id="parent_menu_education_scholarship"
+              name="Scholarships"
+              parent="education_exam.menu_education_exam_root"
+              sequence="30"
+              groups="education_security.group_education_admin,education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <!-- Scholarship Applications Menu -->
+    <menuitem id="menu_education_scholarship"
+              name="Scholarship"
+              parent="parent_menu_education_scholarship"
+              action="action_education_scholarship"
+              sequence="31"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_education_scholarship_application"
+              name="Scholarship Applications"
+              parent="parent_menu_education_scholarship"
+              action="action_education_scholarship_application"
+              sequence="31"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem id="menu_education_scholarship_bills"
+              name="Scholarship Bills"
+              parent="parent_menu_education_scholarship"
+              action="action_education_scholarship_bills"
+              sequence="31"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <!-- Scholarship Criteria Menu -->
+    <menuitem id="menu_education_scholarship_criteria"
+              name="Scholarship Criteria"
+              parent="parent_menu_education_scholarship"
+              action="action_education_scholarship_criteria"
+              sequence="32"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <!-- Scholarship Eligibility Criteria Menu -->
+    <menuitem id="menu_education_scholarship_eligibilty_criteria"
+              name="Scholarship Eligibility Criteria"
+              parent="parent_menu_education_scholarship"
+              action="action_scholarship_eligibility_criteria"
+              sequence="32"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+ 
+    <!-- ── Scholarship reports (under Examinations ▸ Reporting) ───────── -->
+    <menuitem id="menu_education_scholarship_report_application"
+              name="Scholarship Analysis"
+              parent="education_exam.menu_education_exam_reports"
+              action="scholarship_report_application_action"
+              sequence="50"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem id="menu_education_scholarship_report_utilisation"
+              name="Scholarship Utilisation"
+              parent="education_exam.menu_education_exam_reports"
+              action="scholarship_report_utilisation_action"
+              sequence="60"
+              groups="education_security.group_education_admin,education_security.group_education_teacher"/>
+
+    <menuitem id="menu_education_scholarship_report_disbursement"
+              name="Scholarship Disbursement"
+              parent="education_exam.menu_education_exam_reports"
+              action="scholarship_report_disbursement_action"
+              sequence="70"
+              groups="education_security.group_education_admin,education_security.group_education_accountant"/>
+</odoo>

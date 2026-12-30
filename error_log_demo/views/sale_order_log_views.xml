@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit the Sale Order Form View to add Error Log Demo buttons -->
+    <record id="view_sale_order_error_log_inherited" model="ir.ui.view">
+        <field name="name">sale.order.form.error.log.demo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add a chatter-style stat buttons section below the existing buttons -->
+            <xpath expr="//page[@name='order_lines']" position="before">
+                <page string="Error Log Demo" name="error_log_demo">
+                    <group string="About This Tab">
+                        <p class="text-muted" colspan="2">
+                            This tab is added by the <strong>Error Log Demo</strong> module.
+                            Use the buttons below to generate server-side log entries at each
+                            severity level and to raise common Odoo exceptions.
+                            Monitor your Odoo server terminal or log file to see the output.
+                        </p>
+                    </group>
+
+                    <group string="Log Levels">
+                        <p class="text-muted" colspan="2">
+                            Click a button to write a log entry at that severity level.
+                            Start Odoo with <code>--log-level=debug</code> to see DEBUG output.
+                        </p>
+                        <div colspan="2">
+                            <button name="action_log_debug"
+                                    string="Trigger DEBUG Log"
+                                    type="object"
+                                    class="btn btn-secondary me-1"/>
+                            <button name="action_log_info"
+                                    string="Trigger INFO Log"
+                                    type="object"
+                                    class="btn btn-primary me-1"/>
+                            <button name="action_log_warning"
+                                    string="Trigger WARNING Log"
+                                    type="object"
+                                    class="btn btn-warning me-1"/>
+                            <button name="action_log_error"
+                                    string="Trigger ERROR Log"
+                                    type="object"
+                                    class="btn btn-danger me-1"/>
+                            <button name="action_log_critical"
+                                    string="Trigger CRITICAL Log"
+                                    type="object"
+                                    class="btn btn-dark me-1"/>
+                        </div>
+                    </group>
+
+                    <group string="Exceptions / Tracebacks">
+                        <p class="text-muted" colspan="2">
+                            Click a button to raise an Odoo exception.
+                            The error will appear as a popup in the UI and
+                            a full Python traceback will be written to the server log.
+                        </p>
+                        <div colspan="2">
+                            <button name="action_raise_user_error"
+                                    string="Raise UserError"
+                                    type="object"
+                                    class="btn btn-outline-danger me-1"/>
+                            <button name="action_raise_validation_error"
+                                    string="Raise ValidationError"
+                                    type="object"
+                                    class="btn btn-outline-danger me-1"/>
+                            <button name="action_raise_access_error"
+                                    string="Raise AccessError"
+                                    type="object"
+                                    class="btn btn-outline-danger me-1"/>
+                            <button name="action_raise_value_error"
+                                    string="Raise ValueError"
+                                    type="object"
+                                    class="btn btn-outline-danger me-1"/>
+                        </div>
+                    </group>
+
+                    <group string="Log Level Reference">
+                        <div colspan="2">
+                            <table class="table table-bordered table-sm">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Level</th>
+                                        <th>Purpose</th>
+                                        <th>Example Log Entry</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>DEBUG</strong></td>
+                                        <td>Detailed technical info, function calls, queries</td>
+                                        <td><code>DEBUG db_name odoo.models: Fetching records from model res.partner</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>INFO</strong></td>
+                                        <td>General system activity, module loading, scheduled jobs</td>
+                                        <td><code>INFO db_name odoo.modules.loading: Module sale loaded successfully</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>WARNING</strong></td>
+                                        <td>Potential issues, deprecated features, config problems</td>
+                                        <td><code>WARNING db_name odoo.models: Field 'email' is missing for some records</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ERROR</strong></td>
+                                        <td>Functional failures, failed operations, backend errors</td>
+                                        <td><code>ERROR db_name odoo.http: Exception during request handling</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CRITICAL</strong></td>
+                                        <td>System-level crashes, DB connection failures</td>
+                                        <td><code>CRITICAL db_name odoo.service.server: Failed to start database</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

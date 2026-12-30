@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_student_performance_form" model="ir.ui.view">
+    <field name="name">student.performance.form</field>
+    <field name="model">student.performance</field>
+    <field name="arch" type="xml">
+        <form string="Student Performance">
+            <sheet>
+                <group>
+                    <field name="student_id"/>
+                    <field name="performance"/>
+                    <field name="hour_rate"/>
+                    <field name="hours"/>
+                    <field name="total_rent"/>
+                    <field name="currency_id"/>
+                    <field name="quantity"/>
+                    <field name="unit_price"/>
+                    <field name="total_price"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="model_id"/>
+                </group>
+            </sheet>
+        </form>
+        </field>
+    </record>
+        <record id="view_student_performance_tree" model="ir.ui.view">
+        <field name="name">student.performance.tree</field>
+        <field name="model">student.performance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="performance"/>
+            </list>
+        </field>
+    </record>
+        <record id="action_student_performance" model="ir.actions.act_window">
+        <field name="name">Student Performance</field>
+        <field name="res_model">student.performance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_education_root" name="Education"/>
+
+    <menuitem id="menu_student_performance"
+              name="Student Performance"
+              parent="menu_education_root"
+              action="action_student_performance"/>
+</odoo>

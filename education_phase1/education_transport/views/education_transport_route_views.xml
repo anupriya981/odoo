@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Transport Route Form View ───────────────────────────────────────── -->
+    <record id="education_transport_route_view_form" model="ir.ui.view">
+        <field name="name">education.transport.route.form</field>
+        <field name="model">education.transport.route</field>
+        <field name="arch" type="xml">
+            <form string="Transport Route">
+                <sheet>
+                    <widget name="web_ribbon"
+                            title="Archived"
+                            bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_stops"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-map-marker">
+                            <field name="stop_count" widget="statinfo" string="Stops"/>
+                        </button>
+                        <button name="action_view_vehicles"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-bus">
+                            <field name="vehicle_count" widget="statinfo" string="Vehicles"/>
+                        </button>
+                        <button name="action_view_enrollments"
+                                class="oe_stat_button"
+                                type="object"
+                                groups="education_core.group_education_admin"
+                                icon="fa-list">
+                            <field name="enrollment_count" widget="statinfo" string="Enrollments"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Route Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                    <notebook>
+                        <page string="Stops" name="stops">
+                            <field name="stop_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="fee"/>
+                                    <field name="pickup_time"
+                                           widget="float_time"
+                                           string="Pickup Time"/>
+                                    <field name="drop_time"
+                                           widget="float_time"
+                                           string="Drop Time"/>
+                                    <field name="distance_km"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Vehicles" name="vehicles">
+                            <field name="vehicle_ids" readonly="1">
+                                <list>
+                                    <field name="license_plate"/>
+                                    <field name="model_id"/>
+                                    <field name="seats"/>
+                                    <field name="driver_id"/>
+                                    <field name="condition"
+                                           widget="badge"
+                                           decoration-success="condition == 'good'"
+                                           decoration-warning="condition == 'fair'"
+                                           decoration-danger="condition == 'poor'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Route description..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Transport Route List View ───────────────────────────────────────── -->
+    <record id="education_transport_route_view_list" model="ir.ui.view">
+        <field name="name">education.transport.route.list</field>
+        <field name="model">education.transport.route</field>
+        <field name="arch" type="xml">
+            <list string="Routes">
+                <field name="name"/>
+                <field name="stop_count" string="Stops"/>
+                <field name="vehicle_count" string="Vehicles"/>
+                <field name="description" optional="hide"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Transport Route Search View ─────────────────────────────────────── -->
+    <record id="education_transport_route_view_search" model="ir.ui.view">
+        <field name="name">education.transport.route.search</field>
+        <field name="model">education.transport.route</field>
+        <field name="arch" type="xml">
+            <search string="Search Routes">
+                <field name="name" string="Route"/>
+                <separator/>
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('active', '=', True)]"/>
+                <filter name="filter_archived"
+                        string="Archived"
+                        domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Transport Route Window Action ───────────────────────────────────── -->
+    <record id="education_transport_route_action" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">education.transport.route</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="education_transport_route_view_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first transport route
+            </p>
+            <p>Define routes with pickup and drop stops for student transport.</p>
+        </field>
+    </record>
+
+ </odoo>
