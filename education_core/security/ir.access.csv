@@ -1,0 +1,84 @@
+id,name,model_id,group_id/id,operation,domain
+access_department_admin,education.department admin,education.department,education_core.group_education_admin,crud,
+access_department_user,education.department user,education.department,base.group_user,r,
+access_academic_year_admin,education.academic.year admin,education.academic.year,education_core.group_education_admin,crud,
+access_academic_year_user,education.academic.year user,education.academic.year,base.group_user,r,
+access_program_admin,education.program admin,education.program,education_core.group_education_admin,crud,
+access_program_admission,education.program admission,education.program,education_core.group_education_admission_officer,r,
+access_program_user,education.program user,education.program,base.group_user,r,
+access_class_admin,education.class admin,education.class,education_core.group_education_admin,crud,
+access_class_admission,education.class admission,education.class,education_core.group_education_admission_officer,cru,
+access_class_teacher,education.class teacher,education.class,education_core.group_education_teacher,r,
+access_class_user,education.class user,education.class,base.group_user,r,
+access_timetable_admin,education.timetable admin,education.timetable,education_core.group_education_admin,crud,
+access_timetable_teacher,education.timetable teacher,education.timetable,education_core.group_education_teacher,r,
+access_timetable_user,education.timetable user,education.timetable,base.group_user,r,
+access_application_admin,education.application admin,education.application,education_core.group_education_admin,crud,
+access_application_admission,education.application admission,education.application,education_core.group_education_admission_officer,cru,
+access_application_portal,education.application portal,education.application,base.group_portal,r,"[('email', '=', user.email)]"
+access_enrollment_admin,education.enrollment admin,education.enrollment,education_core.group_education_admin,crud,
+access_enrollment_admission,education.enrollment admission,education.enrollment,education_core.group_education_admission_officer,cru,
+access_enrollment_teacher,education.enrollment teacher,education.enrollment,education_core.group_education_teacher,r,
+access_enrollment_portal,education.enrollment portal,education.enrollment,base.group_portal,r,"[('student_partner_id', '=', user.partner_id.id)]"
+access_document_type_admin,education.document.type admin,education.document.type,education_core.group_education_admin,crud,
+access_document_type_user,education.document.type user,education.document.type,base.group_user,r,
+access_document_type_portal,education.document.type portal,education.document.type,base.group_portal,r,
+access_document_admin,education.document admin,education.document,education_core.group_education_admin,crud,
+access_document_admission,education.document admission,education.document,education_core.group_education_admission_officer,crud,
+access_document_portal,education.document portal,education.document,base.group_portal,cru,"[('enrollment_id.student_partner_id', '=', user.partner_id.id)]"
+access_approve_admin,education.application.approve admin,education.application.approve,education_core.group_education_admin,crud,
+access_approve_admission,education.application.approve admission,education.application.approve,education_core.group_education_admission_officer,crud,
+access_reject_admin,education.application.reject admin,education.application.reject,education_core.group_education_admin,crud,
+access_reject_admission,education.application.reject admission,education.application.reject,education_core.group_education_admission_officer,crud,
+access_portal_pwd_admin,education.portal.password admin,education.portal.password,education_core.group_education_admin,crud,
+access_timetable_slot_admin,education.timetable.slot admin,education.timetable.slot,education_core.group_education_admin,crud,
+access_timetable_slot_teacher,education.timetable.slot teacher,education.timetable.slot,education_core.group_education_teacher,r,
+access_timetable_slot_user,education.timetable.slot user,education.timetable.slot,base.group_user,r,
+access_attendance_admin,education.attendance admin,education.attendance,education_core.group_education_admin,crud,
+access_attendance_teacher,education.attendance teacher,education.attendance,education_core.group_education_teacher,cru,
+access_attendance_user,education.attendance user,education.attendance,base.group_user,r,
+access_leave_admin,education.leave.request admin,education.leave.request,education_core.group_education_admin,crud,
+access_leave_teacher,education.leave.request teacher,education.leave.request,education_core.group_education_teacher,ru,
+access_leave_portal,education.leave.request portal,education.leave.request,base.group_portal,cru,
+access_att_summary_user,education.attendance.summary user,education.attendance.summary,education_core.group_education_admin,crud,
+access_att_summary_teacher,education.attendance.summary teacher,education.attendance.summary,education_core.group_education_teacher,crud,
+access_education_subject_admin,education.subject admin,education.subject,education_core.group_education_admin,crud,
+access_education_subject_teacher,education.subject teacher,education.subject,education_core.group_education_teacher,r,
+access_education_subject_user,education.subject user,education.subject,base.group_user,r,
+access_classroom_admin,education.classroom admin,education.classroom,education_core.group_education_admin,crud,
+access_classroom_type_admin,education.classroom.type admin,education.classroom.type,education_core.group_education_admin,crud,
+access_classroom_teacher,education.classroom teacher,education.classroom,education_core.group_education_teacher,r,
+access_classroom_type_teacher,education.classroom.type teacher,education.classroom.type,education_core.group_education_teacher,r,
+access_classroom_user,education.classroom user,education.classroom,base.group_user,r,
+access_classroom_type_user,education.classroom.type,education.classroom.type,base.group_user,r,
+access_faculty_admin,education.faculty admin,hr.employee,education_core.group_education_admin,crud,
+access_faculty_user,education.faculty user,hr.employee,base.group_user,r,
+access_faculty_qualification_admin,education.faculty.qualification admin,education.faculty.qualification,education_core.group_education_admin,crud,
+access_faculty_qualification_teacher,education.faculty.qualification teacher,education.faculty.qualification,education_core.group_education_teacher,r,
+access_faculty_qualification_user,education.faculty.qualification user,education.faculty.qualification,base.group_user,r,
+access_tt_generate_admin,education.timetable.generate admin,education.timetable.generate,education_core.group_education_admin,crud,
+access_tt_generate_teacher,education.timetable.generate teacher,education.timetable.generate,education_core.group_education_teacher,crud,
+access_account_move,account.move admission,account.move,education_core.group_education_admission_officer,r,
+access_hr_employee_teacher,hr.employee teacher,hr.employee,education_core.group_education_teacher,r,
+access_hr_department_teacher,hr.department teacher,hr.department,education_core.group_education_teacher,r,
+access_hr_tag_teacher,hr.employee.category teacher,hr.employee.category,education_core.group_education_teacher,r,
+access_attendance_report_admin,education.attendance.report admin,education.attendance.report,education_core.group_education_admin,r,
+access_attendance_report_teacher,education.attendance.report teacher,education.attendance.report,education_core.group_education_teacher,r,
+access_res_company_admin,res.company admin,res.company,education_core.group_education_admin,crud,
+access_res_company_user,res.company user,res.company,base.group_user,r,
+access_analytics_enrollment_admin,analytics enrollment admin,education.analytics.enrollment.summary,education_core.group_education_admin,r,
+access_analytics_enrollment_user,analytics enrollment user,education.analytics.enrollment.summary,base.group_user,r,
+access_analytics_attendance_admin,analytics attendance admin,education.analytics.attendance.rate,education_core.group_education_admin,r,
+access_analytics_attendance_user,analytics attendance user,education.analytics.attendance.rate,base.group_user,r,
+rule_academic_year_company,Academic Year: company isolation,education.academic.year,,crud,"[('company_id', 'in', company_ids)]"
+rule_department_company,Department: company isolation,education.department,,crud,"[('company_id', 'in', company_ids)]"
+rule_program_company,Program: company isolation,education.program,,crud,"[('company_id', 'in', company_ids)]"
+rule_class_company,Class: company isolation,education.class,,crud,"[('company_id', 'in', company_ids)]"
+rule_timetable_company,Timetable: company isolation,education.timetable,,crud,"[('company_id', 'in', company_ids)]"
+rule_attendace_company,Attendance: company isolation,education.attendance,,crud,"[('company_id', 'in', company_ids)]"
+rule_leave_request_company,Leave Request: company isolation,education.leave.request,,crud,"[('company_id', 'in', company_ids)]"
+rule_timetable_slot_company,Timetable slot: company isolation,education.timetable.slot,,crud,"[('company_id', 'in', company_ids)]"
+rule_application_company,Application: company isolation,education.application,,crud,"[('company_id', 'in', company_ids)]"
+rule_enrollment_company,Enrollment: company isolation,education.enrollment,,crud,"[('company_id', 'in', company_ids)]"
+rule_faculty_company,Faculty: company isolation,hr.employee,,crud,"[('company_id', 'in', company_ids)]"
+rule_attendance_report_company,Attendance Analysis: company isolation,education.attendance.report,,crud,"[('company_id', 'in', company_ids)]"

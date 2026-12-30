@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_payment_method_view_form_myfatoorah" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.myfatoorah</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="MyFatoorah" invisible="payment_provider != 'myfatoorah'">
+                    <field name="myfatoorah_token" password="True" required="payment_provider == 'myfatoorah'"/>
+                    <field name="myfatoorah_country" required="payment_provider == 'myfatoorah'"/>
+                    <field name="myfatoorah_test_mode"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

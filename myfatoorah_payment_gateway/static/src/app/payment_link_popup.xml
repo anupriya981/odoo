@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="myfatoorah_payment_gateway.PaymentLinkPopup">
+        <Dialog size="'md'" title="'MyFatoorah Payment Link'">
+            <div class="fs-3 mb-3">Amount: <strong t-out="this.props.amount"/></div>
+            <input type="text" class="form-control form-control-lg" readonly="readonly"
+                   t-att-value="this.props.url"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-on-click="this.copyLink">Copy link</button>
+                <a class="btn btn-secondary btn-lg" t-att-href="this.props.url" target="_blank" rel="noopener">Open link</a>
+                <button class="btn btn-secondary btn-lg" t-on-click="this.props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

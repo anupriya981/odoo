@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ── Portal Home — Enrollment and Leaves cards ─────────────────── -->
+    <record id="portal_entry_enrollment" model="portal.entry">
+        <field name="name">My Enrollments</field>
+        <field name="description">Active academic enrollments</field>
+        <field name="url">/student</field>
+        <field name="image" type="bytes" file="education_core/static/src/graduation-cap.svg"/>
+        <field name="placeholder_count">enrollment_count</field>
+        <field name="sequence" eval="30"/>
+    </record>
+
+    <record id="portal_entry_leaves" model="portal.entry">
+        <field name="name">Leaves</field>
+        <field name="description">Leaves</field>
+        <field name="url">/student/leave</field>
+        <field name="image" type="bytes" file="education_core/static/src/graduation-cap.svg"/>
+        <field name="is_config_card" eval="True"/>
+        <field name="sequence" eval="30"/>
+    </record>
+
+    <!-- Hide the standard Connection and Security card -->
+    <record id="portal.portal_entry_base" model="portal.entry">
+        <field name="show_in_portal" eval="False"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mega menu -->
+    <record id="menu_solutions_mega" model="website.menu">
+        <field name="name">Solutions</field>
+        <field name="url">/our-services</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">30</field>
+        <field name="is_mega_menu">True</field>
+        <field name="mega_menu_content" type="html">
+            <section class="s_mega_menu_solutions">
+                <div class="container">
+                    <div class="row py-4">
+                        <div class="col-lg-4">
+                            <h5 class="fw-bold mb-3">Business Services</h5>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <a href="/our-services#consulting" class="nav-link px-0">Consulting</a>
+                                </li>
+                                <li>
+                                    <a href="/our-services#implementation" class="nav-link px-0">Implementation</a>
+                                </li>
+                                <li>
+                                    <a href="/our-services#support" class="nav-link px-0">Support</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-4">
+                            <h5 class="fw-bold mb-3">Company</h5>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <a href="/aboutus" class="nav-link px-0">About Us</a>
+                                </li>
+                                <li>
+                                    <a href="/contactus" class="nav-link px-0">Contact Us</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-4">
+                            <h5 class="fw-bold mb-3">Need Help?</h5>
+                            <p class="mb-2">Talk to our team to find the right solution for your business.</p>
+                            <a href="/contactus" class="btn btn-primary btn-sm">Get in Touch</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </field>
+    </record>
+
+    <!-- Normal menu linked to the custom page -->
+    <record id="menu_our_services" model="website.menu">
+        <field name="name">Services</field>
+        <field name="url">/our-services</field>
+        <field name="page_id" ref="custom_website_pages.page_our_services"/>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">50</field>
+    </record>
+
+</odoo>

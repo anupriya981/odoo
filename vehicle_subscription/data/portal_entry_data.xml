@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="portal_entry_vehicle_subscription" model="portal.entry">
+        <field name="name">Subscription Order</field>
+        <field name="description">Manage your subscriptions</field>
+        <field name="url">/my/subscription/invoice</field>
+        <field name="image" type="bytes" file="vehicle_subscription/static/src/img/subscription.png"/>
+        <field name="placeholder_count">subscription_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="60"/>
+        <field name="is_config_card" eval="True"/>
+    </record>
+</odoo>

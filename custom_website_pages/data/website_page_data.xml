@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="page_our_services" model="website.page">
+        <field name="name">Our Services</field>
+        <field name="type">qweb</field>
+        <field name="url">/our-services</field>
+        <field name="website_indexed" eval="True"/>
+        <field name="is_published">True</field>
+        <field name="key">custom_website_pages.page_our_services</field>
+        <field name="arch" type="xml">
+            <t name="Our Services" t-name="custom_website_pages.page_our_services">
+                <t t-call="website.layout">
+                    <div id="wrap" class="oe_structure">
+                        <section class="container py-5">
+                            <div class="text-center mb-4">
+                                <h1 class="fw-bold">Our Services</h1>
+                                <p class="lead">Explore the solutions we offer to help your business grow.</p>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-md-4" id="consulting">
+                                    <div class="card h-100 p-3 shadow-sm">
+                                        <h4>Consulting</h4>
+                                        <p>Expert guidance to plan and streamline your business processes.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" id="implementation">
+                                    <div class="card h-100 p-3 shadow-sm">
+                                        <h4>Implementation</h4>
+                                        <p>End-to-end setup and configuration tailored to your workflow.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" id="support">
+                                    <div class="card h-100 p-3 shadow-sm">
+                                        <h4>Support</h4>
+                                        <p>Reliable assistance to keep your system running smoothly.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+</odoo>
