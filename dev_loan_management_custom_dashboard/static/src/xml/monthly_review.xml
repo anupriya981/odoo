@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dev_loan_management_custom_dashboard.monthly_review">
+        <!-- Main container with flex layout -->
+        <div style="display: flex; height: 200vh;">
+            <!-- Left Section with Graph and Payment History -->
+            <div style="width: 50%; height: 100%; overflow-y: overlay; border-right: 2px solid #e9a1a1; margin-left: 30px; align-items: center; justify-content: center; flex-direction: column; justify-content: center;">
+
+                <!-- Graph Section -->
+                <div style="width: 90%; height: 60%;    margin-bottom: 25px;">
+                    <h2 style="text-align: center; font-size: 20px;">10 Days, 30 Days, 60 Days, 90 Days, 120 Days</h2>
+                    <div t-ref="graph_container"
+                         style="width: 100%; height: 100%;">
+                        <!-- Graph will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Payment History Section -->
+                <div style="width: 100%; overflow-y: overlay; height: 250px;">
+                    <h3 style="font-size: 18px; margin-bottom: 15px;">Payment History</h3>
+                    <table class="table table-striped"
+                           style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px; text-align: left; border-bottom: 2px solid #aacbde;">Invoice</th>
+                                <th style="padding: 8px; text-align: left; border-bottom: 2px solid #aacbde;">Invoice Date</th>
+                                <th style="padding: 8px; text-align: left; border-bottom: 2px solid #aacbde;">Deposit Date</th>
+                                <th style="padding: 8px; text-align: left; border-bottom: 2px solid #aacbde;">Amount Applied</th>
+                                <th style="padding: 8px; text-align: left; border-bottom: 2px solid #aacbde;">Invoice Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                             <t t-foreach="this.state.data?.payment_history_content"
+                                t-as="history"
+                                t-key="history?.id">
+                                <tr>
+                                    <td style="padding: 8px;"
+                                        t-esc="history.invoice"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="history.invoice_date"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="history.deposit_date"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="history.amount_applied"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="history.invoice_balance"/>
+                                </tr>
+                             </t>
+
+                        </tbody>
+
+                        <!-- Add a blue line row between the last data row and the total section -->
+                        <tr style="border-top: 2px solid #aacbde;"/>
+
+                        <!-- Total Row -->
+                        <tfoot>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; text-align: left;">Total</td>
+                                <td/> <!-- Empty column to align the total row correctly -->
+                                <td/> <!-- Empty column to align the total row correctly -->
+                                <td style="padding: 8px; font-weight: bold;" t-esc="this.state.data?.total_amount_applied"/> <!-- Static value for Amount Applied -->
+                                <td style="padding: 8px; font-weight: bold;" t-esc="this.state.data?.total_invoice_balance"/><!-- Static value for Invoice Balance -->
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+
+                <!-- Payment History Detail Section -->
+                <div style="overflow-x: auto;width: 100%;margin-top: 25px;height: 280px;">
+                    <h3 style="font-size: 20px; text-align: left;">Payment History Detail</h3>
+                    <!-- Blue line under the heading of the section -->
+                    <div style="border-bottom: 2px solid #aacbde; margin-bottom: 10px;"/>
+                    <!-- Table with static content for Payment History Detail -->
+                    <table style="width: 100%; border-collapse: collapse;" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px; text-align: left;">Invoice</th>
+                                <th style="padding: 8px; text-align: left;">Check No.</th>
+                                <th style="padding: 8px; text-align: left;">Deposit Date</th>
+                                <th style="padding: 8px; text-align: left;">Date Created</th>
+                                <th style="padding: 8px; text-align: left;">Cash Amount Applied</th>
+                                <th style="padding: 8px; text-align: left;">Inv. Balance</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Blue line under the table header -->
+                        <tr style="border-bottom: 2px solid #aacbde;"/>
+
+                        <tbody>
+                            <!-- Static data rows for Payment History Detail -->
+                            <t t-foreach="this.state.data?.payment_history_detail"
+                                t-as="payment"
+                                t-key="payment?.id">
+                            <tr>
+                                <td style="padding: 8px;" t-esc="payment.invoice"/>
+                                <td style="padding: 8px;" t-esc="payment.check_no"/>
+                                <td style="padding: 8px;" t-esc="payment.deposit_date"/>
+                                <td style="padding: 8px;" t-esc="payment.date_created"/>
+                                <td style="padding: 8px;" t-esc="payment.cash_amount_applied"/>
+                                <td style="padding: 8px;" t-esc="payment.invoice_balance"/>
+                            </tr>
+                            </t>
+                        </tbody>
+
+                        <!-- Blue line between the last row and the total section -->
+                        <tr style="border-top: 2px solid #aacbde;"/>
+                        <!-- Total Row with Static Content -->
+                        <tfoot>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; text-align: left;">Total</td>
+                                <td style="padding: 8px; font-weight: bold;"/> <!-- Placeholder for alignment -->
+                                <td style="padding: 8px; font-weight: bold;"/> <!-- Static Total Amount -->
+                                <td style="padding: 8px; font-weight: bold;"/> <!-- Placeholder for alignment -->
+                                <td style="padding: 8px; font-weight: bold;" t-esc="this.state.data?.cash_amount_applied_total"/> <!-- Placeholder for alignment -->
+                                <td style="padding: 8px; font-weight: bold;" t-esc="this.state.data?.invoice_balance_total"/> <!-- Placeholder for alignment -->
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Right Section -->
+            <div style="width: 50%; height: 100%; padding: 10px;">
+                 <div style="width: 90%; height: 60%; margin-bottom: 50px;">
+                    <h2 style="text-align: center; font-size: 20px;">Remaining Balance By Industry</h2>
+                    <div t-ref="industry_graph_container"
+                         style="width: 100%; height: 100%;overflow-x: scroll;overflow-y: hidden;">
+                        <!-- Graph will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Leases Section with Static Data -->
+                <div style="width: 100%; height: 200px; overflow-y: overlay;">
+                    <h2 style="font-size: 20px; margin-bottom: 15px;">Leases</h2>
+                    <!-- Blue line under the heading of the section -->
+                    <div style=" margin-bottom: 15px;"/>
+                    <!-- Table with static data for Leases -->
+                    <table style="width: 100%; border-collapse: collapse;" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px; text-align: left;">Lease No.</th>
+                                <th style="padding: 8px; text-align: left;">Lease Payment</th>
+                                <th style="padding: 8px; text-align: left;">Lease Start</th>
+                                <th style="padding: 8px; text-align: left;">Lease End</th>
+                                <th style="padding: 8px; text-align: left;">Description</th>
+                                <th style="padding: 8px; text-align: left;">Industry</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Blue line under the table header -->
+                        <tr style="border-bottom: 2px solid #aacbde;"/>
+
+                        <tbody>
+                            <!-- Static data rows for leases -->
+                            <t t-foreach="this.state.data?.leases_data"
+                                t-as="leases"
+                                t-key="leases?.id">
+                                <tr t-on-click="()=>fetch_lease_payment(leases.id,this)"
+                                    t-att-class="this.state.lease === leases.id ? 'selected-row' : ''">
+                                    <td style="padding: 8px;"
+                                        t-esc="leases.name"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="leases.amount"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="leases.start_date"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="leases.lease_end_data"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="leases.description"/>
+                                    <td style="padding: 8px;"
+                                        t-esc="leases.industry"/>
+                                </tr>
+                             </t>
+                        </tbody>
+
+                        <!-- Blue line between the last row and the total section -->
+                        <tr style="border-top: 2px solid #aacbde;"/>
+
+                        <!-- Total Row with Static Content -->
+                        <tfoot>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; text-align: left;">Total</td>
+                                <td style="padding: 8px; font-weight: bold;" t-esc="this.state.data?.lease_total_amount"/> <!-- Static Total for Lease Start Date -->
+                                <td style="padding: 8px; font-weight: bold;"/> <!-- Placeholder for alignment -->
+                                <td style="padding: 8px; font-weight: bold;"/> <!-- Static Total for Monthly Payment -->
+                                <td style="padding: 8px; font-weight: bold;"/> <!-- Static Total for Total Paid -->
+                                <td style="padding: 8px; font-weight: bold;"/><!-- Static Total for Remaining Balance -->
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Customer Information Section -->
+                <div style="width: 100%; margin-top: 25px;">
+                    <h3 style="font-size: 20px; text-align: left;">Customer Information</h3>
+                    <!-- Blue line under the heading of the section -->
+                    <div style="border-bottom: 2px solid #aacbde; margin-bottom: 10px;"/>
+
+                    <!-- Table with static content for Customer Information -->
+                    <table style="width: 100%; border-collapse: collapse;" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px; text-align: left;">Business Name</th>
+                                <th style="padding: 8px; text-align: left;">City</th>
+                                <th style="padding: 8px; text-align: left;">State</th>
+                                <th style="padding: 8px; text-align: left;">Zip Code</th>
+                                <th style="padding: 8px; text-align: left;">Telephone</th>
+                                <th style="padding: 8px; text-align: left;">Email Address</th>
+                                <th style="padding: 8px; text-align: left;">Phone</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Blue line under the table header -->
+                        <tr style="border-bottom: 2px solid #aacbde;"/>
+
+                        <tbody>
+                            <!-- Static data rows for Customer Information -->
+                            <t t-foreach="this.state.data?.partners" t-as="partner" t-key="partner?.id">
+                                <tr>
+                                  <td t-esc="partner.name"/>
+                                    <td t-esc="partner.city"/>
+                                    <td t-esc="partner.state_id[1]"/>
+                                    <td t-esc="partner.zip"/>
+                                    <td t-esc="partner.phone"/>
+                                    <td t-esc="partner.email"/>
+                                    <td t-esc="partner.mobile"/>
+                                </tr>
+                              </t>
+                        </tbody>
+
+                        <!-- Blue line between the last row and the total section -->
+                        <tr style="border-top: 2px solid #aacbde;"/>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

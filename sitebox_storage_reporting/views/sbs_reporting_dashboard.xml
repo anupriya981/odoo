@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!--	Action to show the Dashboard-->
+	<record id="sitebox_storage_reporting_action" model="ir.actions.client">
+    	<field name="name">Sitebox Storage Reporting Dashboard</field>
+    	<field name="tag">sitebox_storage_reporting.sbsReportingDashboard</field>
+	</record>
+    <menuitem id="sale_sitebox_storage_reporting_market_penetration_dashboard" name="Sitebox storage Reporting" sequence="40"
+              parent="sale.sale_menu_root"  action="sitebox_storage_reporting_action"/>
+
+	<menuitem id="rental_sitebox_storage_reporting_market_penetration_dashboard" name="Sitebox storage Reporting" sequence="8"
+              parent="sale_renting.rental_menu_root"  action="sitebox_storage_reporting_action"/>
+</odoo>

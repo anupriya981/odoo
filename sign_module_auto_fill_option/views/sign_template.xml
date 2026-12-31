@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Form View -->
+    <record id="sign_template_view_form_inherit" model="ir.ui.view">
+        <field name="name">sign.template.view.form.inherit</field>
+        <field name="model">sign.template</field>
+        <field name="inherit_id" ref="sign.sign_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='redirect_url']" position="after">
+               <field name="record_model_id" invisible="not record_model_id"/>
+               <field name="record_id" invisible="not record_id"/>
+           </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Kanban View to hide Sign Now btn -->
+    <record id="sign_template_kanban_hide_sign_now" model="ir.ui.view">
+        <field name="name">sign.template.kanban.hide.sign.now</field>
+        <field name="model">sign.template</field>
+        <field name="inherit_id" ref="sign.sign_template_view_kanban"/>
+        <field name="arch" type="xml">
+             <xpath expr="//button[contains(text(),'Sign Now')]" position="attributes">
+                 <attribute name="invisible">1</attribute>
+             </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit List View to hide Sign Now btn -->
+    <record id="sign_template_tree_hide_sign_now" model="ir.ui.view">
+        <field name="name">sign.template.tree.hide.sign.now</field>
+        <field name="model">sign.template</field>
+        <field name="inherit_id" ref="sign.sign_template_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@context=&quot;{'sign_directly_without_mail': 1}&quot;]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

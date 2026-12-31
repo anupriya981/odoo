@@ -1,0 +1,18 @@
+/** @odoo-module **/
+
+.o_sign_template_tags_and_save {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    width: auto !important;
+    margin-right: 0 !important;
+
+    .o_field_widget.o_field_many2many_tags {
+        height: auto !important;
+        min-height: 30px;
+        overflow: visible !important;
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: wrap;
+    }
+}

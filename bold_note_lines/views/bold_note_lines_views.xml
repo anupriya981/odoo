@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_line_sale_form" model="ir.ui.view">
+        <field name="name">sale.order.line.sale.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']//list//field[@name='price_total']"
+                   position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr='//field[@name="order_line"]//kanban//templates//t[@t-name="card"]//t[2]/div'-->
+<!--                   position="replace">-->
+<!--                <div t-attf-class="{{record.display_type.raw_value === 'line_section' ? 'fw-bold' : 'fw-bold'}}">-->
+<!--                    <field name="name"/>-->
+<!--                </div>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sign_send_request_view_form_inherit_policy" model="ir.ui.view">
+        <field name="name">sign.send.request.policy.inherit</field>
+        <field name="model">sign.send.request</field>
+        <field name="inherit_id" ref="sign.sign_send_request_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Insert after an existing field, for example after the partner_ids field -->
+            <xpath expr="//field[@name='signer_id']" position="after">
+                <field name="record_model_id" invisible="not record_model_id"/>
+                <field name="record_id" invisible="not record_id"/>
+            </xpath>
+            <xpath expr="//button[@name='sign_directly']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+capacity_and_demand_report.access_holiday_data,access_holiday_data,capacity_and_demand_report.model_holiday_data,base.group_user,1,1,1,1

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_custom_shelter" model="ir.ui.view">
+        <field name="name">crm.lead.form.custom.shelter</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='assigned_partner']" position="after">
+                <page string="Custom Shelter" name="custom_shelter_info">
+                    <group string="Custom Project Information" col="2">
+                        <group string="Project Information">
+                            <field name="project_description"/>
+                            <field name="project_valuation"/>
+                            <field name="payment_terms"/>
+                        </group>
+
+                        <group string="Delivery Information">
+                            <field name="custom_street"/>
+                            <field name="custom_city"/>
+                            <field name="custom_state"/>
+                            <field name="custom_zip_code"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="DOCUMENTS">
+                              <group>
+                                <field name="coi_file" filename="coi_filename"/>
+                                <field name="product_data_sheet" filename="product_data_sheet_filename"/>
+                                <field name="shop_drawing" filename="shop_drawing_filename"/>
+                                <field name="special_inspections" filename="special_inspections_filename"/>
+                                <field name="soil_investigation" filename="soil_investigation_filename"/>
+                                <field name="compaction_test" filename="compaction_test_filename"/>
+                                <field name="ocip_ccip"/>
+                            </group>
+
+                            <group>
+                                <field name="coi_date_submitted"/>
+                                <field name="product_data_sheet_date"/>
+                                <field name="shop_drawing_date"/>
+                                <field name="special_inspections_date"/>
+                                <field name="soil_investigation_date"/>
+                                <field name="compaction_test_date"/>
+                            </group>
+
+                        </group>
+                        <group string="Site Contact">
+                            <field name="custom_name"/>
+                            <field name="custom_phone"/>
+                            <field name="custom_email"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

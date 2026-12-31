@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="mrp_workorder.ControlPanelButtons" t-inherit-mode="extension">
+        <!-- Replace btn-light with o_mrp_shop_floor_btn for all buttons in the control panel -->
+        <xpath expr="//button[contains(@class, 'o_work_center_btn')]" position="attributes">
+            <attribute name="class" remove="btn-light" separator=" "/>
+        </xpath>
+        <xpath expr="//button[contains(@class, 'o_work_center_dropdown_toggle')]" position="attributes">
+            <attribute name="class" remove="btn-light" separator=" "/>
+        </xpath>
+        <xpath expr="//button[contains(@class, 'dropdown-item') and contains(@class, 'btn-light')]" position="attributes">
+            <attribute name="class" remove="btn-light" separator=" "/>
+        </xpath>
+        <xpath expr="//button[contains(@class, 'o_work_center_add')]" position="attributes">
+            <attribute name="class" remove="btn-light" separator=" "/>
+        </xpath>
+    </t>
+</templates>

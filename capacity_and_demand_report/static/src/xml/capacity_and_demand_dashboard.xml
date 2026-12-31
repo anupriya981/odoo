@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="capacity_and_demand_report.CapacityDashboardTemplate">
+
+        <div class="container-fluid mt-3">
+
+            <div class="row align-items-start">
+                <div class="col-lg-4 border p-3">
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="d-flex gap-2 mb-2">
+                            <input type="date" t-ref="startDate" class="form-control form-control-sm"/>
+                            <input type="date" t-ref="endDate" class="form-control form-control-sm"/>
+                        </div>
+
+                        <div class="dual-range-container mb-3">
+
+                        <div class="slider-track"></div>
+
+                        <div class="slider-range" t-ref="sliderRange"></div>
+
+                        <input type="range" min="0" max="365" value="30"
+                               class="range range-min"
+                               t-ref="rangeMin"/>
+
+                        <input type="range" min="0" max="365" value="300"
+                               class="range range-max"
+                               t-ref="rangeMax"/>
+
+                    </div>
+
+                    <div class="mb-2">
+                         <label class="form-label">CP</label>
+                        <select class="form-select form-select-sm"
+                                t-on-change="onCPchange">
+
+                            <option value="All">All</option>
+
+                            <t t-foreach="state.cp_values" t-as="lead" t-key="lead.id">
+                                <t t-if="lead.custom_project_no != false">
+                                <option t-att-value="lead.custom_project_no">
+                                    <t t-esc="lead.custom_project_no"/>
+                                </option>
+                                </t>
+                            </t>
+                        </select>
+
+                    </div>
+                    <div>
+                    <label class="form-label">SO #</label>
+                        <select class="form-select form-select-sm"
+                                t-on-change="onSOChange">
+
+                            <option value="All">All</option>
+
+                            <t t-foreach="state.so_values" t-as="so" t-key="so.id">
+                                <option t-att-value="so.name">
+                                    <t t-esc="so.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Facility</label>
+
+                        <div style="max-height:180px; overflow-y:auto; border:1px solid #ccc; padding:8px;">
+                            <t t-foreach="state.companies" t-as="company" t-key="company.id">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           t-att-value="company.id"
+                                            t-att-data-name="company.name"
+                                           t-on-change="onFacilityChange"/>
+
+                                    <label class="form-check-label">
+                                        <t t-esc="company.name"/>
+                                    </label>
+                                </div>
+                            </t>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 d-flex justify-content-center align-items-center">
+
+                <div class="text-center w-100 py-4">
+
+                    <img t-att-src="'/capacity_and_demand_report/static/src/img/logo.png'"
+                         style="height:150px; width:auto; object-fit:contain;"
+                         class="mb-2"/>
+
+                    <div style="font-weight:600; font-size:16px;">
+                        Manufacturing
+                    </div>
+
+                    <div style="font-size:13px; color:#666;">
+                        Capacity and Demand
+                    </div>
+
+                </div>
+
+            </div>
+                <div class="col-lg-4 border p-3">
+
+                    <p>
+                        <span class="fw-bold text-danger">Red</span> -
+                        PM/Customer/Shop puts the project on hold, material hasn't been ordered, material delay, project is in engineering phase .
+                    </p>
+
+                    <p>
+                        <span class="fw-bold" style="color: purple;">Purple</span> -
+                        Project is either non-WIP LeaseFleet, or newly created CP
+                    </p>
+
+                    <p>
+                        <span class="fw-bold text-success">Green</span> -
+                        Project is on-floor and currently being worked on.
+                    </p>
+                    <p><b>To view why a specific work ticket has a particular status, the 'Production Schedule - Table' report contains WT-specific details</b></p>
+
+                </div>
+
+            </div>
+            <div class="container-fluid mt-3">
+
+            <div class="kpi-container">
+
+                <div class="kpi-box kpi-gray">
+                    <div class="kpi-value"><t t-esc="state.tile.employee_count"/></div>
+                    <div class="kpi-label">Employee Count</div>
+                </div>
+
+                <div class="kpi-box kpi-green">
+                    <div class="kpi-value"><t t-esc="state.tile.on_floor_demand"/></div>
+                    <div class="kpi-label">On Floor Demand</div>
+                </div>
+
+                <div class="kpi-box kpi-red">
+                    <div class="kpi-value"><t t-esc="state.tile.on_hold_demand"/></div>
+                    <div class="kpi-label">On Hold Demand</div>
+                </div>
+
+                <div class="kpi-box kpi-purple">
+                    <div class="kpi-value"><t t-esc="state.tile.new_demand"/></div>
+                    <div class="kpi-label">New Demand</div>
+                </div>
+
+                <div class="kpi-box kpi-yellow">
+                    <div class="kpi-value"><t t-esc="state.tile.total_capacity"/></div>
+                    <div class="kpi-label">Capacity</div>
+                </div>
+
+                <div class="kpi-box kpi-light">
+                    <div class="kpi-value"><t t-esc="state.tile.excess_capacity"/></div>
+                    <div class="kpi-label">Excess Capacity</div>
+                </div>
+
+                <div class="kpi-box kpi-light">
+                    <div class="kpi-value">$<t t-esc="state.tile.excess_labor_cost"/></div>
+                    <div class="kpi-label">Excess Labor Cost</div>
+                </div>
+
+                <div class="kpi-box kpi-light">
+                    <div class="kpi-value"><t t-esc="state.tile.working_days_left"/></div>
+                    <div class="kpi-label">Working Days Left</div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="row mt-4">
+
+            <div class="col-lg-7">
+                <div class="border p-3 bg-white h-100">
+                    <h6 class="fw-bold mb-3">Work Ticket Demand VS Capacity</h6>
+
+                    <div class="d-flex gap-3 mb-2 small flex-wrap">
+                        <div><span class="legend-dot bg-success"></span> On Floor Demand</div>
+                        <div><span class="legend-dot bg-danger"></span> On Hold Demand</div>
+                        <div><span class="legend-dot bg-purple"></span> New Demand</div>
+                        <div><span class="legend-dot bg-warning"></span> Capacity</div>
+                    </div>
+
+                    <div style="height:400px;">
+                        <canvas id="demandCapacityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="border bg-white h-100">
+
+                    <div style="max-height:450px; overflow-y:auto;">
+                        <table class="table table-sm table-bordered mb-0 demand-table">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>CP</th>
+                                    <th>SO #</th>
+                                    <th>WT #</th>
+                                    <th>Total Demand</th>
+                                    <th>New Demand</th>
+                                    <th>On Floor Demand</th>
+                                    <th>On Hold Demand</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-foreach="state.rows" t-as="row" t-key="row_index">
+                                    <tr>
+                                        <td>-</td>
+                                        <td><t t-esc="row.so_number"/></td>
+                                        <td><t t-esc="row.work_ticket_number"/></td>
+                                        <td><t t-esc="(row.total_demand_hours || 0).toFixed(2)"/></td>
+                                        <td><t t-esc="(row.new_demand_hours || 0).toFixed(2)"/></td>
+                                        <td><t t-esc="(row.on_floor_demand_hours || 0).toFixed(2)"/></td>
+                                        <td><t t-esc="(row.on_hold_demand_hours || 0).toFixed(2)"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot class="table-light fw-bold">
+                                <tr>
+                                    <td colspan="3">Total</td>
+                                    <td><t t-esc="state.totals.total_demand.toFixed(2)"/></td>
+                                    <td><t t-esc="state.totals.new_demand.toFixed(2)"/></td>
+                                    <td><t t-esc="state.totals.on_floor.toFixed(2)"/></td>
+                                    <td><t t-esc="state.totals.on_hold.toFixed(2)"/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </t>
+</templates>
+

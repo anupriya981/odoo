@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <record id="action_capacity_custom_dashboard" model="ir.actions.client">
+        <field name="name">Capacity and Demand Report Dashboard</field>
+        <field name="tag">capacity_demand_dashboard</field>
+    </record>
+
+    <menuitem id="menu_mrp_custom_dashboard"
+              name="Capacity and Demand Report"
+              parent="mrp.menu_mrp_root"
+              action="action_capacity_custom_dashboard"
+              sequence="20"/>
+</odoo>

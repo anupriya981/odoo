@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sign.SignTemplateControlPanel"
+       t-inherit="sign.SignTemplateControlPanel" t-inherit-mode="extension">
+
+        <!-- Ensure Sign Now button visibility matches state -->
+        <xpath expr="//button[@t-on-click='onSignNowClick']" position="attributes">
+            <attribute name="t-att-class">
+                signNowState.enabled ? '' : 'd-none'
+            </attribute>
+        </xpath>
+
+        <!-- Remove tags from the left side (additional actions slot) -->
+        <xpath expr="//SignTemplateHeaderTags" position="replace"/>
+
+        <!-- Add both the toggle and the tags to the right side (navigation additional slot) -->
+        <xpath expr="//t[@t-set-slot='control-panel-additional-actions']" position="before">
+            <t t-set-slot="control-panel-navigation-additional">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="form-check form-switch m-0 border-end pe-3 me-1">
+                            <input
+                                type="checkbox"
+                                class="form-check-input"
+                                t-att-checked="signNowState.enabled"
+                                t-on-click="toggleSignNow"
+                            />
+                            <span class="form-check-label text-nowrap">
+                                Enable Sign Now
+                            </span>
+                        </label>
+                    </div>
+                    <SignTemplateHeaderTags t-props="templateHeaderTagsProps"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

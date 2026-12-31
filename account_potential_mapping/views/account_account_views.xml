@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_list_potential_mapping" model="ir.ui.view">
+        <field name="name">account.account.list.potential.mapping</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="balance_sheet_report" widget="many2many_tags" readonly="0" optional="hide"/>
+                <field name="trigger_balance_sheet_logic" column_invisible="True"/>
+                <field name="previous_balance_sheet_report" column_invisible="True"/>
+                <field name="profit_and_loss_report" widget="many2many_tags" readonly="0" optional="hide"/>
+                <field name="trigger_profit_and_loss_report_logic" column_invisible="True"/>
+                <field name="income_statement_report" widget="many2many_tags" readonly="0" optional="hide"/>
+                <field name="trigger_income_statement_report_logic" column_invisible="True"/>
+                <field name="previous_profit_and_loss_report" column_invisible="True"/>
+                <field name="previous_income_statement_report" column_invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

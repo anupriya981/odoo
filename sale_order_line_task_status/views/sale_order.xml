@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_sale_project_task_context" model="ir.ui.view">
+        <field name="name">sale.order.form.sale.project.task.context</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='task_id']" position="attributes">
+                <attribute name="domain">
+                    [('project_id', '=', parent.project_id)] if parent.project_id else []
+                </attribute>
+                <attribute name="context">
+                    {'search_default_project': 1, 'search_default_stage': 0}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

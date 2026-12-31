@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!--	Action to show the Dashboard-->
+	<record id="dev_loan_customer_lookup_dashboard_action" model="ir.actions.client">
+    	<field name="name">Customer Lookup Dashboard</field>
+    	<field name="tag">dev_loan_management_custom_dashboard.customerLookupDashboard</field>
+	</record>
+
+    <menuitem id="dev_loan_customer_lookup_dashboard" name="Customer LookUp Dashboard" sequence="-2"
+              parent="dev_loan_management.menu_dev_loan_main"  action="dev_loan_customer_lookup_dashboard_action"/>
+</odoo>

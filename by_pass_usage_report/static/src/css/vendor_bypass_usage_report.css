@@ -1,0 +1,201 @@
+/* =========================
+   MAIN CONTAINER
+========================= */
+.vendor-dashboard {
+    background: #f4f6f9 !important;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* =========================
+   HEADER (FINAL FIX)
+========================= */
+.dashboard-header {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+
+    margin-bottom: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+/* Force the title to behave properly */
+.dashboard-header h2,
+.dashboard-title {
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 !important;
+
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff !important;
+}
+
+/* Extra override (Odoo safe) */
+.vendor-dashboard .dashboard-header h2 {
+    text-align: center !important;
+}
+/* =========================
+   CARD BASE
+========================= */
+.card {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+    padding: 20px;
+    background: #ffffff !important;
+}
+
+/* =========================
+   FILTER PANEL
+========================= */
+.filter-card label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.filter-card input,
+.filter-card select {
+    border-radius: 8px !important;
+    border: 1px solid #e5e7eb !important;
+    padding: 6px 10px;
+    transition: 0.2s;
+    background: #ffffff !important;
+}
+
+.filter-card input:focus,
+.filter-card select:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 2px rgba(99,102,241,0.15);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-primary {
+    /*background: #4f46e5 !important;*/
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 6px 16px;
+}
+
+/*.btn-primary:hover {*/
+/*    background: #4338ca !important;*/
+/*}*/
+
+.btn-light {
+    background: #e5e7eb !important;
+    border-radius: 8px !important;
+    padding: 6px 16px;
+}
+
+/* =========================
+   KPI CARDS
+========================= */
+.kpi-card {
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+}
+
+.kpi-blue {
+    background: linear-gradient(135deg,#6366f1,#4f46e5);
+}
+
+.kpi-green {
+    background: linear-gradient(135deg,#10b981,#059669);
+}
+
+.kpi-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.kpi-value {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #374151 !important;
+}
+
+/* =========================
+   TABLE
+========================= */
+.table-card {
+    padding: 0;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background: #f9fafb;
+}
+
+.table thead th {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.table tbody tr {
+    transition: 0.2s;
+}
+
+.table tbody tr:hover {
+    background: #f3f4f6;
+}
+
+/* =========================
+   BADGE
+========================= */
+.badge-reason {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* =========================
+   TEXT HELPERS
+========================= */
+.text-end {
+    text-align: right;
+}
+
+.fw-semibold {
+    font-weight: 600;
+}
+
+/* =========================
+   SPACING
+========================= */
+.mt-3 {
+    margin-top: 1rem;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}

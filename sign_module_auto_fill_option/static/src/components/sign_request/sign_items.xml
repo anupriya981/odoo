@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="sign.signItem" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='readonly']" position="replace">
+             <t t-if="readonly">
+            <!-- TEMPLATE EDITION or REQUEST DISPLAY -->
+                <t t-if="type == 'text'" t-call="sign.textSignItem"/>
+                <t t-if="type == 'textarea' || type == 'stamp'" t-call="sign.textareaSignItem"/>
+                <t t-if="type == 'checkbox'" t-call="sign.checkboxSignItemModified"/>
+                <t t-if="type == 'radio'" t-call="sign.radioSignItem"/>
+                <t t-if="type == 'selection'" t-call="sign.selectionSignItem"/>
+                <t t-if="type == 'signature' || type == 'initial'" t-call="sign.signatureSignItem"/>
+                <t t-if="type == 'strikethrough'" t-call="sign.strikethroughSignItem"/>
+            </t>
+        </xpath>
+    </t>
+    <!-- Replace checkbox body -->
+    <div t-name="sign.checkboxSignItemModified" t-att-title="role" t-attf-class="{{classes}} o_sign_sign_item" t-att-data-id="id" t-att-style="style + 'margin: 2px; padding:2px;'">
+        <div class="sign_item_body">
+            <!-- Replace ☑ with ✔ -->
+            <t t-if="value == 'on'">&#10003;</t>
+            <t t-if="value == 'off'"></t>
+            <t t-if="!value">
+                <span class="o_placeholder ps-0 o_sign_field_alignment">
+                    <t t-esc="placeholder"/>
+                </span>
+            </t>
+            <t t-if="editMode" t-call="sign.signItemConfiguration"/>
+        </div>
+    </div>
+
+</templates>

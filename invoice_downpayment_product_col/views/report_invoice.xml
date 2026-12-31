@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_inherit_product_col" inherit_id="account.report_invoice_document">
+        <!-- Add the Product Header Column -->
+        <xpath expr="//table[@name='invoice_line_table']/thead/tr/th[@name='th_description']" position="after">
+            <th name="th_product" class="text-start">Product</th>
+        </xpath>
+
+        <!-- Add the Product Data Column -->
+        <xpath expr="//td[@name='account_invoice_line_name']" position="after">
+            <td name="account_invoice_line_product">
+                <span t-if="line.original_product_id" t-field="line.original_product_id.name"/>
+                <span t-elif="line.product_id" t-field="line.product_id.name"/>
+            </td>
+        </xpath>
+    </template>
+</odoo>
+

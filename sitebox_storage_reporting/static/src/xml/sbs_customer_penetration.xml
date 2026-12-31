@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for the Advanced Dashboard -->
+<templates id="template" xml:space="preserve">
+  <t t-name="sitebox_storage_reporting.customerPenetration">
+    <!-- ========== MAP CONTAINER ========== -->
+                <div style="
+                    flex: 1;
+                    position: relative;
+                ">
+                    <div
+                        t-ref="mapContainer"
+                        style="
+                            height: 100%;
+                            width: 100%;
+                        "
+                    />
+                </div>
+  </t>
+</templates>

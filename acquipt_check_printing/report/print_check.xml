@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="check_blank_template">
+            <div style="border-top: 3px solid #888; width: 100%; padding: 5px 20px 25px 20px;">
+                <table class="table-borderless"
+                       style="width: 100%; margin-bottom: 10px; margin-top: 5px; border: none; table-layout: fixed;">
+                    <tr>
+                        <!-- Column 1: Company Info -->
+                        <td style="width: 40%; vertical-align: top;">
+                            <div style="display: inline-block; margin-left: 40px; margin-top: 15px;">
+                                <div class="company-block">
+                                    <div class="company-name fw-bold" style="white-space: nowrap;"
+                                         t-out="page['company_name'] or ''"/>
+                                    <div class="company-street" style="white-space: nowrap;"
+                                         t-out="page['company_street'] or ''"/>
+                                    <div class="company-city-state" style="white-space: nowrap;"
+                                         t-out="page['company_city_state'] or ''"/>
+                                    <div class="company-phone" style="white-space: nowrap;"
+                                         t-out="page['phone'] or ''"/>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Column 2: Bank Info -->
+                        <td style="width: 30%; vertical-align: top; text-align: center;">
+                            <div class="bank-block" style="padding-top: 15px;">
+                                <div class="fw-bold" t-out="page['bank_name']"/>
+                            </div>
+                        </td>
+
+                        <!-- Column 3: Sequence, Date -->
+                        <td style="width: 30%; vertical-align: top; text-align: right;">
+                            <t t-if="page['manual_sequencing']">
+                                <div class="sequence-number">
+                                    <span class="fw-bold" t-out="page['manual_sequence']"/>
+                                </div>
+                            </t>
+                            <t t-elif="page['sequence_number']">
+                                <div class="sequence-number">
+                                    <span class="fw-bold" t-out="page['sequence_number']"/>
+                                </div>
+                            </t>
+                            <div class="routing-number" t-if="page['clearing_number']">
+                                <span t-out="page['bic']"/>
+                            </div>
+                            <div class="date">
+                                <strong>Date:</strong>
+                                <span t-out="page['date']"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Amount Section -->
+                <table class="table-borderless" style="width: 100%; margin-bottom: 0px; border: none;">
+                    <tr style="font-size: 16px;">
+                        <!-- Left: Amount in Words -->
+                        <td>
+                            <div class="amount-in-word"
+                                 style="display: flex; flex-direction: column; justify-content: center; min-height: 2.4em; line-height: 1.2em;"
+                                 t-out="page['ckus_amount_in_word']"/>
+                        </td>
+                        <td style="width: 30%; vertical-align: top; text-align: right;">
+                            <div>
+                                <span class="dollar-symbol">$</span>
+                                <span class="amount" t-out="page['amount'].replace(o.currency_id.symbol, '')"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Payee + Signature Section + MICR line -->
+                <div style="position: relative; min-height: 48mm;">
+                    <table class="table-borderless" style="width: 100%; border: none; margin-bottom: 0;">
+                        <tr>
+                            <td style="width: 70%; vertical-align: top; font-size: 14px;">
+                                <div class="pay-order fw-bold" style="margin-left: 40px; margin-top: 3mm;">
+                                    PAY TO THE ORDER OF
+                                </div>
+                                <div class="payee-name" style="margin-left: 40px; margin-top: 5mm;">
+                                    <t t-out="page['partner_name']"/>
+                                </div>
+                                <div class="payee-addr" style="margin-left: 40px;">
+                                    <div t-out="page['street_1'] or ''"/>
+                                    <div t-out="page['street_2'] or ''"/>
+                                    <div t-out="page['partner_city_state']"/>
+                                </div>
+                            </td>
+                            <td style="width: 30%; vertical-align: bottom; text-align: right; font-size: 14px;">
+                                <div class="signature" style="width: 100%;">
+                                    <div style="width: 100%; max-width: 200px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                                        <t t-if="page['bank_signature']">
+                                            <img t-attf-src="data:image/png;base64,{{page['bank_signature']}}"
+                                                 style="max-width: 100%; max-height: 100%; object-fit: contain; margin-left: 30px;"/>
+                                        </t>
+                                    </div>
+                                    <div class="signature-label" style="margin-top: 2px; text-align: center;">
+                                        AUTHORIZED SIGNATURE
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- MICR Line - absolutely fixed to bottom of this section -->
+                    <div style="position: absolute; bottom: 0; width: 100%; text-align: center; margin-left: -10mm;">
+                        <div style="display: inline-flex; align-items: center; font-size: 15px; font-family: 'MICR', 'E13B', 'CMC-7', monospace; letter-spacing: 2px;">
+                            <t t-if="page['manual_sequencing']">
+                                C<span t-out="page['manual_sequence']"/>C
+                            </t>
+                            <t t-else="">
+                                C<span t-out="page['sequence_number']"/>C
+                            </t>
+                            <span class="p-1"></span>
+                            :<span t-out="page['clearing_number']"/>:
+                            <span class="p-3"></span>
+                            <span t-out="page['micr_account_number']"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="check_stub_blank">
+             <!-- Wrapper that keeps both tables together and avoids page break -->
+            <div style="position: relative; min-height: 85mm; max-height: 85mm; page-break-inside: avoid; overflow: hidden; margin-bottom: 0;">
+
+                <!-- First Table (Bill Lines) -->
+                <div style="min-height: 250px; max-height: 250px;">
+                    <table class="table-borderless"
+                           style="width: 100%; font-size: 12px; margin-top: 25px; margin-bottom: 0; border-collapse: collapse;">
+                        <tbody>
+                            <tr t-foreach="page['bill_lines']" t-as="line" style="line-height: 15px;">
+                                <td style="padding: 4px; text-align: center;" t-out="line['date']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['vendor_invoice']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['vendor_invoice_comments']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['memo']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['total_invoice']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['total_discount']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['net_paid']"/>
+                            </tr>
+                            <tr t-if="page['memo']">
+                                <td style="padding: 2px; text-align: center;" t-out="page['memo']"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Second Table (Summary / Totals) -->
+                <table class="table-borderless"
+                       style="width: 100%; font-size: 12px; margin-top: 8px; border-collapse: collapse; page-break-inside: avoid;">
+                    <tr>
+                        <t t-if="page['manual_sequencing']">
+                            <td style="padding: 2px; text-align: center;" t-esc="'Check: ' + page['manual_sequence']"/>
+                        </t>
+                        <t t-else="">
+                            <td style="padding: 2px; text-align: center;" t-esc="'Check: ' + page['sequence_number']"/>
+                        </t>
+                        <td style="padding: 2px; text-align: center;" t-out="page['date']"/>
+                        <td style="padding: 2px; text-align: center;" t-out="page['partner_name']"/>
+                        <td style="padding: 2px; text-align: center;"/>
+                        <td style="padding: 2px; text-align: center;"/>
+                        <td style="padding: 2px; text-align: center;" t-out="page['total_net_paid']"/>
+                    </tr>
+                </table>
+            </div>
+        </template>
+
+        <template id="check_stub_blank_acquipt_next_page">
+            <!-- Wrapper ensures this stub always starts on a new page -->
+            <div style="page-break-before: always; position: relative; page-break-inside: avoid; overflow: hidden; margin-bottom: 0;">
+
+                <!-- First Table (Bill Lines) -->
+                <div style="min-height: 250px;">
+                    <table class="table-borderless"
+                           style="width: 100%; font-size: 12px; margin-top: 25px; margin-bottom: 0; border-collapse: collapse;">
+                        <tbody>
+                            <tr t-foreach="page['bill_lines']" t-as="line" style="line-height: 15px;">
+                                <td style="padding: 4px; text-align: center;" t-out="line['date']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['vendor_invoice']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['vendor_invoice_comments']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['memo']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['total_invoice']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['total_discount']"/>
+                                <td style="padding: 4px; text-align: center;" t-out="line['net_paid']"/>
+                            </tr>
+                            <tr t-if="page['memo']">
+                                <td style="padding: 2px; text-align: center;" t-out="page['memo']"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Second Table (Summary / Totals) -->
+                <table class="table-borderless"
+                       style="width: 100%; font-size: 12px; margin-top: 120px; border-collapse: collapse; page-break-inside: avoid;">
+                    <tr>
+                        <t t-if="page['manual_sequencing']">
+                            <td style="padding: 2px; text-align: center;" t-esc="'Check: ' + page['manual_sequence']"/>
+                        </t>
+                        <t t-else="">
+                            <td style="padding: 2px; text-align: center;" t-esc="'Check: ' + page['sequence_number']"/>
+                        </t>
+                        <td style="padding: 2px; text-align: center;" t-out="page['date']"/>
+                        <td style="padding: 2px; text-align: center;" t-out="page['partner_name']"/>
+                        <td style="padding: 2px; text-align: center;"/>
+                        <td style="padding: 2px; text-align: center;"/>
+                        <td style="padding: 2px; text-align: center;" t-out="page['total_net_paid']"/>
+                    </tr>
+                </table>
+            </div>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,26 @@
+/* Remove all borders from table */
+            .customer_aging_table th,
+            .customer_aging_table td {
+                border: none;
+            }
+
+            /* Increase contrast for striped rows */
+            .customer_aging_table tbody tr:nth-of-type(odd) {
+                background-color: #eeeeee !important;
+            }
+
+            .customer_aging_table tbody tr:nth-of-type(even) {
+                background-color: #ffffff !important;
+            }
+
+            /* Blue line separator ONLY under the last row of the table body */
+            .customer_aging_table tbody tr:last-of-type {
+                border-bottom: 1px solid #007bff !important;
+            }
+
+            /* Sum row styling */
+            .customer_aging_table tfoot td {
+                font-weight: bold;
+                border-top: 4px solid #D1E8FB !important; /* Strong blue line above total row */
+                background-color: #f8f9fa !important; /* Light gray background */
+            }

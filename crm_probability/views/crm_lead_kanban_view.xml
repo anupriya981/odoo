@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_kanban_closing_date" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.closing.date</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <!-- Fetch the field -->
+            <xpath expr="//field[@name='lead_properties']" position="before">
+                <div class="text-muted mt-1"  invisible="company_id not in [63,64,65,66,67,68]">
+                Expected Close:
+                <field name="date_deadline"/>
+            </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_payment_document" inherit_id="account.report_payment_receipt_document">
+
+        <xpath expr="//div[@t-if='o.partner_type']" position="replace">
+            <div class="col-6" t-if="o.partner_type">
+                <t t-if="o.partner_type == 'customer'">
+                    Customer:
+                </t>
+                <t t-else="o.partner_type == 'supplier'">
+                    Vendor:
+                </t>&amp;nbsp;&amp;nbsp;&amp;nbsp;
+                <span t-field="o.partner_id" data-oe-demo="Marc Demo"/>
+            </div>
+        </xpath>
+        <xpath expr="//th[span[contains(text(),'Reference')]]/span" position="replace">
+            <span>Invoice Number</span>
+        </xpath>
+    </template>
+
+</odoo>

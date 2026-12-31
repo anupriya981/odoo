@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="spreadsheet_dashboard_view_form_inherit" model="ir.ui.view">
+    <field name="name">spreadsheet.dashboard.view.form.inherit.shareurl</field>
+    <field name="model">spreadsheet.dashboard</field>
+    <field name="inherit_id" ref="spreadsheet_dashboard.spreadsheet_dashboard_view_list"/>
+    <field name="arch" type="xml">
+        <!-- Add share_url field right after the 'name' field -->
+        <xpath expr="//field[@name='name']" position="after">
+            <field name="share_url" readonly="0" string="Share URL"/>
+            <field name="share_url_demo" column_invisible="True" string="Share URL"/>
+        </xpath>
+    </field>
+</record>
+</odoo>

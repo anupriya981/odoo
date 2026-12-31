@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="rgds_quote_projection_report.rgds_quote_projection_dashboard">
+
+        <div class="o_action rgds_quote_projection_dashboard"
+             style="height:100%; display:flex; flex-direction:column; background:#ffffff; padding:24px;">
+
+            <!-- ================= HEADING ================= -->
+            <div style="text-align:center; margin-bottom:10px;">
+                <h2 style="margin:0; font-weight:600;">
+                    <t t-esc="state.heading"/>
+                </h2>
+            </div>
+
+            <!-- ================= HORIZONTAL LINE ================= -->
+            <hr style="margin-bottom:20px; border-top:2px solid #000;" />
+
+            <!-- ================= MAIN CONTENT ================= -->
+            <div style="display:flex; gap:24px; flex:1;">
+
+                <!-- ========= LEFT SIDE : TABLE ========= -->
+                <div style="flex:1;">
+
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Quote Sent Date</th>
+                                <th>Customer Name</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-if="state.loading">
+                                <tr>
+                                    <td colspan="3" class="text-center">
+                                        Loading...
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <t t-elif="state.tableData.length === 0">
+                                <tr>
+                                    <td colspan="3" class="text-center">
+                                        No Data Available
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <!-- FIXED: Use row_index instead of opportunity_name -->
+                            <t t-foreach="state.tableData"
+                               t-as="row"
+                               t-key="row_index">
+
+                                <tr>
+                                    <td>
+                                        <t t-esc="row.quote_sent_date"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="row.customer_name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="row.total_amount"/>
+                                    </td>
+                                </tr>
+
+                            </t>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- ========= RIGHT SIDE : GRAPH ========= -->
+                <div style="flex:1;">
+                    <div class="card shadow-sm p-3" style="height:100%;">
+                        <div t-ref="pipelineChart"
+                             style="height:400px; width:100%;">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</templates>

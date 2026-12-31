@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="res.groups.privilege" id="res_group_privilege_category_hidden">
+        <field name="name">Technical</field>
+        <field name="sequence">70</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+    <!-- Define the custom user group for Agent Dashboard access -->
+    <record id="group_crm_agent_dashboard" model="res.groups">
+        <field name="name">Agent Dashboard</field>
+        <field name="privilege_id" ref="res_group_privilege_category_hidden"/>
+    </record>
+</odoo>
+

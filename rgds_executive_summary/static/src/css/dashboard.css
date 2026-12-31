@@ -1,0 +1,88 @@
+.graph-item {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.graph-item:hover {
+    background-color: #4e73df;
+    color: white;
+    transform: translateX(5px);
+}
+
+.graph-item.active {
+    background-color: #4e73df;
+    color: white;
+    font-weight: bold;
+}
+
+.left_panel ul {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+
+
+.sales_graph_wrapper {
+    background: #fff;
+    height: 100%;
+}
+
+/* KPI ROW */
+.kpi_row {
+    border: 1px solid #ccc;
+}
+
+.kpi_cell {
+    flex: 1;
+    border-right: 1px solid #d9534f;
+    border-left: 1px solid #d9534f;
+    border-top: 2px solid #d9534f;
+    border-bottom: 2px solid #d9534f;
+    text-align: center;
+    font-size: 12px;
+}
+
+.kpi_cell:first-child {
+    border-left: 2px solid #d9534f;
+}
+
+.kpi_cell:last-child {
+    border-right: 2px solid #d9534f;
+}
+
+.kpi_title {
+    border-bottom: 1px solid #ccc;
+    padding: 4px;
+    font-weight: 600;
+    background: #f8f8f8;
+}
+
+.kpi_body {
+    display: flex;
+    justify-content: space-around;
+    padding: 6px;
+}
+
+/* CHART */
+.chart_section {
+    border: 1px solid #ccc;
+    border-top: none;
+}
+
+.chart_title {
+    font-weight: 600;
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.chart_canvas_container {
+    position: relative;
+    height: 100%;
+}
+
+.revenue_graph_wrapper {
+    background: #fff;
+    height: 100%;
+    width: 100%;
+}

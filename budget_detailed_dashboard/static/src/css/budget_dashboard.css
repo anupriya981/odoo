@@ -1,0 +1,263 @@
+/* ─── Budget Dashboard – Odoo 18 ────────────────────────────────────────── */
+
+.o_budget_dashboard {
+    padding: 24px;
+    background: var(--o-view-background-color, #f5f6fa);
+    min-height: 100%;
+    font-family: var(--bs-font-sans-serif, 'Roboto', sans-serif);
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.o_bd_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.o_bd_header_left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.o_bd_icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #714b67, #9b59b6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.o_bd_header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c2c3c;
+}
+
+.o_bd_subtitle {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #8e8ea0;
+}
+
+.o_bd_refresh_btn {
+    background: linear-gradient(135deg, #714b67, #9b59b6) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+
+.o_bd_refresh_btn:hover  { opacity: 0.88; }
+.o_bd_refresh_btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Summary Cards ────────────────────────────────────────────────────────── */
+.o_bd_summary_cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.o_bd_card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid transparent;
+}
+
+.o_bd_card_budget    { border-left-color: #714b67; }
+.o_bd_card_achieved  { border-left-color: #28a745; }
+.o_bd_card_committed { border-left-color: #fd7e14; }
+
+.o_bd_card_label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8e8ea0;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.o_bd_card_value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c2c3c;
+    line-height: 1.2;
+}
+
+.o_bd_card_sub {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 4px;
+}
+
+/* ── Toolbar ──────────────────────────────────────────────────────────────── */
+.o_bd_toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.o_bd_search_wrap {
+    position: relative;
+    flex: 1;
+}
+
+.o_bd_search_icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.o_bd_search {
+    width: 100%;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 9px 12px 9px 36px;
+    font-size: 14px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.o_bd_search:focus {
+    border-color: #714b67;
+    box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.12);
+}
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+.o_bd_table_wrap {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: auto;
+}
+
+.o_bd_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.o_bd_table thead tr {
+    background: linear-gradient(135deg, #714b67 0%, #9b59b6 100%);
+    color: #fff;
+}
+
+.o_bd_table thead th {
+    padding: 13px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.o_bd_table thead th:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.o_bd_table tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #f0f0f5;
+    color: #3a3a4a;
+    vertical-align: middle;
+}
+
+.o_bd_row_even { background: #ffffff; }
+.o_bd_row_odd  { background: #faf9fc; }
+.o_bd_table tbody tr:hover td { background: #f3eef8; }
+
+.o_bd_th_seq {
+    width: 40px;
+    text-align: center !important;
+    font-size: 12px;
+}
+
+.o_bd_num { text-align: right !important; font-family: monospace; }
+
+.o_bd_badge {
+    display: inline-block;
+    background: #f3eef8;
+    color: #714b67;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.o_bd_budget_amt    { color: #714b67; font-weight: 700; }
+.o_bd_achieved_amt  { color: #28a745; font-weight: 700; }
+.o_bd_committed_amt { color: #fd7e14; font-weight: 700; }
+
+.o_bd_empty {
+    text-align: center !important;
+    padding: 48px !important;
+    color: #aaa;
+    font-size: 15px;
+}
+
+/* ── Skeleton ─────────────────────────────────────────────────────────────── */
+.o_bd_skeleton { padding: 16px; }
+
+.o_bd_skeleton_row {
+    height: 44px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: linear-gradient(
+        90deg,
+        #f0f0f5 25%,
+        #e8e8ef 50%,
+        #f0f0f5 75%
+    );
+    background-size: 200% 100%;
+    animation: o_bd_shimmer 1.4s infinite;
+}
+
+@keyframes o_bd_shimmer {
+    0%   { background-position:  200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .o_bd_summary_cards { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+    .o_budget_dashboard { padding: 12px; }
+    .o_bd_summary_cards { grid-template-columns: 1fr; }
+    .o_bd_header        { flex-direction: column; align-items: flex-start; gap: 12px; }
+}

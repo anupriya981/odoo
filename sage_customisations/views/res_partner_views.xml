@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    Inheriting res.partner form view to add custom fields -->
+    <record model="ir.ui.view" id="view_partner_form_inherit_sage_customisation">
+        <field name="name">res.partner.view.form.inherit.sage.customisation</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']"
+                   position="after">
+                <page string="Sage Information's" invisible="1">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sage_reference"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

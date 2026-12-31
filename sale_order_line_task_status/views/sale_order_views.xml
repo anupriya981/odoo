@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_inherit_task_status" model="ir.ui.view">
+            <field name="name">sale.order.form.line.task.status</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Insert Task Status column immediately after the Related Task column -->
+                <xpath expr="//field[@name='order_line']//list//field[@name='task_id']" position="after">
+                    <field name="task_state"
+                           string="Task Status"
+                           widget="badge"
+                           readonly="1"
+                           optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_order_tree_inherit_task_status" model="ir.ui.view">
+            <field name="name">sale.order.list.task.status</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.sale_order_list_upload"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="inside">
+                    <field name="task_state_summary" string="Task Status" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

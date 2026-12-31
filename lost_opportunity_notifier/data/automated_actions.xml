@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <record id="action_server_send_lost_opportunity_email" model="ir.actions.server">
+            <field name="name">Send Lost Opportunity Email</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="state">code</field>
+            <field name="code">record._action_send_lost_opportunity_email()
+            </field>
+        </record>
+
+        <record id="action_send_lost_opportunity_email" model="base.automation">
+            <field name="name">Send Lost Opportunity Email</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="trigger">on_stage_set</field>
+            <field name="filter_domain">[('stage_id', '=', 5), ('company_id.name', 'in', ['LeaseFleet', 'SafetySuite'])]</field>
+            <field name="action_server_ids" eval="[(6, 0, [ref('action_server_send_lost_opportunity_email')])]"/>
+        </record>
+    </data>
+</odoo>

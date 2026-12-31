@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sitebox_storage_reporting.CollectionDashboard">
+        <div class="p-3">
+            <h3 class="mb-3">Aged Receivable</h3>
+
+            <div class="d-flex gap-3" style="height:700px; width: 100%;">
+
+                <div style="flex: 4; display:flex; flex-direction:column; min-width: 0;">
+                    <div style="flex:1; overflow:auto; border:1px solid #ddd; border-radius:6px; background:white;">
+                        <table class="table table-bordered table-sm mb-0" style="min-width:1250px; table-layout:fixed;">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th style="width:180px;">Customer</th>
+                                    <th style="width:120px;">Salesperson</th>
+                                    <th style="width:60px;" class="text-center">Hold</th>
+                                    <th class="text-end" style="width:110px;">Current</th>
+                                    <th class="text-end" style="width:110px;">1-30 Days</th>
+                                    <th class="text-end" style="width:110px;">31-60 Days</th>
+                                    <th class="text-end" style="width:110px;">61-90 Days</th>
+                                    <th class="text-end" style="width:110px;">91-120 Days</th>
+                                    <th class="text-end" style="width:110px;">120+ Days</th>
+                                    <th class="text-end" style="width:120px;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="state.data.length === 0">
+                                    <tr>
+                                        <td colspan="10" class="text-center text-muted py-5">
+                                            <div class="fs-4">No Data Found</div>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <t t-foreach="state.data" t-as="rec" t-key="rec.partner_id">
+                                    <tr class="align-middle">
+                                        <td class="text-truncate" t-att-title="rec.customer_name"><t t-esc="rec.customer_name"/></td>
+                                        <td class="text-truncate"><t t-esc="rec.salesperson or 'Unassigned'"/></td>
+                                        <td class="text-center">
+                                            <span t-if="rec.credit_hold === 'Y'" class="badge bg-danger">Y</span>
+                                            <span t-else="" class="badge bg-success">N</span>
+                                        </td>
+                                        <td class="text-end"><t t-esc="formatCurrency(rec.current_due, rec.currency_symbol)"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(rec.overdue_30_days, rec.currency_symbol)"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(rec.overdue_60_days, rec.currency_symbol)"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(rec.overdue_90_days, rec.currency_symbol)"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(rec.overdue_120_days, rec.currency_symbol)"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(rec.overdue_120_plus_days, rec.currency_symbol)"/></td>
+                                        <td class="text-end fw-bold text-primary"><t t-esc="formatCurrency(rec.total_due, rec.currency_symbol)"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+
+                            <tfoot t-if="state.data.length > 0" class="table-light fw-bold" style="position: sticky; bottom: 0; background: #f8f9fa; z-index: 10; border-top: 2px solid #dee2e6;">
+                                <tr>
+                                    <td colspan="3" class="text-center">TOTALS</td>
+                                    <td class="text-end">
+                                        <t t-esc="formatCurrency(state.totals.current, state.totals.symbol)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="formatCurrency(state.totals.overdue_30, state.totals.symbol)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="formatCurrency(state.totals.overdue_60, state.totals.symbol)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="formatCurrency(state.totals.overdue_90, state.totals.symbol)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="formatCurrency(state.totals.overdue_120, state.totals.symbol)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-esc="formatCurrency(state.totals.overdue_120_plus, state.totals.symbol)"/>
+                                    </td>
+                                    <td class="text-end text-primary">
+                                        <t t-esc="formatCurrency(state.totals.total, state.totals.symbol)"/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="flex: 6; border:1px solid #ddd; border-radius:6px; padding:15px; background:white; display:flex; flex-direction:column; min-width: 0;">
+                    <div t-ref="chartContainer" style="flex:1; min-height:0; width: 100%;">
+                        <t t-if="state.data.length === 0">
+                            <div class="d-flex align-items-center justify-content-center h-100 text-muted bg-light border-dashed">
+                                No data available for chart
+                            </div>
+                        </t>
+                    </div>
+
+                    <div class="mt-3 p-2 bg-light rounded" t-if="state.data.length > 0">
+                        <small class="text-muted d-block text-center">
+                            Viewing Treemap for <t t-esc="state.data.length"/> records.
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

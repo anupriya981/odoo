@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="dev_loan_management_custom_dashboard.customerAgingReport">
+        <div class="container-fluid h-100">
+            <div class="row h-100">
+                <!-- Left Section - Account Details Table -->
+                <div class="col-6 d-flex flex-column border-end" style="height: 100vh;">
+                    <div class="p-3">
+                        <h4 class="mb-3">Accounts</h4>
+                        <table class="table customer_aging_table table-striped">
+                            <thead>
+                                <tr class="border-bottom border-primary">
+                                    <th class="text-start">Customer Name</th>
+                                    <th class="text-start">Current</th>
+                                    <th class="text-start">10 Days</th>
+                                    <th class="text-start">30 Days</th>
+                                    <th class="text-start">60 Days</th>
+                                    <th class="text-start">90 Days</th>
+                                    <th class="text-start">Total Past Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.state.accounts?.accounts" t-as="account" t-key="account?.id">
+                                <tr>
+                                    <td t-esc="account.Name"/>
+                                    <td t-esc="account.current_due"/>
+                                    <td t-esc="account.last_10"/>
+                                    <td t-esc="account.last_30"/>
+                                    <td t-esc="account.last_60"/>
+                                    <td t-esc="account.last_90"/>
+                                    <td t-esc="account.total_past_due"/>
+                                </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td class="text-start">Total</td>
+                                    <td t-esc="this.state.accounts?.total_current_due"/>
+                                    <td t-esc="this.state.accounts?.last_10_total"/>
+                                    <td t-esc="this.state.accounts?.last_30_total"/>
+                                    <td t-esc="this.state.accounts?.last_60_total"/>
+                                    <td t-esc="this.state.accounts?.last_90_total"/>
+                                    <td t-esc="this.state.accounts?.total_due"/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="col-6 d-flex flex-column" style="height: 100vh;">
+                    <div class="p-3">
+                        <h4>Past Due by Customer</h4>
+                        <!-- Add charts, tables, or content here -->
+                        <div t-ref="root" class="treemap" style="width: 600px; height: 400px;">
+                            <span>TREE MAP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

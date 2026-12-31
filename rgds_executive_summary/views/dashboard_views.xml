@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rgds_executive_summary" model="ir.actions.client">
+        <field name="name">RGDS Executive Summary</field>
+        <field name="tag">rgds_executive_summary</field>
+    </record>
+
+    <menuitem id="menu_rgds_executive_summary_dashboard"
+              name="RGDS Executive Summary"
+              parent="sale.menu_sale_report"
+              action="action_rgds_executive_summary"
+              sequence="60"/>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inheriting stock.warehouse form view to add custom fields -->
+    <record model="ir.ui.view" id="view_warehouse_form_inherit_sage_customisation">
+        <field name="name">stock.warehouse.view.form.inherit.sage.customisation</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="contact_name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="assigned_user"/>
+            </xpath>
+            <xpath expr="//page[@name='warehouse_config']" position="after">
+                <page string="Additional Details">
+                        <group>
+                            <group>
+                                <field name="owned_or_rented"/>
+                                <field name="mo_rent"/>
+                                <field name="landlord"/>
+                                <field name="lease_expiration"/>
+                                <field name="utility_cos"/>
+                                <field name="waiver_signed"/>
+                                <field name="forklift"/>
+                                <field name="manned_unmanned"/>
+                                <field name="power_unpowered"/>
+                                <field name="lot_size"/>
+                            </group>
+                        </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='technical_info']" position="after">
+                <page string="Sage Information's">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="sage_reference"/>
+                                <field name="address"/>
+                                <field name="city"/>
+                                <field name="state_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for the Advanced Dashboard -->
+<templates id="template" xml:space="preserve">
+  <t t-name="dev_loan_management_custom_dashboard.customer_lookup_dashboard">
+    <!-- Main container for the dashboard -->
+    <div class="dashboard-container">
+      <!-- Left Sidebar (Full Height) -->
+      <div class="dashboard-sidebar">
+        <ul class="dashboard-menu">
+          <li t-on-click="()=>dashboard_page('leasing_lookup',this)"><a href="#overview">Leasing Lookup</a></li>
+          <li t-on-click="()=>dashboard_page('past_due_accounts',this)"><a href="#loan-applications">Past Due Accounts</a></li>
+          <li t-on-click="()=>dashboard_page('lease_timelines',this)"><a href="#customer-profiles">Portfolio Management - Lease Timelines</a></li>
+          <li t-on-click="()=>dashboard_page('market_penetration',this)"><a href="#reports">Portfolio Management - Market Penetration</a></li>
+          <li t-on-click="()=>dashboard_page('monthly_review',this)"><a href="#settings">Monthly Review</a></li>
+        </ul>
+      </div>
+      <!-- Right Section for Header and Content -->
+      <div class="dashboard-main-container">
+        <div class="dashboard-header">
+          <div class="header-left">
+            <label for="customer-select">Search By Customer Name:</label>
+            <Many2XAutocomplete
+                    value="value"
+                    resModel="'res.partner'"
+                    getDomain="getDomain"
+                    fieldString="'Customer Name'"
+                    activeActions="{}"
+                    update.bind="updatePartner"
+                />
+          </div>
+          <!-- Center part (Company Name) -->
+          <div class="header-center">
+            <div>ACQUIPT</div>
+            <!-- New section for the report name -->
+            <t t-if="this.state.page=='leasing_lookup'">
+                 <div class="report-name">Customer Lookup</div>
+             </t>
+              <t t-if="this.state.page=='past_due_accounts'">
+                 <div class="report-name">Customer Aging Report</div>
+             </t>
+              <t t-if="this.state.page=='lease_timelines'">
+                 <div class="report-name">Portfolio Management - Lease Timelines</div>
+             </t>
+               <t t-if="this.state.page=='market_penetration'">
+                 <div class="report-name">Portfolio Management - Market Penetration</div>
+             </t>
+              <t t-if="this.state.page=='monthly_review'">
+                 <div class="report-name">Monthly Review</div>
+             </t>
+          </div>
+          <!-- Right part (Past Due Balance Table) -->
+          <div class="header-right">
+            <label>Past Due Payments</label>
+            <table>
+              <thead>
+                <tr>
+                  <th>Current</th>
+                  <th>10</th>
+                  <th>30</th>
+                  <th>60</th>
+                  <th>90</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                   <td t-esc="this.state.past_due_payments?.current_due"/>
+                   <td t-esc="this.state.past_due_payments?.last_10_due"/>
+                   <td t-esc="this.state.past_due_payments?.last_30_due"/>
+                   <td t-esc="this.state.past_due_payments?.last_60_due"/>
+                   <td t-esc="this.state.past_due_payments?.last_90_due"/>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Content Section -->
+        <div class="dashboard-content-wrapper">
+             <t t-if="this.state.page=='leasing_lookup'">
+                 <CustomerLookup partner="state.partner.id" page="state.page"/>
+             </t>
+            <t t-if="this.state.page=='past_due_accounts'">
+                 <CustomerAgingReport partner="state.partner.id" page="state.page"/>
+             </t>
+             <t t-if="this.state.page=='lease_timelines'">
+                 <LeaseTimeline partner="state.partner.id" page="state.page"/>
+             </t>
+            <t t-if="this.state.page=='market_penetration'">
+                 <MarketPenetration partner="state.partner.id" page="state.page"/>
+             </t>
+            <t t-if="this.state.page=='monthly_review'">
+                 <MonthlyReview partner="state.partner.id" page="state.page"/>
+             </t>
+        </div>
+      </div>
+    </div>
+  </t>
+</templates>

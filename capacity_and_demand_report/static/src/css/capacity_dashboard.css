@@ -1,0 +1,148 @@
+.kpi-container {
+    display: flex;
+    border-top: 2px solid #333;
+    border-bottom: 2px solid #333;
+}
+
+.kpi-box {
+    flex: 1;
+    padding: 12px 10px;
+    text-align: center;
+    border-right: 1px solid #333;
+}
+
+.kpi-box:last-child {
+    border-right: none;
+}
+
+.kpi-value {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.kpi-label {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.kpi-gray { background: #e5e5e5; }
+.kpi-green { background: #6ea96e; color: white; }
+.kpi-red { background: #d44; color: white; }
+.kpi-purple { background: #7a5aa6; color: white; }
+.kpi-yellow { background: #e6c75a; }
+.kpi-light { background: #f3f3f3; }
+
+.kpi-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.kpi-box {
+    flex: 1;
+    min-width: 140px;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    color: #000;
+    font-weight: 600;
+}
+
+.kpi-gray { background: #e5e5e5; }
+.kpi-green { background: #7fbf7f; }
+.kpi-red { background: #e06666; }
+.kpi-purple { background: #8e7cc3; }
+.kpi-yellow { background: #f1c232; }
+.kpi-light { background: #f3f3f3; }
+
+.kpi-value {
+    font-size: 20px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.bg-purple {
+    background-color: purple;
+}
+.dual-range-container {
+    position: relative;
+    width: 100%;
+    height: 40px;
+}
+
+/* Base grey track */
+.slider-track {
+    position: absolute;
+    height: 6px;
+    width: 100%;
+    background: #e0e0e0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 5px;
+}
+
+/* Active selected range */
+.slider-range {
+    position: absolute;
+    height: 6px;
+    background: #c8a2ff;   /* Selected range color */
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 5px;
+}
+
+/* Hide default tracks */
+.range {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    -webkit-appearance: none;
+    background: none;
+}
+
+/* Hide default track (Chrome) */
+.range::-webkit-slider-runnable-track {
+    background: transparent;
+}
+
+/* Hide default track (Firefox) */
+.range::-moz-range-track {
+    background: transparent;
+}
+
+/* Enable only thumb interaction */
+.range::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #c8a2ff;
+    cursor: pointer;
+}
+
+.range::-moz-range-thumb {
+    pointer-events: auto;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #c8a2ff;
+    cursor: pointer;
+}
+
+

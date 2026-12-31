@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="sign_item_types_input_info_inherit"
+              inherit_id="sign.item_types_input_info"
+              name="Item types input info inherit">
+        <xpath expr="//input[contains(@class, 'o_sign_field_type_input_info')]" position="attributes">
+            <attribute name="t-att-data-auto_field_is_float">item_type.get('auto_field_is_float')</attribute>
+            <attribute name="t-att-data-auto_field_is_days">item_type.get('auto_field_is_days')</attribute>
+            <attribute name="t-att-data-auto_field_selection_value">item_type.get('auto_field_selection_value')</attribute>
+        </xpath>
+    </template>
+</odoo>

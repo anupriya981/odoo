@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="purchase_summary_report.PurchaseSummaryDashboard">
+        <div class="o_purchase_summary_dashboard">
+            <!-- Header section -->
+            <div class="dashboard-header d-flex justify-content-between align-items-center mb-4"
+                 style="background: #1f4e5f; border-radius: 12px; min-height: 120px; padding: 20px;">
+                <div class="text-start">
+                    <h1 class="m-2 text-white">Purchase Summary Dashboard</h1>
+                    <p class="m-2 text-white">Monitor Purchase Orders and Vendor Metrics</p>
+                </div>
+                
+                <!-- Date Filters -->
+                <div class="d-flex align-items-center bg-white p-3 rounded shadow-sm me-3">
+                    <div class="me-3">
+                        <label class="form-label mb-0 fw-bold text-muted small">Start Date</label>
+                        <input type="date" class="form-control form-control-sm" t-model="state.date_from" />
+                    </div>
+                    <div class="me-3">
+                        <label class="form-label mb-0 fw-bold text-muted small">End Date</label>
+                        <input type="date" class="form-control form-control-sm" t-model="state.date_to" />
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-sm px-4" t-on-click="applyFilters">
+                            <i class="fa fa-filter me-1"></i> Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="d-flex justify-content-center align-items-center" style="height: 400px;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </t>
+
+            <t t-else="">
+                <!-- Summary Tiles -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="dashboard-card primary-card">
+                            <div class="card-title">Total Value Issued</div>
+                            <div class="card-value"><t t-esc="formatCurrency(state.data.tiles.total_po_value)"/></div>
+                            <div class="card-sub">Sum of all POs</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card success-card">
+                            <div class="card-title">POs Issued</div>
+                            <div class="card-value"><t t-esc="state.data.tiles.total_po_count"/></div>
+                            <div class="card-sub">Number of POs</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card warning-card">
+                            <div class="card-title">Vendors</div>
+                            <div class="card-value"><t t-esc="state.data.tiles.total_vendor_count"/></div>
+                            <div class="card-sub">Unique Vendors</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card primary-card">
+                            <div class="card-title">Avg PO Value</div>
+                            <div class="card-value"><t t-esc="formatCurrency(state.data.tiles.avg_po_value)"/></div>
+                            <div class="card-sub">Average value per PO</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card success-card">
+                            <div class="card-title">Open POs</div>
+                            <div class="card-value"><t t-esc="state.data.tiles.open_po_count"/></div>
+                            <div class="card-sub">Waiting Bills</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="dashboard-card warning-card">
+                            <div class="card-title">Avg Age Open POs</div>
+                            <div class="card-value"><t t-esc="state.data.tiles.avg_open_po_age_days.toFixed(1)"/> Days</div>
+                            <div class="card-sub">Average age of open POs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Table Section -->
+                <div class="section-title mb-3">Purchase Order Details</div>
+                <div class="table-responsive dashboard-table-container">
+                    <table class="table table-hover dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Order Ref</th>
+                                <th>Vendor</th>
+                                <th>Date Approved</th>
+                                <th>Status</th>
+                                <th class="text-end">Total</th>
+                                <th class="text-end">Age (Days)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="!state.data.records.length">
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">No Purchase Orders found for the selected period.</td>
+                                </tr>
+                            </t>
+                            <t t-foreach="state.data.records" t-as="record" t-key="record.id">
+                                <tr>
+                                    <td>
+                                        <a href="#" class="text-primary fw-bold"
+                                           t-on-click="() => this.openOrder(record.purchase_order_id)">
+                                            <t t-esc="record.order_reference"/>
+                                        </a>
+                                    </td>
+                                    <td><t t-esc="record.vendor_name || '-'"/></td>
+                                    <td><t t-esc="formatDate(record.date_approve)"/></td>
+                                    <td>
+                                        <span t-attf-class="badge rounded-pill bg-{{ record.invoice_status === 'invoiced' ? 'success' : (record.invoice_status === 'no' ? 'secondary' : 'warning') }}">
+                                            <t t-esc="record.invoice_status"/>
+                                        </span>
+                                    </td>
+                                    <td class="text-end fw-bold"><t t-esc="formatCurrency(record.total_value)"/></td>
+                                    <td class="text-end"><t t-esc="record.invoice_status === 'to invoice' ? record.open_po_age_days.toFixed(1) : '-'"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

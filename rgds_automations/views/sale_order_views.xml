@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_inherit_install_status_date" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.install.status.date</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="install_status_change_date" invisible="1"/>
+                <field name="second_logistics_touch_sent" invisible="1" />
+                <field name="add_site_photos" invisible="1" />
+                <field name="ready_for_install" invisible="1"/>
+                <field name="installation_scheduled_date" invisible="1" />
+                <field name="sas_date_field" invisible="1"/>
+                <field name="mail_after_months_bool" invisible="1"/>
+                <field name="sas_mail_send" invisible="1"/>
+                <field name="current_date" invisible="1"/>
+                <field name="trying_to_reach_mail" invisible="1"/>
+                <field name="trying_to_reach_start_date" invisible="1"/>
+                <field name="end_date" invisible="1"/>
+                <field name="unit_in_pro_mail" invisible="1"/>
+                <field name="unit_in_pro_date" invisible="1"/>
+                <field name="hold_per_customer_mail" invisible="1"/>
+                <field name="hold_per_customer_date" invisible="1"/>
+                <field name="customer_awating_mail" invisible="1"/>
+                <field name="mmb_review_mail" invisible="1"/>
+                <field name="mmb_review_mail" invisible="1"/>
+                <field name="comm_45_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

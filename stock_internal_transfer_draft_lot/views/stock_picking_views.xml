@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <record id="stock_picking_form_inherit_draft_lot_override_studio" model="ir.ui.view">
+        <field name="name">stock.picking.form.draft.lot.override.studio</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <!-- Studio uses sequence 10000 for its customizations, so we must use a higher priority to override it -->
+        <field name="priority">15000</field>
+        <field name="arch" type="xml">
+            <!-- In Odoo 19, the operations list natively uses move_ids, not move_ids_without_package -->
+            <xpath expr="//field[@name='move_ids']//list//field[@name='lot_ids']" position="attributes">
+                <attribute name="column_invisible">parent.state == 'draft'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

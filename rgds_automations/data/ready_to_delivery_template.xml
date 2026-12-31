@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="ready_to_delivery_template" model="sms.template">
+            <field name="name">Delivery: Send by SMS Text Message Saia</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="body">
+Hello, this is Jessica Kelly, Survive-A-Storm Shelters logistics coordinator. Your
+storm shelter is ready for shipment. Estimated shipment date is {{ object.scheduled_date }}. An email has been sent to you as well for address
+confirmation and additional information. Please confirm via text, call or email at
+jessicak@redguard.com. Thank you, I look forward to hearing from you!
+           </field>
+        </record>
+    </data>
+</odoo>

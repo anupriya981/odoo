@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="rgds_executive_summary.RevenueGraph">
+        <div style="height: 700px; width: 100%;">
+
+            <div style="height: 45%;">
+                <canvas t-ref="canvas1"></canvas>
+            </div>
+
+            <div style="height: 45%; margin-top: 30px;">
+                <canvas t-ref="canvas2"></canvas>
+            </div>
+
+        </div>
+    </t>
+</templates>

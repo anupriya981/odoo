@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    Product form page inherited to add the custom fields-->
+    <record id="product_template_only_form_inherit_sage_customisation" model="ir.ui.view">
+        <field name="name">product.template.view.form.inherit.sage.customisation</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='invoicing']" position="after">
+                <page string="Sage Information" name="sage_Information">
+                    <group>
+                        <group>
+                            <field name="sage_reference"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

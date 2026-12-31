@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for the Advanced Dashboard -->
+<templates id="template" xml:space="preserve">
+  <t t-name="dev_loan_management_custom_dashboard.customerLookup">
+    <div class="dashboard-container">
+      <!-- Left Section -->
+      <div class="left-section">
+        <!-- Customer Information -->
+        <div class="customer-info-section">
+          <h3>Customer Information</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Business Name</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Zip Code</th>
+                <th>Telephone</th>
+                <th>Email Address</th>
+                <th>Customer Mobile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="this.state.data?.partners" t-as="partner" t-key="partner?.id">
+                <tr>
+                  <td t-esc="partner.name"/>
+                  <td t-esc="partner.city"/>
+                  <td t-esc="partner.state_id[1]"/>
+                  <td t-esc="partner.zip"/>
+                  <td t-esc="partner.phone"/>
+                  <td t-esc="partner.email"/>
+                  <td t-esc="partner.mobile"/>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Red Horizontal Line to separate Customer Information and Leases -->
+        <hr class="separator"/>
+
+        <!-- Leases Information -->
+        <div class="leases-info-section">
+          <h3>Leases</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Lease No</th>
+                <th>Property Payment</th>
+                <th>Lease Start</th>
+                <th>Lease End</th>
+                <th>Description</th>
+                <th>Industry</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="this.state.data?.leases" t-as="lease" t-key="lease?.id">
+                <tr t-on-click="()=>fetch_lease_payment(lease.id,this)"
+                    t-att-class="this.state.lease === lease.id ? 'selected-row' : ''">
+                  <td t-esc="lease.name"/>
+                  <td t-esc="lease.amount"/>
+                  <td t-esc="lease.start_date"/>
+                  <td t-esc="lease.lease_end_data"/>
+                  <td t-esc="lease.description"/>
+                  <td t-esc="lease.industry"/>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+
+          <!-- Horizontal Line to separate leases table and total section -->
+          <hr class="total-separator"/>
+
+          <!-- Total Row -->
+          <div class="total-label-value">
+            <span>Total Amount:</span>
+            <span t-esc="this.state.data?.lease_total_amount"/>
+          </div>
+
+          <!-- Final Red Horizontal Line after the Total Amount Section -->
+          <hr class="final-separator"/>
+        </div>
+
+        <!-- Summary Cards Section -->
+        <div class="summary-cards">
+          <div class="summary-card">
+            Payments Made
+            <span t-esc="this.state.data?.payments_made"/>
+          </div>
+          <div class="summary-card">
+            Remaining Payments
+            <span t-esc="this.state.data?.remaining_payments"/>
+          </div>
+          <div class="summary-card">
+            Total Payments
+            <span t-esc="this.state.data?.total_payments"/>
+          </div>
+          <div class="summary-card">
+            Remaining Balance
+            <span t-esc="this.state.data?.unpaid_total"/>
+          </div>
+          <div class="summary-card">
+            Total Lease Amount
+            <span t-esc="this.state.data?.total_installment_amount"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Red Line -->
+      <div class="vertical-separator"/>
+
+      <!-- Right Section -->
+      <div class="right-section">
+        <div class="notes-section">
+          <h3>Notes</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="this.state.data?.notes" t-as="note" t-key="note?.id">
+                <tr>
+                  <td t-esc="note.name"/>
+                  <td t-esc="note.comment"/>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
+        <hr class="separator"/>
+
+        <!-- Payment History Section -->
+        <div class="payment-history-section">
+          <h3>Payment History</h3>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Invoice Date</th>
+                <th>Deposit Date</th>
+                <th>Amount Applied</th>
+                <th>Invoice Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="this.state.data?.payment_history_content" t-as="history" t-key="history?.id">
+                <tr>
+                  <td t-esc="history.invoice"/>
+                  <td t-esc="history.invoice_date"/>
+                  <td t-esc="history.deposit_date"/>
+                  <td t-esc="history.amount_applied"/>
+                  <td t-esc="history.invoice_balance"/>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+
+          <!-- Horizontal Line to separate payment history table and total section -->
+          <hr class="total-separator"/>
+
+          <table style="width: 94%;">
+            <tr class="total-row">
+              <td><strong>Total:</strong></td>
+              <td/>
+              <td/>
+              <td><strong t-esc="this.state.data?.total_amount_applied"/></td>
+              <td><strong t-esc="this.state.data?.total_invoice_balance"/></td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Payment History Detail Section -->
+        <div class="payment-history-detail-section">
+          <h3>Payment History Detail</h3>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Check No.</th>
+                <th>Deposit Date</th>
+                <th>Date Created</th>
+                <th>Cash Amount Applied</th>
+                <th>Inv. Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+                 <t t-foreach="this.state.data?.payment_history_detail" t-as="payment" t-key="payment?.id">
+
+              <!-- Static example rows for Payment History Detail -->
+              <tr>
+                <td t-esc="payment.invoice"/>
+                <td t-esc="payment.check_no"/>
+                <td t-esc="payment.deposit_date"/>
+                <td t-esc="payment.date_created"/>
+                <td t-esc="payment.cash_amount_applied"/>
+                <td t-esc="payment.invoice_balance"/>
+              </tr>
+                 </t>
+            </tbody>
+          </table>
+
+          <!-- Horizontal Line after Payment History Detail Table -->
+          <hr class="total-separator"/>
+
+          <table style="width: 100%;">
+            <tr class="total-row">
+              <td><strong>Total Paid:</strong></td>
+              <td/>
+              <td/>
+              <td style="width:17%;"><strong t-esc="this.state.data?.cash_amount_applied_total"/></td>
+              <td><strong t-esc="this.state.data?.invoice_balance_total"/></td>
+              <td/>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </t>
+</templates>

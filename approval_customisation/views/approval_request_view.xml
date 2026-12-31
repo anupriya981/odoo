@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="approval_request_view_form_inherit_approval_customisation" model="ir.ui.view">
+        <field name="name">approval.request.view.form.inherit.approval_customisation</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="before">
+                <field name="purchasing_contact_id"/>
+                <field name="total_requested_spend"/>
+            </xpath>
+            <xpath expr="//field[@name='product_line_ids']" position="inside">
+                <list editable="bottom" string="Products" decoration-danger="has_no_seller">
+                    <field name="company_id" column_invisible="True"/>
+                    <field name="product_id"
+                           required="parent.approval_type != 'purchase' and parent.has_product == 'required'"
+                           context="{'search_default_filter_to_purchase': 1, 'search_view_ref': 'product.product_template_search_view'}"/>
+                    <field name="description"/>
+                    <field optional="show" name="eng_rev"/>
+                    <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"
+                           options="{'no_create_edit': True, 'no_open': True}"
+                           column_invisible="parent.has_location == 'no'" required="parent.has_location == 'required'"/>
+                    <field optional="show" name="need_by_date"/>
+                    <field name="quantity" column_invisible="parent.has_quantity == 'no'"
+                           required="parent.has_quantity == 'required' and parent.request_status != 'new'"/>
+                    <field name="product_uom_id" groups="uom.group_uom" options="{'no_create': True, 'no_open': True}"/>
+                    <field optional="show" name="price_per_unit"/>
+                    <field optional="show" name="total"/>
+                    <field name="seller_id" column_invisible="parent.approval_type != 'purchase'"
+                           domain="[('product_tmpl_id', '=', product_template_id)]" options="{'no_quick_create': True}"
+                           context="{                         'default_product_tmpl_id': product_template_id,                         'default_product_id': product_id,                         'unset_res_partner_category_id': True,                     }"/>
+<!--                    <field name="product_uom_category_id" column_invisible="True"/>-->
+                </list>
+            </xpath>
+
+            <xpath expr="//field[@name='incentive_ids']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 10, 8]</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 8, 10]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='city']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 8, 10]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 10, 8]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='zip']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 10, 8]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_address_valid']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 10, 8]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='suggested_address']" position="attributes">
+                <attribute name="invisible">company_id in [6, 7, 8, 10]</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_validate_address']" position="attributes">
+                <attribute name="invisible">company_id in [6, 8, 10, 7]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="by_pass_usage_report.vendor_bypass_usage" owl="1">
+
+<div class="vendor-dashboard">
+
+    <!-- ================= HEADER ================= -->
+    <div class="dashboard-header">
+        <h2 class="dashboard-title">Vendor Bypass Usage Report</h2>
+    </div>
+
+    <!-- ================= FILTER ================= -->
+    <div class="card filter-card">
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+                <label>Date From</label>
+                <input type="text"
+                       class="form-control"
+                       t-ref="dateFrom"
+                       t-att-value="formatDate(state.filters.date_from)"/>
+            </div>
+
+            <div class="col-md-2">
+                <label>Date To</label>
+                <input type="text"
+                       class="form-control"
+                       t-ref="dateTo"
+                       t-att-value="formatDate(state.filters.date_to)"/>
+            </div>
+
+            <div class="col-md-2">
+                <label>User</label>
+                <select class="form-select" t-model="state.filters.user_name">
+                    <option value="all">All Users</option>
+                    <t t-foreach="state.filterOptions.users" t-as="u" t-key="u">
+                        <option t-att-value="u"><t t-esc="u"/></option>
+                    </t>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label>Reason</label>
+                <select class="form-select" t-model="state.filters.bypassing_reason">
+                    <option value="all">All Reasons</option>
+                    <t t-foreach="state.filterOptions.reasons" t-as="r" t-key="r">
+                        <option t-att-value="r"><t t-esc="r"/></option>
+                    </t>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-3">
+            <button class="btn btn-primary me-2" t-on-click="applyFilters">
+                Apply Filters
+            </button>
+            <button class="btn btn-light" t-on-click="resetFilters">
+                Reset
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ================= KPI ================= -->
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+            <div class="kpi-card kpi-blue">
+                <div>Total Records</div>
+                <h3><t t-esc="state.summary.total_count"/></h3>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="kpi-card kpi-green">
+                <div>Total Amount</div>
+                <h3><t t-esc="state.summary.total_amount"/></h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= SUMMARY BY REASON ================= -->
+    <div class="card mt-4">
+
+        <h5 class="section-title">Summary by Reason</h5>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Reason</th>
+                    <th class="text-end">Count</th>
+                    <th class="text-end">Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <t t-foreach="state.summaryByReason" t-as="s" t-key="s.bypassing_reason or s_index">
+                    <tr>
+                        <td>
+                            <span class="badge-reason">
+                                <t t-esc="s.bypassing_reason or '-'"/>
+                            </span>
+                        </td>
+
+                        <td class="text-end">
+                            <t t-esc="s.total_count"/>
+                        </td>
+
+                        <td class="text-end fw-semibold">
+                            <t t-esc="s.total_amount.toLocaleString(undefined,{minimumFractionDigits:2})"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- ================= MAIN TABLE ================= -->
+    <div class="card table-card mt-4">
+
+        <table class="table table-hover">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Number</th>
+                    <th>Vendor</th>
+                    <th>Company</th>
+                    <th>Reason</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <t t-foreach="state.data" t-as="row" t-key="row.id">
+                    <tr>
+                        <td t-esc="formatDate(row.create_date)"/>
+                        <td class="fw-semibold" t-esc="row.number"/>
+                        <td t-esc="row.vendor_name"/>
+
+                        <td>
+                            <span class="badge-reason">
+                                <t t-esc="row.bypassing_reason"/>
+                            </span>
+                        </td>
+
+                        <td t-esc="row.company_name"/>
+
+                        <td class="text-end fw-semibold">
+                            <t t-esc="row.total.toLocaleString(undefined,{minimumFractionDigits:2})"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</t>
+</templates>

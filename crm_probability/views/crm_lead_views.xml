@@ -1,0 +1,28 @@
+<odoo>
+    <record id="crm_lead_view_form_probability" model="ir.ui.view">
+        <field name="name">crm.lead.form.probability</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='probability']" position="after">
+                <field name="probability_selection" invisible="company_id in [63,64,65,66,67,68]"/>
+                <field name="probability_selection_rgds" invisible="company_id not in [63,64,65,66,67,68]"/>
+            </xpath>
+            <xpath expr="//field[@name='probability']" position="attributes">
+                 <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//small[hasclass('d-inline-block')]" position="attributes">
+                 <attribute name="invisible">1</attribute>
+            </xpath>
+             <xpath expr="//button[@name='action_set_automated_probability']" position="attributes">
+                 <attribute name="invisible">1</attribute>
+            </xpath>
+
+           <xpath expr="//form[1]/sheet[1]/group[1]/group[@name='opportunity_partner']/field[@name='partner_id']" position="before">
+                <field name="budgetary_status" invisible="company_id not in [6,7,8,9,10,11]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+

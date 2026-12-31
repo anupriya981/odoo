@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_dev_loan_loan_form_documents" model="ir.ui.view">
+        <field name="name">dev.loan.loan.form.documents</field>
+        <field name="model">dev.loan.loan</field>
+        <field name="inherit_id" ref="dev_loan_management.view_dev_loan_loan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Documents" name="documents">
+                    <group>
+                        <group>
+                            <field name="loan_template_id" domain="[('is_loan_template', '=', True)]"
+                                   string="Loan Template"/>
+                            <field name="total_advance" invisible="1"/>
+                            <field name="due_on_date" invisible="1"/>
+                            <button name="action_send_signature"
+                                    type="object"
+                                    string="Send for Signature"
+                                    class="btn-primary"
+                            />
+                        </group>
+                        <group>
+                            <field name="sign_request_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Quote Template" name="documents">
+                    <group>
+                        <group>
+                            <field name="loan_template_id" domain="[('is_quote_template', '=', True)]"
+                                   string="Quote Template"/>
+                            <field name="today_date" readonly="1" invisible="1"/>
+                            <field name="date_required" readonly="1" invisible="1"/>
+                            <field name="salesperson_name" readonly="1" invisible="1"/>
+                            <field name="contact_name" readonly="1" invisible="1"/>
+                            <field name="opportunity_name" readonly="1" invisible="1"/>
+                            <button name="action_send_quote_signature"
+                                    type="object"
+                                    string="Send for Signature"
+                                    class="btn-primary"
+                            />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='present_value']" position="after">
+                <field name="borrower_address_demo" invisible="1"/>
+                <field name="borrower_address" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

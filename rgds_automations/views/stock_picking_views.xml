@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_custom_fields" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.notification.fields</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="old_dominion_mail_sent" invisible="1"/>
+                <field name="customer_hotshot" invisible="1"/>
+                <field name="customer_saia_mail" invisible="1"/>
+                <field name="use_old_dominion_template" invisible="1"/>
+                <field name="use_saia_template" invisible="1"/>
+                <field name="ready_delivery_mail" invisible="1"/>
+                <field name="body" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

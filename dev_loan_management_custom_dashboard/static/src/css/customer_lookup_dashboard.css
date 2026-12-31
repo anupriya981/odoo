@@ -1,0 +1,179 @@
+  /* Main container for the dashboard */
+      .dashboard-container {
+          display: flex;
+          height: 100vh; /* Full height */
+      }
+
+      /* Sidebar (Fixed width, full height) */
+      .dashboard-sidebar {
+          width: 250px;
+          background-color: #2c3e50; /* Dark sidebar */
+          color: white;
+          padding: 20px;
+      }
+
+      /* Sidebar menu */
+      .dashboard-menu {
+          list-style-type: none;
+          padding: 0;
+          margin: 0;
+      }
+      .dashboard-menu li {
+          margin: 10px 0;
+      }
+      .dashboard-menu a {
+          color: white;
+          text-decoration: none;
+          display: block;
+          padding: 10px;
+          border-radius: 5px;
+      }
+      .dashboard-menu a:hover {
+          background-color: #34495e;
+      }
+
+      /* Main section container for header and content */
+      .dashboard-main-container {
+          display: flex;
+          flex-direction: column;
+          width: calc(100% - 250px); /* Adjust for the sidebar width */
+      }
+
+      /* Header Section */
+      .dashboard-header {
+          display: flex;
+          justify-content: space-between; /* Distribute space evenly */
+          align-items: center;
+          width: 100%;
+          background-color: #1e2b37; /* Darker header */
+          color: white;
+          padding: 10px 20px;
+      }
+
+      /* Equal width sections for header */
+      .header-left, .header-center, .header-right {
+          flex: 1;  /* Make the sections take equal width */
+          display: flex;
+          justify-content: center;  /* Center the content horizontally */
+          align-items: center;  /* Vertically center the content */
+      }
+
+      /* Left part (Customer Selector) */
+      .header-left {
+          flex: 1;
+          display: flex;
+          flex-direction: column;  /* Stack the label and dropdown vertically */
+          align-items: flex-start;  /* Align items to the left */
+          justify-content: center;
+      }
+
+      .header-left label {
+          font-size: 16px;
+          font-weight: bold;
+          margin-bottom: 5px;  /* Space between label and dropdown */
+      }
+
+      .header-left select {
+          padding: 8px 12px;
+          font-size: 16px;
+          border-radius: 5px;
+          border: 1px solid #34495e;
+          background-color: #34495e;
+          color: white; /* Default color of the text */
+          width: 70%;  /* Set the width of the dropdown to 70% (adjust as needed) */
+          min-width: 200px;  /* Set a minimum width */
+      }
+
+      /* Change color of selected value */
+      .header-left select:focus {
+          color: #1abc9c; /* Color of the selected value when focused */
+          background-color: #34495e; /* Keep the background color the same or change if desired */
+      }
+
+      /* Styling for the dropdown options (values inside the autocomplete) */
+      .header-left select option {
+          background-color: #2c3e50;
+          color: #ecf0f1; /* Default color for the options */
+      }
+
+      /* Highlight selected option in the dropdown */
+      .header-left select option:checked {
+          background-color: #1abc9c;
+          color: #34495e; /* Selected option text color */
+      }
+
+      /* Styling for company name (centered) */
+      .header-center {
+          font-size: 30px;  /* Adjust font size */
+          font-weight: bold;  /* Make the text bold */
+          text-align: center;
+          color: #ecf0f1;  /* Set a light color for the company name */
+          font-family: 'Arial', sans-serif;  /* Set the font style */
+          letter-spacing: 3px;  /* Add space between letters */
+          flex-direction: column; /* Stack content vertically */
+          margin-right: 50px;
+      }
+
+      /* Add new style for the report name under the company name */
+      .header-center .report-name {
+          font-size: 18px;
+          font-weight: normal;
+          margin-top: 5px; /* Add space between the company name and report name */
+          color: #ecf0f1; /* Light color */
+          text-transform: uppercase; /* Optional: to make it all uppercase */
+      }
+
+      /* Past Due Balance Table (right section) */
+      .header-right {
+          flex: 1;
+          display: flex;
+          flex-direction: column; /* Stack label and table vertically */
+          justify-content: flex-start; /* Align to the top */
+      }
+
+      .header-right label {
+          font-size: 18px;
+          font-weight: bold;
+          margin-bottom: 10px; /* Space between label and table */
+          color: white;
+      }
+
+      .header-right table {
+          color: white;
+          border-collapse: collapse;
+          margin: 0 auto;
+          width: 100%; /* Ensure it takes the full width of the parent */
+      }
+
+      /* Remove the outer border of the table */
+      .header-right th, .header-right td {
+          padding: 8px 15px;
+          text-align: center;
+      }
+
+      /* Table Header (Current, 10, 30, 60, 90) */
+      .header-right th {
+          background-color: #34495e;
+          font-weight: bold;
+      }
+
+      /* Table Data (Values) */
+      .header-right td {
+          background-color: #2c3e50;
+      }
+
+      /* Content Section */
+      .dashboard-content-wrapper {
+          flex-grow: 1;
+          padding: 10px;
+          overflow-x: auto;
+      }
+        .header-left .o-autocomplete .o-autocomplete--input {
+            width: 100%;
+        color: aliceblue;
+
+       }
+        .selected-row {
+         background-color: #f0f0f0 !important; /* Highlight color */
+        font-weight: bold; /* Bold text */
+    }

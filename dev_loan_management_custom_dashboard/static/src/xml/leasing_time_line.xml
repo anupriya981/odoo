@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dev_loan_management_custom_dashboard.lesingTimeLine">
+        <div t-ref="root" class="gantt" style="width: 100%; height: 500px; background: #f9f9f9;"/>
+    </t>
+</templates>

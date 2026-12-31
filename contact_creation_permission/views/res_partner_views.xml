@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_partner_form_inherit_contact_creation" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.contact.creation</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <field name="company_type" position="before">
+                    <field name="user_has_group_create_company_contact" invisible="1"/>
+                </field>
+                <field name="company_type" position="attributes">
+                    <attribute name="readonly">not user_has_group_create_company_contact</attribute>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

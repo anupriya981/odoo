@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Adds "Budget Dashboard" as a menu entry inside the Project app.
+        `project.menu_main_pm` is the top-level Project app menu in Odoo 18.
+    -->
+    <menuitem
+        id="menu_budget_dashboard"
+        name="Budget Dashboard"
+        parent="project.menu_main_pm"
+        action="budget_detailed_dashboard.action_budget_dashboard"
+        sequence="99"
+        groups="base.group_user"
+    />
+
+</odoo>

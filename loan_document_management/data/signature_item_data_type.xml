@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="signature_item_borrower" model="sign.item.type">
+            <field name="name">Borrower</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">client_id.name</field>
+        </record>
+        <record id="signature_item_rental_payment" model="sign.item.type">
+            <field name="name">Rental Payment</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">emi_estimate</field>
+        </record>
+        <record id="signature_item_lease_fee" model="sign.item.type">
+            <field name="name">Lease Fee</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">lease_fee</field>
+        </record>
+        <record id="signature_item_initial_check" model="sign.item.type">
+            <field name="name">Initial check</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">initial_payment</field>
+        </record>
+        <record id="signature_item_lease_term" model="sign.item.type">
+            <field name="name">Lease term</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">loan_term</field>
+        </record>
+        <record id="signature_item_total_advance" model="sign.item.type">
+            <field name="name">Total Advance</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">total_advance</field>
+        </record>
+        <record id="signature_item_due_on_date" model="sign.item.type">
+            <field name="name">Due on date</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">due_on_date</field>
+        </record>
+        <record id="signature_item_borrower_is_monthly" model="sign.item.type">
+            <field name="name">Lease Monthly</field>
+            <field name="active">True</field>
+            <field name="item_type">checkbox</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">is_monthly</field>
+        </record>
+        <record id="signature_item_borrower_address" model="sign.item.type">
+            <field name="name">Borrower Address</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">borrower_address</field>
+        </record>
+        <record id="signature_item_today_date" model="sign.item.type">
+            <field name="name">Today's Date</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">today_date</field>
+        </record>
+        <record id="signature_item_date_required" model="sign.item.type">
+            <field name="name">Date required</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">date_required</field>
+        </record>
+        <record id="signature_item_contact_name" model="sign.item.type">
+            <field name="name">Customer</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">contact_name</field>
+        </record>
+        <record id="signature_item_salesperson_name" model="sign.item.type">
+            <field name="name">Sales Rep</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">salesperson_name</field>
+        </record>
+        <record id="signature_item_initial_payment" model="sign.item.type">
+            <field name="name">Initial payment</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">initial_payment</field>
+        </record>
+        <record id="signature_item_emi_estimate" model="sign.item.type">
+            <field name="name">Total monthly payment</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">emi_estimate</field>
+        </record>
+        <record id="signature_item_equipment_description" model="sign.item.type">
+            <field name="name">Equipment description</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">equipment_description</field>
+        </record>
+        <record id="signature_item_loan_amount" model="sign.item.type">
+            <field name="name">Loan Amount</field>
+            <field name="active">True</field>
+            <field name="item_type">text</field>
+            <field name="model_id" ref="dev_loan_management.model_dev_loan_loan"/>
+            <field name="auto_field">loan_amount</field>
+        </record>
+    </data>
+</odoo>

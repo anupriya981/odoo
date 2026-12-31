@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="rgds_executive_summary.InventoryDemandGraph">
+         <div class="chart_canvas_container flex-grow-1" style="height:600px;">
+            <canvas t-ref="canvas" style="height:100%; width:100%;"/>
+        </div>
+    </t>
+</templates>

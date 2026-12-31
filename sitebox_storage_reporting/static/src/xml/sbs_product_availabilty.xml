@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sitebox_storage_reporting.productAvailability">
+        <!-- ================= ROOT ================= -->
+        <div style="
+            width: 100%;
+            height: 100%;
+            padding: 16px;
+            overflow-y: auto;
+            background: #ffffff;
+            box-sizing: border-box;
+        ">
+            <!-- ================= BAR CHART ================= -->
+            <div
+                t-ref="chart"
+                style="
+                    width: 100%;
+                    height: 720px;
+                    background: #f9f9f9;
+                    border-radius: 6px;
+                    margin-bottom: 32px;
+                "
+            />
+            <!-- ================= PIE + TABLE ================= -->
+            <div style="
+                display: flex;
+                gap: 24px;
+                align-items: stretch;
+            ">
+                <!-- ===== PIE CHART (60%) ===== -->
+                <div
+                    t-ref="pieChart"
+                    style="
+                        flex: 0 0 60%;
+                        height: 520px;
+                        background: #f9f9f9;
+                        border-radius: 6px;
+                    "
+                />
+                <!-- ===== TABLE (40%) ===== -->
+                <div style="
+                    flex: 0 0 40%;
+                    max-height: 520px;
+                    overflow-y: auto;
+                    border: 1px solid #ddd;
+                    border-radius: 6px;
+                    background: #ffffff;
+                ">
+                    <table style="
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-size: 13px;
+                    ">
+                        <thead style="
+                            background: #f0f0f0;
+                            position: sticky;
+                            top: 0;
+                            z-index: 1;
+                        ">
+                            <tr>
+                                <th style="padding: 8px; text-align: left;">
+                                    Yard
+                                </th>
+                                <th style="padding: 8px; text-align: left;">
+                                    Item Code
+                                </th>
+                                <th style="padding: 8px; text-align: right;">
+                                    Total Units
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.tableRows"
+                               t-as="row"
+                               t-key="row.yard + row.product">
+                                <tr>
+                                    <td style="padding: 8px;">
+                                        <t t-esc="row.yard"/>
+                                    </td>
+                                    <td style="padding: 8px;">
+                                        <t t-esc="row.product"/>
+                                    </td>
+                                    <td style="padding: 8px; text-align: right;">
+                                        <t t-esc="row.total_units"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <!-- ===== TOTAL ROW ===== -->
+                        <tfoot style="
+                            background: #fafafa;
+                            position: sticky;
+                            bottom: 0;
+                            border-top: 2px solid #ccc;
+                        ">
+                            <tr>
+                                <td style="padding: 10px; font-weight: bold;">
+                                    Total
+                                </td>
+                                <td></td>
+                                <td style="
+                                    padding: 10px;
+                                    text-align: right;
+                                    font-weight: bold;
+                                ">
+                                    <t t-esc="state.totalUnits"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

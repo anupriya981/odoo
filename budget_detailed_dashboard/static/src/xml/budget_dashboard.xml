@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="budget_detailed_dashboard.BudgetDashboard">
+
+    <div class="o_budget_dashboard">
+
+      <div class="o_bd_header">
+        <div class="o_bd_header_left">
+          <span class="o_bd_icon">
+            <i class="fa fa-bar-chart"/>
+          </span>
+          <div>
+            <h2>Budget Dashboard</h2>
+            <p class="o_bd_subtitle">Project Budget Overview</p>
+          </div>
+        </div>
+        <button
+          class="btn o_bd_refresh_btn"
+          t-on-click="() => this.onRefresh()"
+          t-att-disabled="state.loading"
+        >
+          <i t-att-class="'fa ' + (state.loading ? 'fa-spinner fa-spin' : 'fa-refresh')"/>
+          <span t-if="!state.loading"> Refresh</span>
+          <span t-if="state.loading">  Loading…</span>
+        </button>
+      </div>
+
+
+      <!-- ── Toolbar / Search ───────────────────────────────────────────── -->
+        <div class="o_bd_toolbar">
+          <div class="o_bd_search_wrap">
+            <i class="fa fa-search o_bd_search_icon"/>
+            <input
+              class="o_bd_search"
+              type="text"
+              placeholder="Search budget, project, department…"
+              t-on-input="(ev) => this.onSearch(ev)"
+            />
+          </div>
+        </div>
+
+      <t t-if="state.loading">
+        <div class="o_bd_skeleton">
+          <t t-foreach="[1,2,3,4,5]" t-as="i" t-key="i">
+            <div class="o_bd_skeleton_row"/>
+          </t>
+        </div>
+      </t>
+
+      <!-- ── Data Table ─────────────────────────────────────────────────── -->
+      <table class="table table-bordered table-striped">
+          <thead style="background-color: #875A7B; color: white;">
+              <tr>
+                  <th style="color: white;">#</th>
+                  <th style="color: white;">Budget Name</th>
+                  <th style="color: white;">Project Name</th>
+                  <th style="color: white;">Achieved Amount</th>
+                  <th style="color: white;">Benefits</th>
+                  <th style="color: white;">Budget</th>
+                  <th style="color: white;">Committed Amount</th>
+                  <th style="color: white;">Department</th>
+                  <th style="color: white;">Function</th>
+                  <th style="color: white;">Manufacturing Supplies</th>
+              </tr>
+          </thead>
+
+          <tbody>
+              <t t-if="filteredRows.length === 0">
+                  <tr>
+                      <td colspan="10" class="text-center">
+                          No records found.
+                      </td>
+                  </tr>
+              </t>
+
+              <t t-foreach="filteredRows" t-as="row" t-key="row_index">
+                  <tr>
+                      <td t-esc="row_index + 1"/>
+                      <td t-esc="row.budget_name"/>
+                      <td t-esc="row.project_name"/>
+                      <td t-esc="row.achieved_amount"/>
+                      <td t-esc="row.benefits"/>
+                      <td t-esc="row.budget"/>
+                      <td t-esc="row.committed_amount"/>
+                      <td t-esc="row.department"/>
+                      <td t-esc="row.funct"/>
+                      <td t-esc="row.manufacturing_supplies"/>
+                  </tr>
+              </t>
+          </tbody>
+      </table>
+
+    </div>
+  </t>
+
+</templates>

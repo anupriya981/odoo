@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_partner_form_additional_details" model="ir.ui.view">
+        <field name="name">res.partner.form.additional_details</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Additional Customer Details">
+                    <group string="OTHER INFORMATION">
+                        <field name="location_type"/>
+                        <field name="company_description"/>
+                        <field name="annual_revenue"/>
+                        <field name="industry"/>
+                        <field name="sic_code"/>
+                        <field name="segment"/>
+                        <field name="iir_plant_code"/>
+                        <field name="number_of_employees"/>
+                        <field name="territory"/>
+                        <field name="location"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

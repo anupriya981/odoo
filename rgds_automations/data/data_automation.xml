@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_send_shipping_notification" model="ir.actions.server">
+        <field name="name">Send Shipping Notification Email</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="state">code</field>
+<!--        <field name="code">action = record.send_shipping_notification(record.id)</field>-->
+        <field name="code">action = record.send_shipping_notification()</field>
+    </record>
+
+    <record id="automated_action_send_email_on_picking_done" model="base.automation">
+        <field name="name">Send Shipping Email on Picking Done  rk</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+         <field name="trigger">on_write</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('rgds_automations.action_send_shipping_notification')])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="action_rgds_automation_sale_order" model="ir.actions.server">
+        <field name="name">Notification email sent to user: Jessica Kelly  </field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+<!--        <field name="code">action = record.send_shipping_notification(record.id)</field>-->
+<!--        <field name="code">action = record.rgds_automation_send_mail()</field>-->
+        <field name="code">action = record.rgds_automation_send_mail()</field>
+    </record>
+
+    <record id="automated_action_two_send_mail" model="base.automation">
+        <field name="name">Notification email sent to user: Jessica Kelly  </field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+         <field name="trigger">on_write</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('rgds_automations.action_rgds_automation_sale_order')])]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

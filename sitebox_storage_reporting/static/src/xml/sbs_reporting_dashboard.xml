@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sitebox_storage_reporting.sitebox_storage_reporting_dashboard">
+
+        <!-- ================= ROOT ================= -->
+        <div style="
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        ">
+
+            <!-- ================= HEADER ================= -->
+            <div style="
+                padding: 14px 16px;
+                border-bottom: 1px solid #dcdcdc;
+                background: #ffffff;
+            ">
+
+                <!-- Logo + Title -->
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                ">
+
+                    <!-- Logo -->
+                    <img
+                        src="/sitebox_storage_reporting/static/src/img/SiteBox Storage.png"
+                        alt="SiteBox Storage Logo"
+                        style="
+                            height: 40px;
+                            object-fit: contain;
+                        "
+                    />
+
+                    <!-- Main Title -->
+                    <div style="
+                        font-size: 20px;
+                        font-weight: 700;
+                        color: #d71920;
+                        letter-spacing: 0.5px;
+                        line-height: 1;
+                    ">
+                        SiteBox Storage
+                    </div>
+
+                </div>
+
+                <!-- Page Subtitle -->
+                <t t-if="state.page =='customer_penetration'">
+                    <div style="
+                        margin-top: 6px;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: #333;
+                        text-align: center;
+                    ">
+                        SBS Market Penetration
+                    </div>
+                </t>
+
+                <t t-if="state.page =='product_availability'">
+                    <div style="
+                        margin-top: 6px;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: #333;
+                        text-align: center;
+                    ">
+                        Product Availability
+                    </div>
+                </t>
+
+                <t t-if="state.page =='collections'">
+                    <div style="
+                        margin-top: 6px;
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: #333;
+                        text-align: center;
+                    ">
+                        Collections Dashboard
+                    </div>
+                </t>
+
+            </div>
+
+            <!-- ================= BODY ================= -->
+            <div style="
+                flex: 1;
+                display: flex;
+                height: 100%;
+                overflow: hidden;
+            ">
+
+                <!-- ========== LEFT SIDEBAR ========== -->
+                <div style="
+                    width: 240px;
+                    border-right: 1px solid #e0e0e0;
+                    padding: 16px;
+                    background: #f9f9f9;
+                    box-sizing: border-box;
+                ">
+
+                    <div style="
+                        font-size: 14px;
+                        font-weight: 700;
+                        margin-bottom: 12px;
+                        color: #444;
+                    ">
+                        Dashboard Sections
+                    </div>
+
+                    <ul style="
+                        list-style: none;
+                        padding: 0;
+                        margin: 0;
+                    ">
+
+                        <li
+                            t-on-click="dashboard_page.bind(this, 'customer_penetration')"
+                            style="padding:8px 10px; cursor:pointer;"
+                        >
+                            <a href="#customer_penetration"
+                               style="
+                                   display: block;
+                                   text-decoration: none;
+                                   color: #333;
+                                   font-size: 13px;
+                                   font-weight: 500;
+                               ">
+                                Customer Penetration
+                            </a>
+                        </li>
+
+                        <li
+                            t-on-click="dashboard_page.bind(this, 'product_availability')"
+                            style="padding:8px 10px; cursor:pointer;"
+                        >
+
+                            <a href="#product_availability"
+                               style="
+                                   display: block;
+                                   text-decoration: none;
+                                   color: #333;
+                                   font-size: 13px;
+                                   font-weight: 500;
+                               ">
+                                Product Availability
+                            </a>
+                        </li>
+
+                        <li
+                            t-on-click="dashboard_page.bind(this, 'collections')"
+                            style="padding:8px 10px; cursor:pointer;"
+                        >
+
+                            <a href="#collections"
+                               style="
+                                   display: block;
+                                   text-decoration: none;
+                                   color: #333;
+                                   font-size: 13px;
+                                   font-weight: 500;
+                               ">
+                                Collections
+                            </a>
+                        </li>
+
+                    </ul>
+
+                                    <!-- ===== YARDS (ONLY FOR PRODUCT AVAILABILITY) ===== -->
+                <t t-if="state.page == 'product_availability'">
+
+                    <div style="margin-top:16px;">
+
+                        <div style="
+                            font-size: 14px;
+                            font-weight: 700;
+                            margin-bottom: 8px;
+                            color: #444;
+                        ">
+                            Select Yard
+                        </div>
+
+                        <!-- Search -->
+                        <input
+                            type="text"
+                            placeholder="Search yard..."
+                            t-model="state.yardSearch"
+                            style="
+                                width: 100%;
+                                padding: 6px 8px;
+                                margin-bottom: 8px;
+                                border: 1px solid #ccc;
+                                border-radius: 4px;
+                                font-size: 13px;
+                            "
+                        />
+
+                        <!-- Yard List -->
+                        <div style="max-height:220px; overflow-y:auto;">
+                            <t t-foreach="filteredYards" t-as="yard" t-key="yard.id">
+                                <label style="
+                                    display: flex;
+                                    align-items: center;
+                                    font-size: 13px;
+                                    margin-bottom: 6px;
+                                    cursor: pointer;
+                                ">
+                                    <input
+                                        type="checkbox"
+                                        t-att-checked="state.selectedYards.has(yard.id)"
+                                        t-on-change="toggleYard.bind(this, yard.id)"
+                                        style="margin-right:8px;"
+                                    />
+                                    <t t-esc="yard.name"/>
+                                </label>
+                            </t>
+                        </div>
+
+                    </div>
+
+
+
+                </t>
+
+                                <t t-if="state.page == 'collections'">
+
+                <div style="margin-top:16px;">
+
+                    <div style="font-weight:700; margin-bottom:8px;">
+                        Select Customer
+                    </div>
+
+                    <input type="text"
+                           placeholder="Search customer..."
+                           t-model="state.customerSearch"
+                           style="width:100%; padding:6px; margin-bottom:8px;"/>
+
+                    <div style="max-height:220px; overflow-y:auto;">
+
+                        <t t-foreach="filteredCustomers"
+                           t-as="customer"
+                           t-key="customer.id">
+
+                            <label style="display:flex; align-items:center; font-size:13px; margin-bottom:6px;">
+
+                                <input type="checkbox"
+                                       t-att-checked="state.selectedCustomers.has(customer.id)"
+                                       t-on-change="() => this.toggleCustomer(customer.id)"
+                                       style="margin-right:6px;"/>
+
+                                <t t-esc="customer.name"/>
+
+                            </label>
+
+                        </t>
+
+                    </div>
+
+                </div>
+
+
+                                                            <!-- ===== SALESPERSONS ===== -->
+                        <div style="margin-top:16px;">
+
+                            <div style="
+                                font-size: 14px;
+                                font-weight: 700;
+                                margin-bottom: 8px;
+                                color: #444;
+                            ">
+                                Select Salesperson
+                            </div>
+
+                            <!-- Search -->
+                            <input
+                                type="text"
+                                placeholder="Search salesperson..."
+                                t-model="state.salespersonSearch"
+                                style="
+                                    width: 100%;
+                                    padding: 6px 8px;
+                                    margin-bottom: 8px;
+                                    border: 1px solid #ccc;
+                                    border-radius: 4px;
+                                    font-size: 13px;
+                                "
+                            />
+
+                            <!-- Salesperson List -->
+                            <div style="max-height:300px; overflow-y:auto; border: 1px solid #e0e0e0; border-radius: 4px; padding: 4px;">
+                                <t t-foreach="filteredSalespersons" t-as="salesperson" t-key="salesperson.id">
+                                    <label style="
+                                        display: flex;
+                                        align-items: center;
+                                        font-size: 13px;
+                                        margin-bottom: 6px;
+                                        cursor: pointer;
+                                        padding: 2px 4px;
+                                    ">
+                                        <input
+                                            type="checkbox"
+                                            t-att-checked="state.selectedSalespersons.has(salesperson.id)"
+                                            t-on-change="() => this.toggleSalesperson(salesperson.id)"
+                                            style="margin-right:8px;"
+                                        />
+                                        <t t-esc="salesperson.name"/>
+                                    </label>
+                                </t>
+                            </div>
+
+                        </div>
+
+
+            </t>
+
+
+                </div>
+
+                <!-- ========== RIGHT CONTENT ========== -->
+                <t t-if="state.page =='customer_penetration'">
+                    <t t-log="state.page"/>
+                    <CustomerPenetration page="state.page"/>
+                </t>
+                <t t-if="state.page == 'product_availability'">
+                    <ProductAvailability
+                        page="state.page"
+                        selected_yards="Array.from(state.selectedYards)"
+                        yardId="state.yardId"
+                    />
+                </t>
+                <t t-if="state.page == 'collections'">
+                    <CollectionDashboard selected_customers="Array.from(state.selectedCustomers)" selected_salespersons="Array.from(state.selectedSalespersons)"/>
+                </t>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</templates>
